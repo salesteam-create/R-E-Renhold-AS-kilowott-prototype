@@ -359,3 +359,7 @@ body[data-page=priser]{--ph:url(img/elev-speil.webp)}
 .rpanel{padding:16px 18px;border-radius:20px}}
 @media(prefers-reduced-motion:reduce){.rc figure,.sb{transition:none}.rtrack{scroll-behavior:auto}}
 .rbrand b{font-size:16px}.rbrand>svg{width:30px;height:30px;padding:6px;box-sizing:content-box;background:#fff;border-radius:50%;box-shadow:0 2px 8px -2px rgba(10,51,64,.2)}
+.revs .rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.revs .rhead .rsrc{width:auto}
+.stars{margin-top:1px}
+@media(max-width:640px){.revs .rhead .rsrc{width:100%}}

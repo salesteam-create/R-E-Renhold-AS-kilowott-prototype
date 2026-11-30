@@ -428,3 +428,14 @@ body[data-page=priser]{--ph:url(img/elev-speil.webp)}
 .lf-cards p{margin-top:10px;color:rgba(225,238,241,.82);line-height:1.6}
 @media(max-width:860px){.lf-cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.lf-bg,.lookfor::before{animation:none}.lf-cards li,.lf-ic{transition:none}}
+/* Booking photo blends into the panel */
+.book{background:#0b3a49}
+.book .ph::after{background:
+ radial-gradient(60% 55% at 30% 35%,rgba(255,214,120,.18),transparent 65%),
+ linear-gradient(90deg,rgba(10,51,64,0) 36%,rgba(10,51,64,.5) 64%,rgba(10,51,64,.88) 86%,#0a3340 99%),
+ linear-gradient(0deg,rgba(8,42,54,.75),rgba(8,42,54,0) 42%),
+ linear-gradient(180deg,rgba(8,42,54,.45),rgba(8,42,54,0) 28%)}
+.book .ph::before{content:"";position:absolute;inset:0;z-index:1;background:#0f5f73;mix-blend-mode:soft-light;opacity:.55;pointer-events:none}
+.book .ph::after{z-index:1}
+.book .in{background:radial-gradient(60% 55% at 100% 0%,rgba(242,193,46,.2),transparent 65%),radial-gradient(70% 70% at 0% 100%,rgba(20,98,122,.45),transparent 70%),linear-gradient(160deg,#0d4152 0%,var(--navy) 60%,#072a35 100%)}
+@media(max-width:860px){.book .ph::after{background:radial-gradient(60% 55% at 40% 35%,rgba(255,214,120,.16),transparent 65%),linear-gradient(180deg,rgba(10,51,64,0) 45%,rgba(10,51,64,.7) 80%,#0a3340 100%)}}

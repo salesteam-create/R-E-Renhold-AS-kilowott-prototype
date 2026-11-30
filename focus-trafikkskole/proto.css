@@ -388,3 +388,4 @@ body[data-page=blogg]{--ph:url(img/bobil-vei.webp)}
 .revs .rbtn:hover:not(:disabled){background:var(--or);border-color:var(--or);color:var(--on-or)}
 .revs .rtrack:focus-visible{box-shadow:0 0 0 2px var(--or)}
 @media(max-width:640px){.revs::before{font-size:220px;right:-10px}}
+body[data-page=priser]{--ph:url(img/elev-speil.webp)}

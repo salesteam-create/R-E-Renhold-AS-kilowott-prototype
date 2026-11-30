@@ -453,3 +453,7 @@ body[data-page=priser]{--ph:url(img/elev-speil.webp)}
 .comp.comp .a{overflow:hidden}
 .comp.comp::before{left:auto;right:-2%;top:6%;width:52%;height:48%;background:radial-gradient(closest-side,rgba(242,193,46,.55),rgba(242,193,46,0));filter:blur(26px)}
 .comp.comp::after{right:auto;left:-2%;bottom:-2%;width:60%;height:42%;background:radial-gradient(closest-side,rgba(15,95,115,.35),rgba(15,95,115,0));filter:blur(28px)}
+/* Hide hairline seam between booking photo and panel */
+.book .ph{margin-right:-3px}
+.book .in{position:relative;z-index:2;box-shadow:-6px 0 0 #0a3340}
+@media(max-width:860px){.book .ph{margin-right:0;margin-bottom:-3px}.book .in{box-shadow:0 -6px 0 #0a3340}}

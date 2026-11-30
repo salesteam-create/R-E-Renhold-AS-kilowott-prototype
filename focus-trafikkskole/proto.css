@@ -418,3 +418,26 @@ body[data-page=priser]{--ph:url(img/elev-speil.webp)}
 .revs .rbtn{background:#fff;border-color:#e2ddd2;color:var(--ink)}
 .revs .rbtn:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
 .revs .rtrack:focus-visible{box-shadow:0 0 0 2px #e07b1f}
+/* Reviews: refined cards v2 */
+.revs{background:radial-gradient(50% 60% at 100% 0%,rgba(15,95,115,.07),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(242,193,46,.09),transparent 70%),linear-gradient(180deg,#fbfaf7,#f2f0ea)}
+.revs .rtrack{gap:28px;padding:16px 4px 44px}
+.revs .rc{flex-basis:calc((100% - 56px)/3)}
+.revs .rc figure{border-radius:22px;padding:38px 34px 28px;border:1px solid #e8e3d8;background:linear-gradient(180deg,#fff 0%,#fffefb 100%);box-shadow:0 1px 2px rgba(10,51,64,.04),0 8px 18px -12px rgba(10,51,64,.12),0 30px 60px -34px rgba(10,51,64,.32);transition:transform .55s var(--ease),box-shadow .55s var(--ease),border-color .4s,opacity .5s}
+.revs .rc figure::before{content:"";position:absolute;left:34px;right:auto;top:-1px;width:44px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--or),#e07b1f);transition:width .6s var(--ease)}
+.revs .rc figure:hover{transform:translateY(-8px);border-color:rgba(242,193,46,.65);box-shadow:0 2px 4px rgba(10,51,64,.05),0 14px 28px -14px rgba(10,51,64,.18),0 44px 80px -36px rgba(10,51,64,.42)}
+.revs .rc figure:hover::before{width:calc(100% - 68px)}
+.revs .rc p{font:400 18px/1.72 Inter,sans-serif;color:#22323a}
+.revs .rc mark{font-weight:600;color:var(--navy);text-decoration:underline;text-decoration-color:rgba(224,123,31,.85);text-decoration-thickness:2px;text-underline-offset:5px;border-radius:3px;transition:background .4s}
+.revs .rc figure:hover mark{background:rgba(242,193,46,.18)}
+.revs .rc .more{margin-top:14px;font-size:13.5px;font-weight:600;color:var(--petrol);text-decoration-color:rgba(15,95,115,.3)}
+.revs .rc figcaption{margin-top:auto;padding-top:20px;gap:12px;font-size:12px;letter-spacing:.14em;color:var(--navy)}
+.revs .rc blockquote{margin-bottom:26px}
+.revs .rc .av{width:16px;height:16px;border-radius:50%;background:none;border:3px solid var(--or);box-shadow:none;transition:transform .5s var(--ease)}
+.revs .rc figure:hover .av{transform:rotate(180deg) scale(1.1)}
+.revs .stars{display:inline-flex;align-items:center;gap:3px;align-self:flex-start;margin-bottom:22px;padding:7px 12px;border-radius:999px;background:#fff6e8;box-shadow:inset 0 0 0 1px rgba(224,123,31,.22);color:#e07b1f}
+.revs .stars svg{width:18px;height:18px}
+.revs .stars .e{color:#efd9bd}
+@media(max-width:1000px){.revs .rc{flex-basis:calc((100% - 28px)/2)}}
+@media(max-width:640px){.revs .rc{flex-basis:86%}.revs .rc figure{padding:32px 24px 24px}.revs .rc figure::before{left:24px}.revs .rc figure:hover::before{width:calc(100% - 48px)}}
+@media(prefers-reduced-motion:reduce){.revs .rc figure,.revs .rc figure::before,.revs .rc .av{transition:none}}
+@media(max-width:640px){.revs .rtrack{padding-inline:20px;scroll-padding-inline:20px;gap:16px}}

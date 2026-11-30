@@ -10,12 +10,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="proto.css">
 <style>
-.calc{margin-top:36px}
-.calc label{display:grid;gap:14px;font-weight:500}
-.calc .cr{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
-.calc output{font:700 36px/1 "Inter Tight";letter-spacing:-.03em}
-.calc input[type=range]{width:100%;accent-color:var(--or);height:32px}
-.calc .small{margin-top:10px}
+.calc{margin-top:36px;padding:clamp(20px,2.4vw,28px);border-radius:12px;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 24px 60px -36px rgba(10,51,64,.35)}
+.clab{font-weight:600;font-size:15px}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px}
+.val{display:flex;align-items:baseline;gap:8px}
+.val output{font:800 clamp(48px,5vw,64px)/1 "Inter Tight";letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.val span{color:var(--soft);font-weight:600}
+.stp{width:52px;height:52px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font:500 28px/1 Inter;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line);transition:background .2s,transform .15s}
+.stp:hover{background:var(--or);box-shadow:none}
+.stp:active{transform:scale(.92)}
+.stp:disabled{opacity:.35;cursor:default;background:var(--paper)}
+.trk{position:relative;margin-top:22px;--th:30px}
+.zone{position:absolute;top:2px;height:40px;left:calc(var(--th)/2 + (100% - var(--th))*.4);width:calc((100% - var(--th))*.2);border-radius:8px;background:color-mix(in srgb,var(--or) 22%,transparent)}
+.zone span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;color:#8a6500;white-space:nowrap}
+.trk input{-webkit-appearance:none;appearance:none;position:relative;width:100%;height:44px;background:transparent;margin:0;cursor:grab;touch-action:pan-y}
+.trk input:active{cursor:grabbing}
+.trk input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--or) 0 var(--v,50%),color-mix(in srgb,var(--ink) 16%,transparent) var(--v,50%))}
+.trk input::-moz-range-track{height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.trk input::-moz-range-progress{height:8px;border-radius:4px;background:var(--or)}
+.trk input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--th);height:var(--th);margin-top:-11px;border-radius:50%;background:var(--or);border:4px solid #fff;box-shadow:0 0 0 1.5px var(--on-or),0 6px 16px -4px rgba(10,51,64,.45);transition:transform .15s}
+.trk input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--or);border:4px solid #fff;box-shadow:0 0 0 1.5px var(--on-or),0 6px 16px -4px rgba(10,51,64,.45)}
+.trk input:active::-webkit-slider-thumb{transform:scale(1.15)}
+.trk input:focus-visible{outline:none}
+.trk input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--on-or),0 0 0 6px var(--or)}
+.ticks{display:flex;justify-content:space-between;padding:0 calc(var(--th)/2 - 6px);font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.pre button{display:grid;gap:2px;padding:12px 10px;border-radius:10px;border:0;background:var(--paper);color:var(--ink);cursor:pointer;font:inherit;box-shadow:inset 0 0 0 1.5px var(--line);transition:background .2s,box-shadow .2s,transform .15s}
+.pre button b{font-size:15px}
+.pre button small{font-size:13px;color:var(--soft)}
+.pre button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pre button:active{transform:scale(.97)}
+.pre button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:none}
+.pre button[aria-pressed=true] small{color:var(--mute)}
+.calc .small{margin-top:16px}
+.mini{display:none}
+@media(max-width:860px){.mini{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px;padding-top:14px;border-top:1.5px solid var(--line);font-weight:600}.mini b{font:800 28px/1 "Inter Tight";letter-spacing:-.03em;font-variant-numeric:tabular-nums}}
 .tot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:18px;margin-top:4px;border-top:2px solid var(--ink)}
 .tot b{font:700 clamp(36px,4vw,56px)/1 "Inter Tight";letter-spacing:-.04em;white-space:nowrap}
 </style>
@@ -23,8 +52,13 @@
 <body data-page="priser">
 <section class="phead"><div class="wrap"><p class="crumb"><a href="index.html">Hjem</a> / Priser</p><h1 class="xl">Priser.</h1><p class="lead">Faste priser for alt som er obligatorisk. All opplæring på bil skjer med automatgir.</p></div></section>
 <section class="sec paper" id="regnestykke"><div class="wrap cols"><div><h2>Hva koster førerkortet totalt?</h2><p class="lead" style="margin-top:20px">Et regneeksempel med dagens priser. Det som avgjør mest, er hvor mange vanlige kjøretimer du trenger.</p>
-<div class="calc"><label for="c-timer"><span class="cr"><span>Vanlige kjøretimer utover det obligatoriske</span><output id="c-o">25</output></span><input type="range" id="c-timer" min="0" max="50" value="25"></label>
-<p class="small">De fleste trenger 20 til 30 timer utover det obligatoriske.</p></div></div>
+<div class="calc">
+<p class="clab" id="c-lab">Vanlige kjøretimer utover det obligatoriske</p>
+<div class="ctl"><button type="button" class="stp" id="c-m" aria-label="Én time færre">−</button><div class="val"><output id="c-o" for="c-timer" aria-live="polite">25</output><span>timer</span></div><button type="button" class="stp" id="c-p" aria-label="Én time mer">+</button></div>
+<div class="trk"><div class="zone" aria-hidden="true"><span>Typisk</span></div><input type="range" id="c-timer" min="0" max="50" value="25" aria-labelledby="c-lab"><div class="ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div></div>
+<div class="pre" role="group" aria-label="Velg et utgangspunkt"><button type="button" data-n="15"><b>Få timer</b><small>15</small></button><button type="button" data-n="25"><b>Typisk</b><small>25</small></button><button type="button" data-n="40"><b>Mange</b><small>40</small></button></div>
+<p class="mini" aria-hidden="true"><span>Totalt, eksempel</span><b id="c-mini"></b></p>
+<p class="small">De fleste trenger 20 til 30 timer utover det obligatoriske. Dra, sveip eller bruk knappene.</p></div></div>
 <div><div class="rows" id="c-rows"></div><div class="tot"><span>Totalt, eksempel</span><b id="c-tot"></b></div>
 <p class="small" style="margin-top:16px">Eksempel, ikke et tilbud. Gebyrer til Statens vegvesen for teoriprøve, førerprøve og førerkort kommer i tillegg. Lørdager koster 30 % mer.</p></div></div></section>
 <section class="sec" style="padding-block:clamp(56px,7vw,104px);border-top:1px solid var(--line)"><div class="wrap cols"><div><h2>Bil, klasse B</h2><p class="small" style="margin-top:28px">Obligatoriske deler, trinn 2 til 4</p><div class="bigp" style="margin-top:8px">kr 19 355</div><p style="margin-top:28px"><a class="go" href="tjeneste.html#bil">Se førerkort for bil</a></p></div><div><div class="rows"><div><span>Trinnvurdering trinn 2, 45 min</span><span>kr 875</span></div><div><span>Sikkerhetskurs på øvingsbane, inkl. baneleie og gebyr til NAF</span><span>kr 6 800</span></div><div><span>Trinnvurdering trinn 3, 60 min</span><span>kr 1 165</span></div><div><span>Tema 4.1.1 Bilkjøringens risiko, 90 min</span><span>kr 1 320</span></div><div><span>Tema 4.1.2 Kjøring i landeveismiljø, 225 min</span><span>kr 4 375</span></div><div><span>Tema 4.1.3 Planlegging og kjøring i variert miljø, 180 min</span><span>kr 3 500</span></div><div><span>Tema 4.1.4 Refleksjon og oppsummering, 90 min</span><span>kr 1 320</span></div></div><h3 style="margin:48px 0 8px">Vanlige kjøretimer kommer i tillegg</h3><div class="rows"><div><span>Kjøretime, 45 min</span><span>kr 875</span></div><div><span>Forbikjøring, 135 min inkl. teori</span><span>kr 2 625</span></div><div><span>Kjøretentamen, 90 min</span><span>kr 1 750</span></div><div><span>Førerprøven, leie av bil, 90 min</span><span>kr 2 625</span></div></div></div></div></section>
@@ -36,11 +70,19 @@
 <script src="proto.js"></script>
 <script>
 {const P=[['Kurspakke, trafikalt grunnkurs',4000],['Obligatoriske deler, trinn 2 til 4',19355],['Forbikjøring',2625],['Kjøretentamen',1750],['Leie av bil til førerprøven',2625]];
-const f=n=>'kr '+n.toLocaleString('nb-NO').replace(/\s/g,' ');
-const r=document.getElementById('c-timer'),o=document.getElementById('c-o'),rows=document.getElementById('c-rows'),tot=document.getElementById('c-tot');
-const up=()=>{const n=+r.value;o.textContent=n;const lt=n*875;
-rows.innerHTML=P.map(p=>`<div><span>${p[0]}</span><span>${f(p[1])}</span></div>`).join('')+`<div><span><span>Vanlige kjøretimer</span> <span>(${n} × kr 875)</span></span><span>${f(lt)}</span></div>`;
-tot.textContent=f(P.reduce((a,p)=>a+p[1],0)+lt)};r.addEventListener('input',up);up();}
+const f=n=>'kr '+Math.round(n).toLocaleString('nb-NO').replace(/\s/g,' ');const base=P.reduce((a,p)=>a+p[1],0);
+const $=id=>document.getElementById(id),r=$('c-timer'),o=$('c-o'),rows=$('c-rows'),tot=$('c-tot'),mini=$('c-mini'),pre=[...document.querySelectorAll('.pre button')];
+rows.innerHTML=P.map(p=>`<div><span>${p[0]}</span><span>${f(p[1])}</span></div>`).join('')+`<div><span><span>Vanlige kjøretimer</span> (<span id="c-n">25</span> × kr 875)</span><span id="c-lt"></span></div>`;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let shown=base+25*875,raf;
+const tween=to=>{cancelAnimationFrame(raf);if(rm){shown=to;tot.textContent=f(to);mini.textContent=f(to);return}const from=shown,t0=performance.now();
+const step=t=>{const k=Math.min(1,(t-t0)/420),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;tot.textContent=f(shown);mini.textContent=f(shown);if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+const set=n=>{n=Math.max(0,Math.min(50,n));r.value=n;r.style.setProperty('--v',(n/50*100)+'%');o.textContent=n;$('c-n').textContent=n;$('c-lt').textContent=f(n*875);
+$('c-m').disabled=n<=0;$('c-p').disabled=n>=50;pre.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));tween(base+n*875)};
+r.addEventListener('input',()=>set(+r.value));
+$('c-m').addEventListener('click',()=>set(+r.value-1));$('c-p').addEventListener('click',()=>set(+r.value+1));
+pre.forEach(b=>b.addEventListener('click',()=>set(+b.dataset.n)));
+let hold;const rep=(id,d)=>{const b=$(id);b.addEventListener('pointerdown',()=>{hold=setTimeout(function go(){set(+r.value+d);hold=setTimeout(go,90)},450)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(hold)))};rep('c-m',-1);rep('c-p',1);
+tot.textContent=f(shown);mini.textContent=f(shown);set(25);}
 </script>
 </body>
 </html>

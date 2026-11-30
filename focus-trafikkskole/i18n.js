@@ -223,6 +223,7 @@ Object.assign(D,{"Vi skal bli flere. Kanskje deg?": "We are growing. Maybe with 
 Object.assign(D,{"VI ANSETTER • VI ANSETTER •":"WE ARE HIRING • WE ARE HIRING •"});
 Object.assign(D,{"Jobb hos oss": "Careers", "Aktuelt": "News", "Førerkort": "Licences"});
 Object.assign(D,{"/ Jobb hos oss": "/ Careers", "/ Nye regler": "/ New rules"});
+Object.assign(D,{"timer": "lessons", "Én time færre": "One lesson fewer", "Én time mer": "One lesson more", "Typisk": "Typical", "Velg et utgangspunkt": "Pick a starting point", "Få timer": "Few lessons", "Mange": "Many", "De fleste trenger 20 til 30 timer utover det obligatoriske. Dra, sveip eller bruk knappene.": "Most people need 20 to 30 lessons beyond the mandatory parts. Drag, swipe or use the buttons."});
 const P=[["Tittel: ","Title: "],["Søkeord: ","Keywords: "]];
 let lang='no';try{lang=localStorage.getItem('ft-lang')==='en'?'en':'no'}catch(e){}
 const O=new WeakMap(),S=new WeakMap();

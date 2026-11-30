@@ -1,7 +1,7 @@
 {
 const page=document.body.dataset.page||'';
 const TEL='+4792324242',TELT='923 24 242',MAIL='post@focustrafikkskole.no';
-const BK=page==='jobb'?'index.html#book':(document.getElementById('book')?'#book':'index.html#book');
+const BK='https://focustrafikkskole.tabs.no/kalender';
 const cur=page==='tjeneste'?(location.hash.slice(1)||'bil'):page;
 const L=(h,t,k)=>`<a href="${h}"${k===cur?' aria-current="page"':''}>${t}</a>`;
 const LIC=L('tjeneste.html#bil','Bil','bil')+L('tjeneste.html#mc','MC','mc')+L('tjeneste.html#tilhenger','Tilhenger','tilhenger')+L('tjeneste.html#bobil','Bobil','bobil');

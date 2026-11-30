@@ -184,7 +184,7 @@ const pr=d.price;
 document.getElementById('app').innerHTML=`
 <section class="hero ${d.hc||''}"><img src="${d.img}" alt="${esc(d.alt)}"><div class="wrap">
 <h1 class="xl rise">${esc(d.h1)}</h1><p class="lead rise2">${esc(d.sub)}</p>
-<div class="act rise2"><a class="btn" href="#book">${esc(d.cta)}</a></div>
+<div class="act rise2"><a class="btn" href="${d.tag[0]==='Nytt tilbud'?'#book':'https://focustrafikkskole.tabs.no/kalender'}">${esc(d.cta)}</a></div>
 <p class="tagline rise2">${esc(d.tag[0])} <b>${esc(d.tag[1])}</b></p></div></section>
 <section class="sec"><div class="wrap"><div class="st"><h2>${esc(d.st)}</h2><p class="lead">${esc(d.stp)}</p></div>
 ${d.nums?`<div class="nums">${d.nums.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`:''}</div></section>

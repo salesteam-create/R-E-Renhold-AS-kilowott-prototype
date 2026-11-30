@@ -33,6 +33,10 @@
 .facts b{font:700 clamp(22px,2vw,28px)/1.1 "Inter Tight";letter-spacing:-.02em}
 .facts span{color:var(--soft)}
 @media(max-width:860px){.why{grid-template-columns:1fr}.why .ph{aspect-ratio:4/3;order:2}.facts div{grid-template-columns:1fr;gap:4px}}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(64px,8vw,120px)}
+.revs .rh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.revs blockquote{margin:0;font:500 clamp(18px,1.6vw,21px)/1.5 Inter;letter-spacing:-.005em}
+@media(max-width:860px){.revs{grid-template-columns:1fr}}
 /* 4 · instructors */
 .ins{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:end}
 .ins .ph{overflow:hidden;border-radius:6px;aspect-ratio:5/4}
@@ -65,12 +69,12 @@
 <body data-page="hjem">
 
 <section class="hero drive">
-<img src="img/hero-bil.webp" alt="Bil med lyktene på i sving på svingete vei" fetchpriority="high">
+<img src="img/hero-sedan.webp" alt="Bil i fart på landevei" fetchpriority="high">
 <div class="wrap">
 <h1 class="xl rise slogan">Drive your<br>freedom</h1>
-<p class="rise sub-slogan">Your journey starts here.</p>
+<p class="rise sub-slogan">Din reise starter her.</p>
 <p class="lead rise2">Førerkort for bil, MC, tilhenger og bobil. Trafikkskole i Stavanger siden 2017.</p>
-<div class="act rise2"><a class="btn" href="#book">Book time</a><a class="go" href="#kjoretoy">Velg kjøretøy</a></div>
+<div class="act rise2"><a class="btn" href="https://focustrafikkskole.tabs.no/kalender">Book time</a><a class="go" href="#kjoretoy">Velg kjøretøy</a></div>
 </div>
 </section>
 
@@ -98,6 +102,12 @@
 </div>
 </div>
 </div>
+<div class="wrap revs">
+<div class="rh"><p class="small">Fra elevene.</p><a class="go" href="om-oss.html#elever">Flere anmeldelser</a></div>
+<blockquote>«Veldig bra trafikkskole, fikk lappen raskt og til mindre pris en forventet. Kan absolutt anbefales.»</blockquote>
+<blockquote>«Bra skole, flinke lærere. Fleksible og løsningsorienterte. Kan fagstoffet godt, lærer det bort på en god og forståelig måte.»</blockquote>
+<blockquote>«Kan virkelig anbefale Focus Trafikkskole videre. Både til de som blir 18 år, og oss voksne.»</blockquote>
+</div>
 </section>
 
 <section class="sec navy" id="lærere">
@@ -120,14 +130,15 @@
 <div class="ph"><img class="par" src="img/elev-vindu.webp" alt="Smilende elev i førersetet"></div>
 <div class="in navy">
 <h2>Klar når du er.</h2>
-<p class="lead" style="margin-top:20px">Send en kort forespørsel, så tar vi kontakt og finner første time sammen med deg.</p>
-<form class="form" aria-label="Forespørsel"><div class="fields form">
+<p class="lead" style="margin-top:20px">Velg en ledig time i kalenderen og betal enkelt i Tabs.</p>
+<div class="act" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px"><a class="btn" href="https://focustrafikkskole.tabs.no/kalender">Book time</a><a class="go" href="tel:+4792324242">Ring kontoret</a></div>
+<p class="small" style="margin-top:56px;padding-top:28px;border-top:1px solid #1d4352">Har du spørsmål først? Send en forespørsel, så ringer vi deg.</p>
+<form class="form" aria-label="Forespørsel" style="margin-top:20px"><div class="fields form">
 <fieldset class="pick"><legend>Gjelder</legend>
 <label><input type="radio" name="k" id="k1" checked><span>Bil</span></label><label><input type="radio" name="k" id="k2"><span>MC</span></label><label><input type="radio" name="k" id="k3"><span>Tilhenger</span></label><label><input type="radio" name="k" id="k4"><span>Bobil</span></label></fieldset>
 <div class="two"><label>Navn<input id="b-navn" autocomplete="name" required></label><label>Telefon<input id="b-tlf" type="tel" autocomplete="tel" required></label></div>
-<div style="margin-top:12px"><button class="btn">Send forespørsel</button></div>
+<div style="margin-top:12px"><button class="btn ghost">Send forespørsel</button></div>
 </div><p class="done">Takk. Vi tar kontakt med deg.</p></form>
-<div class="alt"><a class="go" href="https://focustrafikkskole.tabs.no/kalender">Book direkte i kalenderen</a><a class="go" href="tel:+4792324242">Ring kontoret</a></div>
 </div>
 </section>
 

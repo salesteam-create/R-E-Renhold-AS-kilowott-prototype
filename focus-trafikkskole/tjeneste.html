@@ -12,6 +12,7 @@
 <style>
 .hero.c{align-items:center;text-align:center}
 .hero.c h1,.hero.c .lead{margin-inline:auto}
+.hero.c .status{justify-content:center}
 .hero.c .act{justify-content:center}
 .hero.c::after{background:radial-gradient(ellipse at center,rgba(6,22,30,.35),rgba(6,22,30,.85))}
 .hero .tagline{margin-top:28px;font-size:15px;color:#d7e4e8}
@@ -110,7 +111,7 @@
 {
 const S={
 bil:{nav:'Bil',img:'img/elev-speil.webp',alt:'Elev bak rattet med trafikklærer',title:'Førerkort klasse B i Stavanger | Focus Trafikkskole',meta:'Førerkort for bil i Stavanger. Automatgir, faste priser og erfarne trafikklærere.',
-h1:'Bil.',sub:'Førerkort klasse B, fra første time til førerprøven.',tag:['Obligatorisk fra','kr 19 355'],cta:'Book time',
+h1:'Bil.',sub:'Førerkort klasse B, fra første time til førerprøven.',tag:['Obligatorisk fra','kr 19 355'],cta:'Book time',status:'now',
 st:'Automat, faste priser og en plan fra dag én.',stp:'Opplæringen følger fire trinn. Her er hva som er obligatorisk, og hva det koster.',
 nums:[['kr 19 355','obligatorisk, trinn 2 til 4'],['Automat','all opplæring på bil'],['16 år','øvelseskjøring etter grunnkurs']],
 mod:'road',
@@ -118,14 +119,15 @@ price:{lab:'Obligatoriske deler, trinn 2 til 4',big:'kr 19 355',rows:[['Kjøreti
 faq:[['Hva koster førerkortet totalt?','En gjennomsnittlig elev bruker rundt kr 35 000. Prisen avhenger blant annet av hvor raskt du lærer og hvor mye du øver privat.'],['Hvor mange timer må jeg beregne?','Gjennomsnittet bruker omtrent 40 timer. Det er svært sjelden at man klarer seg med bare det obligatoriske.'],['Kjører dere kveld og helg?','Vanlig arbeidstid er 08 til 16. Planlegger du 4 til 6 uker frem, finner vi som regel tider som passer.'],['Hvor møter jeg?','I hovedsak på kontoret i Madlaveien 12. Henting andre steder kan avtales med læreren.'],['Hvordan betaler jeg?','Via Tabs, med Vipps eller nettbank. Der har du full oversikt over timer og betalinger.']],
 q:['Hvor langt har du kommet?',['Ikke startet','Har grunnkurs','Øvelseskjører','Snart prøve']],next:'mc'},
 mc:{nav:'MC',img:'img/mc-skole.webp',alt:'Øvingsmotorsykler klare for opplæring',title:'MC-lappen i Stavanger | Alle klasser | Focus Trafikkskole',meta:'MC-opplæring i Stavanger for AM146, A1, A2 og A. Meld interesse hos Focus Trafikkskole.',
-h1:'MC.',sub:'Fra moped til tung motorsykkel. Alle klasser, ett sted.',tag:['Nytt tilbud','Meld interesse'],cta:'Meld interesse',hc:'c',
+h1:'MC.',sub:'Fra moped til tung motorsykkel. Alle klasser, ett sted.',tag:['Ikke mulig å booke ennå.','Meld interesse, så gir vi deg beskjed først.'],cta:'Meld interesse',hc:'c',status:'soon',
+nums:[['Kommer snart','MC-opplæring er ikke startet ennå'],['Ikke fastsatt','oppstartsdato'],['4 klasser','planlagt: AM146, A1, A2 og A']],
 st:'Klassene bygger på hverandre. Alderen avgjør hvor du starter.',stp:'Velg klassen som passer alderen og erfaringen din. Vi hjelper deg å planlegge veien videre.',
 mod:'ladder',
-price:{lab:'Priser',big:'Kommer',rows:[],note:'Prisene publiseres når MC-tilbudet starter. Meld interesse, så hører du fra oss først.'},
-faq:[['Hvilken klasse skal jeg velge?','Det avhenger av alder og erfaring. Se oversikten over, eller spør oss.'],['Kan jeg ta MC uten førerkort for bil?','Ja, men du må ha fullført trafikalt grunnkurs.'],['Kan jeg gå fra A2 til A?','Ja. Med to års erfaring på A2 kan du ta klasse A fra 20 år.'],['Når starter MC-opplæringen?','Alle som melder interesse får beskjed så snart tilbudet åpner.']],
+price:{lab:'Priser',big:'Kommer',rows:[],note:'MC-opplæringen er ikke startet, og oppstartsdato og priser er ikke fastsatt. Meld interesse, så gir vi deg beskjed først.'},
+faq:[['Hvilken klasse skal jeg velge?','Det avhenger av alder og erfaring. Se oversikten over, eller spør oss.'],['Kan jeg ta MC uten førerkort for bil?','Ja, men du må ha fullført trafikalt grunnkurs.'],['Kan jeg gå fra A2 til A?','Ja. Med to års erfaring på A2 kan du ta klasse A fra 20 år.'],['Kan jeg booke MC-timer nå?','Nei, ikke ennå. MC-opplæringen er under planlegging. Meld interesse, så får du beskjed så snart du kan booke.'],['Når starter MC-opplæringen?','Oppstartsdato er ikke fastsatt. Alle som melder interesse får beskjed først.']],
 q:['Hvilken klasse er du interessert i?',['AM146','A1','A2','A','Vet ikke']],next:'tilhenger'},
 tilhenger:{nav:'Tilhenger',img:'img/campingvogn.webp',alt:'Bil med campingvogn på fjellvei',title:'Tilhengerlappen BE og B96 i Stavanger | Focus Trafikkskole',meta:'Trenger du BE eller B96? Sjekk på ett minutt, og ta tilhengerlappen hos Focus Trafikkskole i Stavanger.',
-h1:'Tilhenger.',sub:'Campingvogn, båt eller hest. Finn ut om du trenger BE eller B96.',tag:['Obligatorisk fra','kr 6 200'],cta:'Book tilhengerkurs',
+h1:'Tilhenger.',sub:'Campingvogn, båt eller hest. Finn ut om du trenger BE eller B96.',tag:['Obligatorisk fra','kr 6 200'],cta:'Book tilhengerkurs',status:'now',
 st:'Mange trenger tilhengerlappen uten å vite det.',stp:'Det er tillatt totalvekt i vognkortene som avgjør, ikke hva du faktisk laster. Sjekk her.',
 nums:[['kr 6 200','alt obligatorisk'],['B96','krever ingen førerprøve'],['7 timer','obligatorisk opplæring']],
 mod:'checker',
@@ -133,11 +135,12 @@ price:{lab:'Samlet pris for alt som er obligatorisk',big:'kr 6 200',rows:[['Trin
 faq:[['Hvor finner jeg vekten?','Se etter «tillatt totalvekt» i vognkortet til bilen og til hengeren.'],['Må jeg ta førerprøve for B96?','Nei. B96 krever bare den obligatoriske opplæringen. BE krever i tillegg førerprøve.'],['Hva kan jeg kjøre med BE?','Vogntog opptil 7 000 kg, med bil og henger på inntil 3 500 kg hver.'],['Hva kan jeg kjøre med B96?','Vogntog opptil 4 250 kg, der bilen ikke er tyngre enn 3 500 kg.']],
 q:['Hva skal du trekke?',['Campingvogn','Båthenger','Hestehenger','Annet']],next:'bobil'},
 bobil:{nav:'Bobil',img:'img/bobil.webp',alt:'Bobil på grusvei i fjellet',title:'Bobilkurs og førerkort for bobil | Stavanger | Focus Trafikkskole',meta:'Kjør stor bobil trygt. Bobilkurs for deg med klasse B, og klasse C1 for bobiler over 3 500 kg.',
-h1:'Bobil.',sub:'Kjør stor bobil med ro i kroppen, uansett hvor veien går.',tag:['Nytt tilbud','Meld interesse'],cta:'Meld interesse',
+h1:'Bobil.',sub:'Kjør stor bobil med ro i kroppen, uansett hvor veien går.',tag:['Ikke mulig å booke ennå.','Meld interesse, så gir vi deg beskjed først.'],cta:'Meld interesse',status:'soon',
+nums:[['Kommer snart','bobilkurs er ikke startet ennå'],['Ikke fastsatt','oppstartsdato'],['To spor','bobilkurs og klasse C1, planlagt']],
 st:'Vekten avgjør hvilket førerkort du trenger.',stp:'Se etter tillatt totalvekt i vognkortet til bobilen. Den bestemmer veien videre.',
 mod:'paths',
-price:{lab:'Priser',big:'Kommer',rows:[],note:'Prisene publiseres når bobiltilbudet starter. Meld interesse, så hører du fra oss først.'},
-faq:[['Hvilket førerkort trenger jeg for bobil?','Med klasse B kan du kjøre bobil med tillatt totalvekt inntil 3 500 kg. Over det trenger du klasse C1.'],['Hva er de nye 4 250 kg-reglene?','Det er foreslått at bobiler opptil 4 250 kg kan kjøres med klasse B, med planlagt oppstart i 2029. Reglene er ikke endelig vedtatt.'],['Kan jeg øve med min egen bobil?','Ta kontakt, så finner vi ut hva som passer for deg.']],
+price:{lab:'Priser',big:'Kommer',rows:[],note:'Bobilkurset er ikke startet, og oppstartsdato og priser er ikke fastsatt. Meld interesse, så gir vi deg beskjed først.'},
+faq:[['Hvilket førerkort trenger jeg for bobil?','Med klasse B kan du kjøre bobil med tillatt totalvekt inntil 3 500 kg. Over det trenger du klasse C1.'],['Hva er de nye 4 250 kg-reglene?','Det er foreslått at bobiler opptil 4 250 kg kan kjøres med klasse B, med planlagt oppstart i 2029. Reglene er ikke endelig vedtatt.'],['Kan jeg booke bobilkurs nå?','Nei, ikke ennå. Kurset er under planlegging. Meld interesse, så får du beskjed så snart du kan booke.'],['Hva inneholder bobilkurset?','Planlagt innhold er rygging, svinger, parkering, vekt og last. Endelig innhold og pris publiseres når kurset starter.']],
 q:['Hvor tung er bobilen?',['Under 3 500 kg','Over 3 500 kg','Vet ikke']],next:'bil'}
 };
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -162,14 +165,14 @@ checker:()=>`<section class="sec navy" id="sjekk"><div class="wrap"><h2>BE eller
 <div><div class="big">B96</div><ul><li><span>Maks samlet vekt</span><span>4 250 kg</span></li><li><span>Opplæring</span><span>Obligatorisk</span></li><li><span>Førerprøve</span><span>Nei</span></li></ul></div>
 <div><div class="big">BE</div><ul><li><span>Maks samlet vekt</span><span>7 000 kg</span></li><li><span>Opplæring</span><span>Obligatorisk</span></li><li><span>Førerprøve</span><span>Ja</span></li></ul></div>
 </div></div></section>`,
-ladder:()=>`<section class="sec navy"><div class="wrap"><h2>Fire klasser.</h2>
+ladder:()=>`<section class="sec navy"><div class="wrap"><h2>Planlagte klasser.</h2><p class="lead" style="margin-top:20px">Vi planlegger å tilby alle fire klassene. Endelig tilbud publiseres ved oppstart.</p>
 <div class="lad">
 <div><span class="c">AM146</span><div><b>Moped</b><span>Inntil 45 km/t</span></div><div class="age">16 år</div></div>
 <div><span class="c">A1</span><div><b>Lett motorsykkel</b><span>Inntil 125 cc og 11 kW</span></div><div class="age">16 år</div></div>
 <div><span class="c">A2</span><div><b>Mellomtung motorsykkel</b><span>Inntil 35 kW</span></div><div class="age">18 år</div></div>
 <div><span class="c">A</span><div><b>Tung motorsykkel</b><span>Ingen effektgrense</span></div><div class="age">24 år<small>20 år med to års A2</small></div></div>
 </div></div></section>`,
-paths:()=>`<section class="sec navy"><div class="wrap"><h2>To veier.</h2>
+paths:()=>`<section class="sec navy"><div class="wrap"><h2>Planlagt tilbud.</h2><p class="lead" style="margin-top:20px">Endelig kursinnhold og pris publiseres når bobiltilbudet starter.</p>
 <div class="paths">
 <div><div class="w">≤ 3 500<small>kg</small></div><h3>Bobilkurs</h3><p>Du har lov til å kjøre med klasse B, men vil føle deg trygg. Rygging, svinger, parkering, vekt og last.</p></div>
 <div><div class="w">&gt; 3 500<small>kg</small></div><h3>Klasse C1</h3><p>For de tyngste bobilene. Full opplæring med teoriprøve og førerprøve.</p></div>
@@ -183,8 +186,8 @@ document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current',
 const pr=d.price;
 document.getElementById('app').innerHTML=`
 <section class="hero ${d.hc||''}"><img src="${d.img}" alt="${esc(d.alt)}"><div class="wrap">
-<h1 class="xl rise">${esc(d.h1)}</h1><p class="lead rise2">${esc(d.sub)}</p>
-<div class="act rise2"><a class="btn" href="${d.tag[0]==='Nytt tilbud'?'#book':'https://focustrafikkskole.tabs.no/kalender'}">${esc(d.cta)}</a></div>
+<span class="status ${d.status} rise">${d.status==='now'?'Tilgjengelig nå':'Kommer snart'}</span><h1 class="xl rise">${esc(d.h1)}</h1><p class="lead rise2">${esc(d.sub)}</p>
+<div class="act rise2"><a class="btn" href="${d.status==='soon'?'#book':'https://focustrafikkskole.tabs.no/kalender'}">${esc(d.cta)}</a></div>
 <p class="tagline rise2">${esc(d.tag[0])} <b>${esc(d.tag[1])}</b></p></div></section>
 <section class="sec"><div class="wrap"><div class="st"><h2>${esc(d.st)}</h2><p class="lead">${esc(d.stp)}</p></div>
 ${d.nums?`<div class="nums">${d.nums.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`:''}</div></section>
@@ -192,11 +195,11 @@ ${MOD[d.mod]()}
 ${pr.rows.length?`<section class="sec"><div class="wrap pl"><div><p class="small">${esc(pr.lab)}</p><div class="big">${esc(pr.big)}</div><p class="lead" style="margin-top:24px">${esc(pr.note)}</p></div>
 <div class="rows">${pr.rows.map(r=>`<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div></div></section>`:''}
 <section class="sec paper"><div class="wrap faqw"><h2>Spørsmål.</h2><div class="faq">${d.faq.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}<p style="margin-top:28px"><a class="go" href="faq.html">Alle spørsmål og svar</a></p></div></div></section>
-<section class="sec navy" id="book"><div class="wrap cta"><div><h2>${esc(d.cta)}.</h2><p class="lead" style="margin-top:20px">${esc(pr.rows.length?'Fyll inn to felt, så tar vi kontakt.':pr.note)}</p><p style="margin-top:28px"><a class="go" href="https://focustrafikkskole.tabs.no/kalender">Eller book direkte i kalenderen</a></p></div>
+<section class="sec navy" id="book"><div class="wrap cta"><div><h2>${esc(d.cta)}.</h2><p class="lead" style="margin-top:20px">${esc(pr.rows.length?'Fyll inn to felt, så tar vi kontakt.':pr.note)}</p>${d.status==='now'?'<p style="margin-top:28px"><a class="go" href="https://focustrafikkskole.tabs.no/kalender">Eller book direkte i kalenderen</a></p>':''}</div>
 <form class="form" aria-label="${esc(d.cta)}"><div class="fields form">
 <fieldset class="pick"><legend>${esc(d.q[0])}</legend>${d.q[1].map((o,i)=>`<label><input type="radio" name="q" id="q${i}"${i?'':' checked'}><span>${esc(o)}</span></label>`).join('')}</fieldset>
-<div class="two"><label>Navn<input id="s-navn" autocomplete="name" required></label><label>Telefon<input id="s-tlf" type="tel" autocomplete="tel" required></label></div>
-<div style="margin-top:12px"><button class="btn">Send</button></div></div><p class="done">Takk. Vi tar kontakt med deg.</p></form></div></section>
+<div class="two"><label>Navn<input id="s-navn" autocomplete="name" required></label><label>Telefon<input id="s-tlf" type="tel" autocomplete="tel" required></label></div>${d.status==='soon'?'<label>E-post, for beskjed om oppstart<input id="s-epost" type="email" autocomplete="email"></label>':''}
+<div style="margin-top:12px"><button class="btn">${d.status==='soon'?'Meld interesse':'Send'}</button></div></div><p class="done">${d.status==='soon'?'Takk. Du står på interesselisten, og vi gir deg beskjed når vi starter.':'Takk. Vi tar kontakt med deg.'}</p></form></div></section>
 <a class="next" href="#${d.next}"><img src="${n.img}" alt=""><div class="wrap"><span>Neste</span><div class="xl" style="font:700 clamp(52px,9vw,132px)/.95 'Inter Tight';letter-spacing:-.045em">${esc(n.h1)}</div></div></a>`;
 if(d.mod==='checker')checker();
 }

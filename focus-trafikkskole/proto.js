@@ -4,7 +4,7 @@ const TEL='+4792324242',TELT='923 24 242',MAIL='post@focustrafikkskole.no';
 const BK='https://focustrafikkskole.tabs.no/kalender';
 const cur=page==='tjeneste'?(location.hash.slice(1)||'bil'):page;
 const L=(h,t,k)=>`<a href="${h}"${k===cur?' aria-current="page"':''}>${t}</a>`;
-const LIC=L('tjeneste.html#bil','Bil','bil')+L('tjeneste.html#mc','MC','mc')+L('tjeneste.html#tilhenger','Tilhenger','tilhenger')+L('tjeneste.html#bobil','Bobil','bobil');
+const LIC=L('tjeneste.html#bil','Bil','bil')+L('tjeneste.html#mc','MC <span class="status soon">Kommer snart</span>','mc')+L('tjeneste.html#tilhenger','Tilhenger','tilhenger')+L('tjeneste.html#bobil','Bobil <span class="status soon">Kommer snart</span>','bobil');
 const REST=L('kurs.html','Kurs','kurs')+L('priser.html','Priser','priser')+L('regler.html','Nye regler','regler')+L('om-oss.html','Om oss','om')+L('jobb.html','Jobb hos oss','jobb')+L('kontakt.html','Kontakt','kontakt');
 const h=document.createElement('div');
 h.innerHTML=`<header class="top"><div class="wrap">

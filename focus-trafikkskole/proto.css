@@ -1,13 +1,14 @@
-/* VOICE premium automotive, Scandinavian calm: few words, big pictures, lots of air
+/* VOICE premium and sporty: deep petrol, white and a bright brand yellow, cinematic graded photography
    IDEA a car configurator: choose your vehicle, see it full-bleed, one clear action
    PICTURE cinematic full-bleed driving photography; services as tall expanding panels
    COLOUR white and deep navy-petrol fields, orange only on the primary action and tiny marks
    TYPE Inter Tight (display, tight and heavy) + Inter
    LAYOUT full-screen hero, then alternating wide bands; phone: same order, swipeable service reel */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#071821);--ink:light-dark(#0a1a22,#eef3f5);--soft:light-dark(#5a6a72,#9fb1b9);
---paper:light-dark(#f3f5f6,#0b2230);--line:light-dark(#dde4e7,#1c3542);
---navy:#08202c;--navy2:#0d3444;--on:#eef4f6;--mute:#9db5bf;--or:#d4af37;--or2:#e2c158;--on-or:#08202c;
+--bg:light-dark(#ffffff,#06161c);--ink:light-dark(#0b2028,#eaf2f3);--soft:light-dark(#4f666e,#9db4ba);
+--paper:light-dark(#f1f6f6,#0a2129);--line:light-dark(#d9e4e6,#18333c);
+--navy:#0a3340;--navy2:#0e4a5c;--petrol:#0f5f73;--on:#eef6f7;--mute:#a7c3ca;
+--or:#f2c12e;--or2:#ffd450;--on-or:#0a3340;
 --ease:cubic-bezier(.2,.7,.1,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -220,3 +221,47 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:560px){.diff{grid-template-columns:1fr}}
 .src{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px}
 .ckopen{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== visual layer: brand palette, motion, compositions ===== */
+.foot{background:#062530}
+.foot .b{border-top-color:#15414f}
+.hero::after{background:linear-gradient(180deg,rgba(4,26,33,.7) 0%,rgba(4,26,33,.15) 22%,rgba(4,26,33,0) 34%,rgba(4,26,33,.12) 50%,rgba(5,30,38,.9) 100%)}
+.hero.drive::after{background:radial-gradient(ellipse 120% 90% at 60% 38%,transparent 42%,rgba(4,26,33,.5)),linear-gradient(180deg,rgba(4,26,33,.55) 0%,rgba(4,26,33,0) 28%,rgba(4,26,33,.15) 55%,rgba(5,30,38,.92) 100%)}
+.btn::after{content:"";width:14px;height:10px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 5h12M8 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 5h12M8 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .35s var(--ease)}
+.btn:hover::after{transform:translateX(4px)}
+.top .btn::after,.bar .btn::after,.ck .btn::after,.sheet .btn::after{display:none}
+.btn:hover{box-shadow:0 10px 30px -12px color-mix(in srgb,var(--or) 70%,transparent)}
+.btn.ghost:hover{box-shadow:none}
+.go::after{background:var(--or);height:2px}
+/* scroll reveals: progressive, content visible without JS */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rvc{clip-path:inset(14% 0 0 0 round 6px);transition:clip-path 1.3s var(--ease)}
+.rvc.in{clip-path:inset(0 0 0 0 round 6px)}
+.rvc img{transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.rvc.in img{transform:none}
+/* service marquee */
+.marq{background:var(--navy);color:var(--on);overflow:hidden;padding-block:clamp(18px,2.4vw,30px);border-bottom:1px solid #15414f}
+.marq .tr{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marq:hover .tr{animation-play-state:paused}
+.marq .tr div{display:flex;align-items:center;gap:clamp(24px,3vw,48px);padding-right:clamp(24px,3vw,48px);font:800 clamp(28px,4vw,56px)/1 "Inter Tight";letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
+.marq .tr a{text-decoration:none;color:transparent;-webkit-text-stroke:1.5px #d7e8ec;transition:color .3s}
+.marq .tr a:hover{color:var(--or);-webkit-text-stroke-color:var(--or)}
+.marq .tr i{width:12px;height:12px;border-radius:50%;background:var(--or);flex:none}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* photo page headers */
+.phead{position:relative;isolation:isolate;overflow:hidden;background:var(--navy)}
+.phead::before{content:"";position:absolute;inset:-4%;z-index:-2;background:var(--ph,none) center/cover;opacity:.42;animation:drift 32s ease-in-out infinite alternate}
+.phead::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(10,51,64,.96) 30%,rgba(10,51,64,.55) 75%,rgba(10,51,64,.35))}
+.phead h1{color:#fff}
+body[data-page=kurs]{--ph:url(img/elev-speil.webp)}body[data-page=priser]{--ph:url(img/landevei.webp)}body[data-page=faq]{--ph:url(img/vei.webp)}
+body[data-page=kontakt]{--ph:url(img/vei-luft.webp)}body[data-page=elevside]{--ph:url(img/elev-speil.webp)}body[data-page=personvern]{--ph:url(img/vei.webp)}
+body[data-page=book]{--ph:url(img/hero-sedan.webp)}body[data-page=blogg]{--ph:url(img/vei-luft.webp)}
+/* curved section edges */
+.curve{position:relative;z-index:1;border-radius:clamp(24px,4vw,56px) clamp(24px,4vw,56px) 0 0;margin-top:calc(-1*clamp(24px,4vw,56px))}
+.foot{border-radius:clamp(24px,4vw,56px) clamp(24px,4vw,56px) 0 0;margin-top:calc(-1*clamp(24px,4vw,56px));position:relative;z-index:1}
+/* yellow accents */
+.phead .crumb a:hover,.foot a:hover{color:var(--or)}
+.status.soon::before{box-shadow:inset 0 0 0 2px var(--or)}
+::selection{background:var(--or);color:var(--on-or)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.rvc{clip-path:none}.rvc img{transform:none}.marq .tr{animation:none}}

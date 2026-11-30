@@ -48,4 +48,16 @@ const m=MSG[fm.dataset.kind||'enquiry']||MSG.enquiry;const tel=(fm.querySelector
 const d=fm.querySelector('.done');if(d){d.innerHTML=`<h3>${m[0]}</h3><p class="small" style="margin-top:14px">Dette skjer nå:</p><ul class="next">${m[1].map(parts=>`<li>${parts.map(x=>x==='{tel}'?`<b>${esc2(tel)}</b>`:`<span>${x}</span>`).join(' ')}</li>`).join('')}</ul><p class="proto">Prototype: skjemaet er ikke koblet til et system ennå, så ingenting er sendt.</p>`}
 fm.classList.add('sent');d&&d.scrollIntoView({block:'nearest',behavior:'smooth'})});
 window.FT?.init();
+{const RV='.sec h2,.sec .lead,.facts>div,.roster>*,.diff>div,.arts>a,.rows>div,.quotes blockquote,.tl>div,.road>div,.lad>div,.paths>div,.nums>div,.facts3>div,.steps li,.choose a,.links a,.faq details,.prof article,.crew>*,.roles a,.facts-j>div,.seats,.cmp>div,.ov a,.vm>div,.pbox,.side,.list li,.note2>div,.chk';
+const RC='.why .ph,.ins .ph,.book .ph,.arts .im,.feat,.sh .pic,.comp .a,.comp .b';
+const ok='IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(ok){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const tag=(sel,cls)=>document.querySelectorAll(sel).forEach(el=>{if(el.dataset.rv||el.closest('.hero,.top,.sheet,.foot,.ck,.done,.phead'))return;el.dataset.rv='1';
+if(el.getBoundingClientRect().top<innerHeight*.9)return;const i=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(i,6)*.08+'s');el.classList.add(cls);io.observe(el)});
+const scan=()=>{tag(RV,'rv');tag(RC,'rvc')};let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,60)}).observe(document.body,{childList:true,subtree:true});
+requestAnimationFrame(scan)}}
+document.querySelectorAll('[data-rotate]').forEach(box=>{const it=[...box.querySelectorAll('.qw')];const dots=box.querySelector('.qd');if(it.length<2)return;let k=0,timer;
+const show=n=>{k=(n+it.length)%it.length;it.forEach((x,j)=>x.classList.toggle('on',j===k));dots&&[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',String(j===k)))};
+dots&&[...dots.children].forEach((d,j)=>d.addEventListener('click',()=>{show(j);clearInterval(timer)}));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>show(k+1),6500);box.addEventListener('mouseenter',()=>clearInterval(timer))}show(0)});
 }

@@ -37,6 +37,27 @@
 .revs .rh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .revs blockquote{margin:0;font:500 clamp(18px,1.6vw,21px)/1.5 Inter;letter-spacing:-.005em}
 @media(max-width:860px){.revs{grid-template-columns:1fr}}
+.comp{position:relative;padding:0 12% 14% 0}
+.comp .a{border-radius:6px;overflow:hidden;aspect-ratio:4/5}
+.comp .a img{width:100%;height:100%;object-fit:cover}
+.comp .b{position:absolute;right:0;bottom:0;width:48%;aspect-ratio:1;border-radius:6px;overflow:hidden;border:8px solid var(--bg);box-shadow:0 30px 60px -30px rgba(10,51,64,.5)}
+.comp .b img{width:100%;height:100%;object-fit:cover}
+.comp::before{content:"";position:absolute;left:-18px;top:-18px;width:38%;height:38%;background:var(--or);border-radius:6px;z-index:-1}
+.comp{isolation:isolate}
+.comp .tagy{position:absolute;left:24px;bottom:calc(14% + 24px);background:var(--navy);color:#fff;font:700 15px Inter;padding:10px 16px;border-radius:99px}
+@media(max-width:860px){.comp{order:2;padding:0 10% 18% 0}.comp .a{aspect-ratio:4/3}}
+.qband{position:relative;isolation:isolate;overflow:hidden;color:#fff;padding-block:clamp(110px,14vw,200px) clamp(90px,12vw,170px)}
+.qband>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.qband::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,51,64,.92),rgba(10,51,64,.62) 60%,rgba(10,51,64,.35))}
+.qs{display:grid;margin-top:22px;max-width:min(860px,100%)}
+.qw{grid-area:1/1;margin:0;font:700 clamp(24px,2.9vw,42px)/1.2 "Inter Tight";letter-spacing:-.03em;opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease);pointer-events:none}
+.qw.on{opacity:1;transform:none;pointer-events:auto}
+.qf{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px;margin-top:40px}
+.qd{display:flex;gap:10px}
+.qd button{width:34px;height:4px;border:0;border-radius:2px;background:#ffffff55;cursor:pointer;padding:0;transition:background .3s,width .3s}
+.qd button[aria-current=true]{background:var(--or);width:54px}
+.qd button:focus-visible{outline:2px solid var(--or);outline-offset:6px}
+@media(prefers-reduced-motion:reduce){.qw{transition:none}}
 /* 4 · instructors */
 .ins{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:end}
 .ins .ph{overflow:hidden;border-radius:6px;aspect-ratio:5/4}
@@ -78,11 +99,12 @@
 </div>
 </section>
 
+<div class="marq" aria-hidden="true"><div class="tr"><div><a href="tjeneste.html#bil" tabindex="-1">Bil</a><i></i><a href="tjeneste.html#mc" tabindex="-1">MC</a><i></i><a href="tjeneste.html#tilhenger" tabindex="-1">Tilhenger</a><i></i><a href="tjeneste.html#bobil" tabindex="-1">Bobil</a><i></i><a href="kurs.html" tabindex="-1">Kurs</a><i></i></div><div><a href="tjeneste.html#bil" tabindex="-1">Bil</a><i></i><a href="tjeneste.html#mc" tabindex="-1">MC</a><i></i><a href="tjeneste.html#tilhenger" tabindex="-1">Tilhenger</a><i></i><a href="tjeneste.html#bobil" tabindex="-1">Bobil</a><i></i><a href="kurs.html" tabindex="-1">Kurs</a><i></i></div></div></div>
 <section class="sec" id="kjoretoy" style="padding-bottom:clamp(40px,5vw,72px)">
 <div class="wrap reel-h"><h2>Hva vil du kjøre?</h2><p class="lead">Fire veier til førerkortet. Velg kjøretøy for opplæring, priser og neste steg.</p></div>
 <div class="reel">
 <a class="v" href="tjeneste.html#bil"><span class="new status now">Tilgjengelig nå</span><img src="img/elev-speil.webp" alt="Elev bak rattet med trafikklærer" loading="lazy"><div class="t"><div class="n">Bil</div><span class="s">Klasse B</span><div class="m"><span>Se opplæringen</span><span class="go"></span></div></div></a>
-<a class="v" href="tjeneste.html#mc"><span class="new status soon">Kommer snart</span><img src="img/mc-skole.webp" alt="Øvingsmotorsykler klare for opplæring" loading="lazy"><div class="t"><div class="n">MC</div><span class="s">AM146, A1, A2 og A</span><div class="m"><span>Meld interesse</span><span class="go"></span></div></div></a>
+<a class="v" href="tjeneste.html#mc"><span class="new status soon">Kommer snart</span><img src="img/mc-sving.webp" alt="Motorsyklist i sving på landevei" loading="lazy"><div class="t"><div class="n">MC</div><span class="s">AM146, A1, A2 og A</span><div class="m"><span>Meld interesse</span><span class="go"></span></div></div></a>
 <a class="v" href="tjeneste.html#tilhenger"><span class="new status now">Tilgjengelig nå</span><img src="img/campingvogn.webp" alt="Bil med campingvogn på fjellvei" loading="lazy"><div class="t"><div class="n">Tilhenger</div><span class="s">BE og B96</span><div class="m"><span>Hvilken trenger du?</span><span class="go"></span></div></div></a>
 <a class="v" href="tjeneste.html#bobil"><span class="new status soon">Kommer snart</span><img src="img/bobil.webp" alt="Bobil på grusvei i fjellet" loading="lazy"><div class="t"><div class="n">Bobil</div><span class="s">Bobilkurs og klasse C1</span><div class="m"><span>Meld interesse</span><span class="go"></span></div></div></a>
 </div>
@@ -90,7 +112,7 @@
 
 <section class="sec" style="padding-top:clamp(60px,8vw,120px)">
 <div class="wrap why">
-<div class="ph"><img class="par" src="img/landevei.webp" alt="Elev kjører på landevei" loading="lazy"></div>
+<div class="comp"><div class="a"><img class="par" src="img/landevei.webp" alt="Elev kjører på landevei" loading="lazy"></div><div class="b"><img src="img/instruktor.webp" alt="Trafikklærer gir veiledning ved øvingsbil" loading="lazy"></div><span class="tagy">Siden 2017</span></div>
 <div>
 <h2>Trygg i bilen. Trygg i trafikken.</h2>
 <p class="lead" style="margin-top:24px">Vi tar hensyn til hvor du er og hvor du skal. Målet er ikke bare å bestå, men å bli en sjåfør som kjører trygt resten av livet.</p>
@@ -102,17 +124,22 @@
 </div>
 </div>
 </div>
-<div class="wrap revs">
-<div class="rh"><p class="small">Fra elevene</p><a class="go" href="om-oss.html#elever">Flere anmeldelser</a></div>
-<blockquote>«Veldig bra trafikkskole, fikk lappen raskt og til mindre pris en forventet. Kan absolutt anbefales.»</blockquote>
-<blockquote>«Bra skole, flinke lærere. Fleksible og løsningsorienterte. Kan fagstoffet godt, lærer det bort på en god og forståelig måte.»</blockquote>
-<blockquote>«Kan virkelig anbefale Focus Trafikkskole videre. Både til de som blir 18 år, og oss voksne.»</blockquote>
-</div>
 </section>
+<section class="qband" data-rotate>
+<img class="par" src="img/vei-luft.webp" alt="Luftfoto av vei gjennom skog" loading="lazy">
+<div class="wrap">
+<p class="small" style="color:#d7e8ec">Fra elevene</p>
+<div class="qs">
+<blockquote class="qw">«Veldig bra trafikkskole, fikk lappen raskt og til mindre pris en forventet. Kan absolutt anbefales.»</blockquote>
+<blockquote class="qw">«Bra skole, flinke lærere. Fleksible og løsningsorienterte. Kan fagstoffet godt, lærer det bort på en god og forståelig måte.»</blockquote>
+<blockquote class="qw">«Kan virkelig anbefale Focus Trafikkskole videre. Både til de som blir 18 år, og oss voksne.»</blockquote>
+</div>
+<div class="qf"><div class="qd" role="group" aria-label="Velg anmeldelse"><button type="button" aria-label="Anmeldelse 1"></button><button type="button" aria-label="Anmeldelse 2"></button><button type="button" aria-label="Anmeldelse 3"></button></div><a class="go" href="om-oss.html#elever" style="color:#fff">Flere anmeldelser</a></div>
+</div></section>
 
-<section class="sec navy" id="lærere">
+<section class="sec navy curve" id="lærere">
 <div class="wrap ins">
-<div class="ph"><img class="par" src="img/instruktor.webp" alt="Trafikklærer gir veiledning ved øvingsbil" loading="lazy"></div>
+<div class="ph"><img class="par" src="img/hero-time.webp" alt="Trafikklærer og elev i bil sett fra baksetet" loading="lazy"></div>
 <div>
 <h2>Lærerne bak rattet.</h2>
 <p class="lead" style="margin-top:24px">Rolige, tydelige og tålmodige. Du får tilbakemeldinger du kan bruke, og en plan som passer deg.</p>

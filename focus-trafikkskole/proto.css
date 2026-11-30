@@ -1,15 +1,13 @@
-/* VOICE premium automotive, Scandinavian calm: few words, big pictures, lots of air
+/* VOICE cinematic premium: night-blue graded photography, bold type, one orange action
    IDEA a car configurator: choose your vehicle, see it full-bleed, one clear action
    PICTURE cinematic full-bleed driving photography; services as tall expanding panels
-   COLOUR white and deep navy-petrol fields, orange only on the primary action and tiny marks
+   COLOUR one dark world: blue-black ground, cool grey text, orange only on booking
    TYPE Inter Tight (display, tight and heavy) + Inter
    LAYOUT full-screen hero, then alternating wide bands; phone: same order, swipeable service reel */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#071821);--ink:light-dark(#0a1a22,#eef3f5);--soft:light-dark(#5a6a72,#9fb1b9);
---paper:light-dark(#f3f5f6,#0b2230);--line:light-dark(#dde4e7,#1c3542);
---navy:#08202c;--navy2:#0d3444;--on:#eef4f6;--mute:#9db5bf;--or:#ff5a1f;--or2:#e8480f;
+:root{color-scheme:dark;
+--bg:#060f16;--ink:#eef3f6;--soft:#93a4af;--paper:#0a1722;--line:#1a2b37;
+--navy:#0b1a25;--navy2:#0d2230;--on:#eef3f6;--mute:#93a4af;--or:#ff5a1f;--or2:#e8480f;
 --ease:cubic-bezier(.2,.7,.1,1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -41,14 +39,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 /* header */
 .top{position:fixed;inset:0 0 auto;z-index:40;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
 .top .wrap{display:flex;align-items:center;gap:28px;height:84px;transition:height .35s}
-.top.solid{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.top.solid{background:rgba(6,15,22,.82);backdrop-filter:blur(16px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .top.solid .wrap{height:68px}
 .logo{display:block;flex:none}
 .logo img{height:34px;width:auto}
 .logo .dk{display:none}
-.top.solid .logo .lt{display:none}.top.solid .logo .dk{display:block}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top.solid .logo .lt{display:block}:root:not([data-theme=light]) .top.solid .logo .dk{display:none}}
-:root[data-theme=dark] .top.solid .logo .lt{display:block}:root[data-theme=dark] .top.solid .logo .dk{display:none}
 .nav{display:flex;gap:26px;margin-left:auto}
 .nav a{text-decoration:none;font-size:15px;font-weight:500;opacity:.86;position:relative;padding:6px 0}
 .nav a:hover,.nav a[aria-current]{opacity:1}
@@ -69,10 +64,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;display:flex;align-items:flex-end}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:settle 2.6s var(--ease) both}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,30,.55) 0%,rgba(6,22,30,0) 26%,rgba(6,22,30,0) 42%,rgba(6,22,30,.82) 100%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(48px,8vh,96px)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 120% 90% at 60% 40%,transparent 40%,rgba(4,10,15,.55)),linear-gradient(180deg,rgba(4,10,15,.6) 0%,rgba(4,10,15,.05) 28%,rgba(4,10,15,.2) 55%,rgba(6,15,22,.96) 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,8vh,96px)}
 .hero h1{max-width:12ch}
-.hero .lead{color:#d7e4e8;margin-top:22px}
+.hero .lead{color:#c9d4db;margin-top:22px}
+.hero h1{text-shadow:0 2px 40px rgba(0,0,0,.35)}
 .hero .act{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px;margin-top:36px}
 .rise{animation:rise 1s .25s var(--ease) both}
 .rise2{animation:rise 1s .45s var(--ease) both}
@@ -92,7 +89,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .pick legend{font-size:14px;font-weight:500;margin-bottom:10px}
 .pick label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 35%,transparent);cursor:pointer;font-size:15px;font-weight:500;transition:background .2s}
 .pick input{position:absolute;opacity:0;width:1px;height:1px}
-.pick label:has(input:checked){background:var(--ink);color:var(--bg);box-shadow:none}
+.pick label:has(input:checked){background:#fff;color:#060f16;box-shadow:none}
 .navy .pick label:has(input:checked){background:#fff;color:var(--navy)}
 .pick label:has(input:focus-visible){outline:2px solid var(--or);outline-offset:2px}
 .done{display:none;font:600 clamp(22px,2.4vw,30px)/1.25 "Inter Tight";letter-spacing:-.02em}
@@ -108,12 +105,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .faq details p{padding:0 0 26px;color:var(--soft);max-width:64ch}
 
 /* footer */
-.foot{background:var(--navy);color:var(--mute);padding-block:80px 36px;font-size:15px}
+.foot{background:#03090d;color:var(--mute);padding-block:80px 36px;font-size:15px}
 .foot .g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
 .foot h4{color:#fff;font:600 15px Inter;margin:0 0 16px}
 .foot a{display:block;text-decoration:none;padding:4px 0}
 .foot a:hover{color:#fff}
-.foot .b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:64px;padding-top:24px;border-top:1px solid #1d4352;font-size:13px}
+.foot .b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:13px}
 @media(max-width:860px){.foot .g{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.foot .g{grid-template-columns:1fr}}
 .bar{display:none}

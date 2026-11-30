@@ -7,7 +7,7 @@ const cur=page==='tjeneste'?(location.hash.slice(1)||'bil'):page;
 const links=NAV.map(n=>`<a href="${n[0]}"${n[2]===cur?' aria-current="page"':''}>${n[1]}</a>`).join('');
 const h=document.createElement('div');
 h.innerHTML=`<header class="top"><div class="wrap">
-<a class="logo" href="index.html" aria-label="Focus Trafikkskole"><img class="lt" src="img/logo-hvit.png" alt="Focus Trafikkskole" width="128" height="34"><img class="dk" src="img/logo.png" alt="" width="128" height="34"></a>
+<a class="logo" href="index.html" aria-label="Focus Trafikkskole"><img class="lt" src="img/logo-hvit.png" alt="Focus Trafikkskole" width="128" height="34"></a>
 <nav class="nav" aria-label="Hovedmeny">${links}</nav>
 <div class="lang" role="group" aria-label="Språk"><button type="button" data-l="no" aria-pressed="true">NO</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
 <a class="btn" href="${BK}">Book time</a>

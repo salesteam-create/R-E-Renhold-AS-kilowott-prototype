@@ -265,3 +265,8 @@ body[data-page=book]{--ph:url(img/hero-sedan.webp)}body[data-page=blogg]{--ph:ur
 .status.soon::before{box-shadow:inset 0 0 0 2px var(--or)}
 ::selection{background:var(--or);color:var(--on-or)}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.rvc{clip-path:none}.rvc img{transform:none}.marq .tr{animation:none}}
+
+.crumb a{text-decoration:none;transition:color .2s}
+.crumb a:hover{color:var(--or)}
+.hero .crumb{margin-bottom:22px;font-size:14px}
+.hero.c .crumb{justify-content:center}

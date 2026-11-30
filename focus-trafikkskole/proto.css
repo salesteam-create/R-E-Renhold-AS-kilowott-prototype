@@ -26,7 +26,7 @@ p{margin:0}
 .deep{background:var(--deep);color:var(--on-deep)}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:60ch}
 .deep .lead{color:#b9d3d9}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,transform .15s}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,transform .15s}
 .btn:active{transform:translateY(1px)}
 .btn-go{background:var(--signal);color:#fff}
 .btn-go:hover{background:var(--signal-d)}
@@ -99,3 +99,12 @@ p{margin:0}
 
 [hidden]{display:none!important}
 .spot .lead{color:#b9d3d9}
+.logo .lg{height:40px;width:auto}
+.lg-l{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-d{display:none}:root:not([data-theme=light]) .lg-l{display:block}}
+:root[data-theme=dark] .lg-d{display:none}:root[data-theme=dark] .lg-l{display:block}
+.lang{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lang button{min-width:40px;min-height:34px;border:0;border-radius:999px;background:none;color:var(--soft);font:700 13px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:1080px){.lang{margin-left:auto}.menu{margin-left:0}}
+@media(max-width:420px){.logo .lg{height:32px}.top .wrap{gap:12px}}

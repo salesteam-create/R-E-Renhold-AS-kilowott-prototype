@@ -100,6 +100,7 @@
 </head>
 <body data-page="tjeneste">
 <main id="app"></main>
+<script src="i18n.js"></script>
 <script src="proto.js"></script>
 <script>
 {
@@ -193,7 +194,7 @@ document.querySelectorAll('.nav a,.drawer a').forEach(a=>{a.toggleAttribute('ari
 const others=Object.keys(S).filter(x=>x!==key).slice(0,3);
 document.getElementById('app').innerHTML=`
 <section class="wrap sh"><div>
-<div class="crumb"><a href="hjem.html">Hjem</a> / Førerkort / ${esc(d.nav)}</div>
+<div class="crumb"><a href="index.html">Hjem</a> / Førerkort / ${esc(d.nav)}</div>
 <h1>${esc(d.h1)}</h1><p class="lead">${esc(d.lead)}</p>
 <div class="cta"><a class="btn btn-go" href="#kontakt">${esc(d.cta)}</a><a class="btn btn-ghost" href="tel:+4751000000">Ring 51 00 00 00</a></div>
 <div class="facts">${d.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>

@@ -1,0 +1,312 @@
+<title>Focus Trafikkskole Proposal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work document for a busy owner: decision first, scannable
+   IDEA a road map: where Focus is today and the lanes it grows into
+   PICTURE a 2026 to 2031 roadmap of services, rule changes and team seats
+   COLOUR white, deep petrol leading, signal orange for the few things that matter
+   TYPE Archivo (signage) + Inter
+   LAYOUT title and ask across the top, roadmap full width beneath; phone stacks by year */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1519);--ink:light-dark(#0d1b22,#e9f0f2);--soft:light-dark(#4f5f67,#a9b8be);--mist:light-dark(#eef3f4,#112129);--line:light-dark(#d6e0e3,#22363f);--petrol:light-dark(#0b4a5a,#4fb3c8);--deep:#06303b;--signal:#ff5a1f;--weak:light-dark(#c2410c,#ff8a5c);--mid:light-dark(#a16207,#e8b84a);--good:light-dark(#0f7a4a,#4cd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.w{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:110%;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;max-width:20ch}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.sec{padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+.sub{color:var(--soft);max-width:68ch;font-size:17px}
+a{color:var(--petrol)}
+.top{padding-block:clamp(28px,4vw,52px) 28px}
+.top .meta{font-size:14px;color:var(--soft);margin-bottom:18px}
+.ask{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,64px);align-items:end}
+.ask .sub{margin-top:16px}
+.open{display:grid;gap:8px}
+.open a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.open a:hover{border-color:var(--petrol)}
+.open a span{font-weight:400;color:var(--soft);font-size:14px;text-align:right}
+.open a.main{background:var(--signal);border-color:var(--signal);color:#fff}
+.open a.main span{color:#fff}
+@media(max-width:860px){.ask{grid-template-columns:1fr}}
+.map{margin-top:36px;border-radius:20px;background:var(--deep);color:#e6f2f4;padding:clamp(18px,3vw,32px);overflow:hidden}
+.map .yrs,.map .ln{display:grid;grid-template-columns:110px repeat(6,minmax(0,1fr));gap:8px}
+.map .yrs div{font:800 18px Archivo;font-stretch:112%;color:#fff;padding-bottom:10px;border-bottom:4px dashed #ffffff40}
+.map .yrs div:first-child{border:0}
+.map .ln{padding-block:14px;border-bottom:1px solid #ffffff1c;align-items:start}
+.map .ln:last-child{border:0}
+.map .lab{font-weight:700;font-size:14px;color:#9fc4cc;padding-top:6px}
+.map .it{border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.35;background:#ffffff14}
+.map .it b{display:block;color:#fff;font-size:14px}
+.map .it.now{background:#2b6f7f}
+.map .it.new{background:var(--signal);color:#fff}
+.map .it.rule{background:#ffffff0f;border:1px solid #ffffff40}
+.map .it .y{display:none}
+.seats{display:flex;gap:6px;flex-wrap:wrap;padding-top:4px}
+.seats i{width:22px;height:22px;border-radius:50%;border:3px solid #fff}
+.seats i.e{border:2px dashed #ffffff90}
+.map .note{font-size:13px;color:#9fc4cc;margin-top:14px}
+@media(max-width:760px){.map .yrs{display:none}.map .ln{display:flex;flex-direction:column;gap:8px}.map .ln>div:empty{display:none}.map .it .y{display:inline;font-weight:700;color:#fff;margin-right:6px}}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:13px;color:var(--soft);font-weight:600;border-bottom:2px solid var(--ink)}
+.r{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;color:#fff}
+.r.w{background:var(--weak)}.r.m{background:var(--mid)}.r.g{background:var(--good)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.why div{padding:20px;border-radius:14px;background:var(--mist)}
+.why em{font:800 28px Archivo;font-style:normal;color:var(--signal)}
+.why h3{margin:6px 0 8px}
+.why p{font-size:15px;color:var(--soft)}
+.why p b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.why{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.why{grid-template-columns:1fr}}
+.callout{margin-top:20px;padding:16px 18px;border-left:4px solid var(--signal);background:var(--mist);border-radius:0 12px 12px 0;font-size:15px}
+.recs{counter-reset:r;display:grid;gap:10px;margin-top:20px}
+.recs li{list-style:none;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.recs li::before{counter-increment:r;content:counter(r);width:32px;height:32px;border-radius:50%;background:var(--petrol);color:var(--bg);display:grid;place-items:center;font:800 15px Archivo}
+.recs{padding:0;margin-bottom:0}
+.tree{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.tree .root{grid-column:1/-1;justify-self:start;padding:10px 18px;border-radius:10px;background:var(--petrol);color:var(--bg);font-weight:700}
+.br{border:1px solid var(--line);border-radius:14px;padding:16px}
+.br b{display:block;margin-bottom:8px}
+.br ul{margin:0;padding-left:18px;color:var(--soft);font-size:14.5px}
+.br li{margin:3px 0}
+.br .nw{color:var(--signal);font-weight:700;font-size:12px;margin-left:4px}
+.br.fut{border-style:dashed}
+@media(max-width:900px){.tree{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.tree{grid-template-columns:1fr}}
+.wf{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(24px,4vw,56px);align-items:start;margin-top:24px}
+.frame{border:2px solid var(--ink);border-radius:14px;padding:10px;display:grid;gap:6px;font-size:12.5px}
+.frame div{border-radius:6px;background:var(--mist);padding:8px 10px;font-weight:600}
+.frame .hl{background:color-mix(in srgb,var(--signal) 22%,var(--bg))}
+.frame .hero{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:none;padding:0}
+.frame .hero div{min-height:64px}
+.mods{display:grid;gap:12px}
+.mods div{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.mods em{font:800 16px Archivo;font-style:normal;color:var(--signal)}
+.mods p{font-size:15px;color:var(--soft)}
+.mods b{color:var(--ink)}
+@media(max-width:760px){.wf{grid-template-columns:1fr}.frame{max-width:340px}}
+.pr td:nth-child(2),.pr td:nth-child(3),.pr th:nth-child(2),.pr th:nth-child(3){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pr tfoot td{font-weight:800;font-size:17px;border-top:2px solid var(--ink);border-bottom:0}
+.pr small{display:block;color:var(--soft);font-size:13.5px;margin-top:3px}
+.rec{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:22px;border-radius:16px;background:var(--deep);color:#e6f2f4}
+.rec .n{font:800 clamp(26px,3.4vw,40px) Archivo;font-stretch:110%;color:#fff;white-space:nowrap}
+@media(max-width:640px){.rec{grid-template-columns:1fr}}
+.fn{font-size:13px;color:var(--soft);margin-top:28px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:6px}
+ul.tight{margin:10px 0 0;padding-left:20px}
+ul.tight li{margin:5px 0}
+.kw td:first-child{font-weight:600;white-space:nowrap}
+.kw td:nth-child(3){font-size:13.5px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 6px}}
+</style>
+
+<header class="w top">
+<div class="meta">Website proposal · Focus Trafikkskole AS, Stavanger · November 2026</div>
+<div class="ask">
+<div><h1>A website built for the driving school Focus wants to become</h1>
+<p class="sub">Today the site sells one thing well: the car licence. The proposal rebuilds it around four clear licence journeys (car, trailer, MC, motorhome), a recruitment section, and the 2027 to 2029 rule changes, so it can carry up to five new instructors without another rebuild.</p></div>
+<nav class="open" aria-label="Open the prototype">
+<a class="main" href="index.html">Homepage prototype <span>Open</span></a>
+<a href="tjeneste.html#tilhenger">Trailer page BE/B96 <span>with weight checker</span></a>
+<a href="tjeneste.html#mc">MC page <span>new service</span></a>
+<a href="tjeneste.html#bobil">Motorhome page <span>new service</span></a>
+<a href="jobb.html">Recruitment page <span>Jobb hos oss</span></a>
+</nav>
+</div>
+<div class="map" aria-label="Growth roadmap 2026 to 2031">
+<div class="yrs"><div></div><div>2026</div><div>2027</div><div>2028</div><div>2029</div><div>2030</div><div>2031</div></div>
+<div class="ln"><div class="lab">Services</div>
+<div class="it now"><span class="y">2026</span><b>B, BE/B96, courses</b>Relaunch with trailer push</div>
+<div class="it new"><span class="y">2027</span><b>MC, all classes</b>Waitlist from launch day</div>
+<div></div>
+<div class="it new"><span class="y">2029</span><b>Motorhome and C1</b>Course for 4 250 kg rule</div>
+<div class="it"><span class="y">2030</span><b>Room for more</b>New class = new page from template</div>
+<div></div></div>
+<div class="ln"><div class="lab">Rules</div>
+<div></div>
+<div class="it rule"><span class="y">Nov 2027</span><b>4 250 kg EVs on B</b>Adopted</div>
+<div class="it rule"><span class="y">Nov 2028</span><b>Licence at 17</b>Accompanied driving, adopted</div>
+<div class="it rule"><span class="y">2029</span><b>Motorhomes 4 250 kg on B</b>Proposed, on consultation</div>
+<div></div><div></div></div>
+<div class="ln"><div class="lab">Team</div>
+<div><div class="seats"><i></i><i></i></div></div>
+<div><div class="seats"><i></i><i></i><i class="e"></i></div></div>
+<div><div class="seats"><i></i><i></i><i class="e"></i><i class="e"></i></div></div>
+<div><div class="seats"><i></i><i></i><i class="e"></i><i class="e"></i><i class="e"></i></div></div>
+<div><div class="seats"><i></i><i></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i></div></div>
+<div><div class="seats"><i></i><i></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i></div></div></div>
+<p class="note">Filled seats are today's instructors, dashed seats are planned hires. Rule dates from Statens vegvesen (adopted) and the 2029 motorhome consultation (proposed, not final).</p>
+</div>
+</header>
+
+<section class="w sec">
+<h2>1. The current site: what works and what holds it back</h2>
+<p class="sub">Reviewed focustrafikkskole.no on desktop and mobile. The foundation is honest and useful. The problems are structure, imagery and the path to action.</p>
+<div class="tbl" style="margin-top:24px"><table>
+<thead><tr><th>Area</th><th></th><th>What we found</th></tr></thead>
+<tbody>
+<tr><td>Prices and FAQ</td><td><span class="r g">Strong</span></td><td>Full, itemised prices and 14 practical FAQ answers. Rare among driving schools and worth keeping front and centre.</td></tr>
+<tr><td>Reviews</td><td><span class="r g">Strong</span></td><td>Many genuine, warm reviews. But the carousel repeats the same quotes, and they are not linked to a source such as Google.</td></tr>
+<tr><td>Homepage message</td><td><span class="r w">Weak</span></td><td>"Veien til førerkortet" could be any school. The stats counters start at "0+" and only count up with JavaScript, so search engines see zero. "45+ drivers trained" also undersells a school running since 2017.</td></tr>
+<tr><td>Navigation</td><td><span class="r w">Weak</span></td><td>All services sit under one generic "Kurs" entry. Trailer licences are card 5 of 6 on the homepage. Nothing invites MC, motorhome or job seekers.</td></tr>
+<tr><td>Imagery</td><td><span class="r w">Weak</span></td><td>Stock photos throughout. The car licence card shows a businessman <b>using a phone while driving</b>, the wrong message for a driving school. A team card uses a light-trail picture instead of a portrait.</td></tr>
+<tr><td>Path to action</td><td><span class="r w">Weak</span></td><td>The main CTA "Påmelding" sends people straight to an external Tabs calendar. No short enquiry form, no click-to-call in the hero, no sticky mobile action.</td></tr>
+<tr><td>Consistency</td><td><span class="r m">Fix</span></td><td>Basic course priced as kr 3 500 in the FAQ, kr 4 000 in the package and kr 1 000 in the list. "No manual gearbox" repeated in bold as the first thing under services.</td></tr>
+<tr><td>SEO</td><td><span class="r m">Fix</span></td><td>Homepage title targets "Profesjonell opplæring i Stavanger" instead of the terms people search (trafikkskole Stavanger, kjøreskole Stavanger). Service pages are thin. No blog or guide content. The English version is a real asset.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="w sec">
+<h2>Why the BE and B96 page gets no enquiries</h2>
+<p class="sub">The service is good and fairly priced. The page answers questions customers do not ask, and hides the ones they do.</p>
+<div class="why">
+<div><em>1</em><h3>Hard to find</h3><p>No menu entry and fifth in line on the homepage. <b>Fix:</b> own menu item, a homepage spotlight and a seasonal banner from February to May.</p></div>
+<div><em>2</em><h3>Opens with regulations</h3><p>The page leads with curriculum codes 2.1 to 4.3. <b>Fix:</b> lead with the use case: caravan, boat trailer, horse trailer.</p></div>
+<div><em>3</em><h3>"Which one do I need?"</h3><p>Weight rules confuse people, so they leave. <b>Fix:</b> a one-minute weight checker that gives the answer and a matching CTA.</p></div>
+<div><em>4</em><h3>Best argument buried</h3><p>B96 needs <b>no driving test</b>. That is mentioned once, mid-paragraph. <b>Fix:</b> say it in the hero and on the homepage.</p></div>
+<div><em>5</em><h3>One big commitment</h3><p>The only CTA is a booking calendar on another site. <b>Fix:</b> a two-field enquiry with "what are you towing?", plus phone.</p></div>
+<div><em>6</em><h3>No demand created</h3><p>Trailer demand peaks before summer and nothing targets it. <b>Fix:</b> guide content, Google Ads in season, real photos of Focus's own car and trailer.</p></div>
+</div>
+<p class="callout"><b>Check tracking first.</b> Bookings happen inside Tabs, so "zero conversions" may partly be zero <i>measured</i> conversions. We would set up click and form tracking before launch so the before and after is real.</p>
+</section>
+
+<section class="w sec">
+<h2>2. Recommendations</h2>
+<div class="two">
+<ol class="recs">
+<li><div><b>Organise around licences, not courses.</b> Four journeys (B, trailer, MC, motorhome) with the same page template, so a new class is a new page, not a redesign.</div></li>
+<li><div><b>Give every page two exits.</b> Book in Tabs for ready buyers, a two-field enquiry for everyone else, and a sticky call/book bar on mobile.</div></li>
+<li><div><b>Replace stock photos with one local shoot.</b> Real instructors, Focus cars, a trailer, Madlaveien and familiar Stavanger roads.</div></li>
+</ol>
+<ol class="recs" start="4" style="counter-reset:r 3">
+<li><div><b>Own the rule changes.</b> A "Nye regler" hub for 17-year-olds, heavier EVs and motorhomes. Few local schools explain these well yet.</div></li>
+<li><div><b>Launch new services with waitlists.</b> MC and motorhome pages go live before the service, collecting interest and proving demand.</div></li>
+<li><div><b>Recruit through the site.</b> A real careers page, linked from the team section, so candidates see the growth plan.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="w sec">
+<h2>3. Sitemap</h2>
+<p class="sub">Built to grow: dashed boxes are added later without changing the navigation.</p>
+<div class="tree">
+<div class="root">Hjem</div>
+<div class="br"><b>Førerkort</b><ul><li>Bil, klasse B</li><li>Tilhenger, BE og B96</li><li>MC, alle klasser <span class="nw">NEW</span></li><li>Bobil og C1 <span class="nw">NEW</span></li></ul></div>
+<div class="br"><b>Kurs og priser</b><ul><li>Trafikalt grunnkurs</li><li>Trafikant i mørket</li><li>Førstehjelp</li><li>Lastsikring</li><li>Full prisliste</li></ul></div>
+<div class="br"><b>Nye regler <span class="nw">NEW</span></b><ul><li>Førerkort som 17-åring</li><li>Elbil og hybrid 4 250 kg</li><li>Bobil 4 250 kg på B</li></ul></div>
+<div class="br"><b>Om Focus</b><ul><li>Lærerne (en profil per lærer)</li><li>Anmeldelser</li><li>Kontakt og booking</li></ul></div>
+<div class="br"><b>Jobb hos oss <span class="nw">NEW</span></b><ul><li>Ledige stillinger</li><li>Bli trafikklærer</li></ul></div>
+<div class="br"><b>Tips og råd <span class="nw">NEW</span></b><ul><li>Guides and seasonal articles</li></ul></div>
+<div class="br fut"><b>Future classes</b><ul><li>C1E, BE for vans, oppfriskningskurs</li><li>New locations</li></ul></div>
+<div class="br fut"><b>English</b><ul><li>Mirror of key pages</li></ul></div>
+</div>
+</section>
+
+<section class="w sec">
+<h2>4 to 6. Prototype pages</h2>
+<p class="sub">The <a href="index.html">homepage</a>, the <a href="tjeneste.html#tilhenger">service template</a> (shown for trailer, <a href="tjeneste.html#mc">MC</a>, <a href="tjeneste.html#bobil">motorhome</a> and <a href="tjeneste.html#klasse-b">car</a>) and the <a href="jobb.html">recruitment page</a> are clickable, in Norwegian and mobile-ready. Photos are free stand-ins for the planned shoot.</p>
+<div class="wf">
+<div class="frame" aria-label="Service page wireframe">
+<div class="hero"><div>H1, price, 2 CTAs, 3 facts</div><div>Photo</div></div>
+<div>Who it is for (4 use cases)</div>
+<div class="hl">Decision tool</div>
+<div>Training steps</div>
+<div>Price box | FAQ</div>
+<div class="hl">Enquiry with service question</div>
+<div>Other licences</div>
+</div>
+<div class="mods">
+<div><em>1</em><p><b>Hero answers three questions:</b> what is it, what does it cost, how do I start. Two CTAs: book or call.</p></div>
+<div><em>2</em><p><b>Use cases</b> in the customer's words: caravan, boat trailer, first MC, rental motorhome.</p></div>
+<div><em>3</em><p><b>One decision tool per service:</b> weight checker (trailer), class ladder by age (MC), two paths by weight (motorhome).</p></div>
+<div><em>4</em><p><b>Steps and price together,</b> so nobody has to search for what is included.</p></div>
+<div><em>5</em><p><b>Short enquiry</b> with one service question, which also tells the instructor what to prepare.</p></div>
+<div><em>6</em><p><b>Recruitment</b> is surfaced in three places: an empty "your seat?" card in the team grid, the footer, and a seat graphic showing the five planned hires on the careers page. Roles are marked up for Google Jobs.</p></div>
+</div>
+</div>
+</section>
+
+<section class="w sec">
+<h2>7. SEO and conversion</h2>
+<p class="sub">Each page targets one search intent. Search volumes are not included yet; we can pull Norwegian volumes for about 40 keywords from Semrush (roughly 400 to 500 API units) once you approve.</p>
+<div class="tbl" style="margin-top:20px"><table class="kw">
+<thead><tr><th>Page</th><th>Main keywords</th><th>Title tag</th></tr></thead>
+<tbody>
+<tr><td>Hjem</td><td>trafikkskole Stavanger, kjøreskole Stavanger</td><td>Trafikkskole i Stavanger | Bil, tilhenger, MC og bobil | Focus Trafikkskole</td></tr>
+<tr><td>Bil</td><td>førerkort Stavanger, førerkort klasse B pris</td><td>Førerkort klasse B i Stavanger | Focus Trafikkskole</td></tr>
+<tr><td>Tilhenger</td><td>tilhengerlappen, B96, BE førerkort, førerkort campingvogn</td><td>Tilhengerlappen BE og B96 i Stavanger | Focus Trafikkskole</td></tr>
+<tr><td>MC</td><td>MC-lappen Stavanger, A2 førerkort, lett MC</td><td>MC-lappen i Stavanger | Alle klasser | Focus Trafikkskole</td></tr>
+<tr><td>Bobil</td><td>bobilkurs, førerkort bobil, bobil over 3500 kg</td><td>Bobilkurs og førerkort for bobil | Stavanger | Focus Trafikkskole</td></tr>
+<tr><td>Nye regler</td><td>førerkort 17 år, nye førerkortregler, 4250 kg førerkort</td><td>Nye førerkortregler 2027 til 2029: dette betyr de for deg</td></tr>
+<tr><td>Jobb</td><td>jobb trafikklærer, trafikklærer Stavanger</td><td>Jobb som trafikklærer i Stavanger | Focus Trafikkskole</td></tr>
+</tbody></table></div>
+<div class="two" style="margin-top:32px">
+<div><h3>SEO foundations</h3><ul class="tight">
+<li>Structured data: DrivingSchool, FAQPage, Course and JobPosting</li>
+<li>Google Business Profile: services, photos, review requests after every passed test</li>
+<li>301 redirects from all current URLs, including the English pages</li>
+<li>Lighter build than today's Elementor setup for faster mobile loading</li>
+<li>Guides: "BE eller B96 for campingvogn?", "Førerkort som 17-åring", "4 250 kg på B: hva betyr det for bobilen?", "MC-lappen: A1, A2 eller A?", "Hva koster førerkortet i Stavanger?"</li>
+</ul></div>
+<div><h3>Conversion</h3><ul class="tight">
+<li>Price "from" on every service card and hero</li>
+<li>Two-field enquiry forms with one service question</li>
+<li>Sticky call and book bar on mobile</li>
+<li>Waitlists for MC and motorhome before launch</li>
+<li>Reviews placed next to CTAs, linked to Google</li>
+<li>Seasonal trailer campaign February to May, with Google Ads as an optional add-on</li>
+<li>Tracking: form sends, phone clicks and Tabs click-outs as GA4 conversions, reported monthly</li>
+</ul></div>
+</div>
+</section>
+
+<section class="w sec">
+<h2>8. Investment estimate</h2>
+<p class="sub">Ranges reflect Norwegian agency rates of roughly NOK 1 000 to 1 500 per hour. Minimum is a solid, well-built site using the prototype's structure. Maximum adds more custom work, more content and more support.</p>
+<div class="tbl" style="margin-top:20px"><table class="pr">
+<thead><tr><th>Item</th><th>Minimum</th><th>Maximum</th></tr></thead>
+<tbody>
+<tr><td>Website design and development<small>Min: WordPress on a clean block theme, 8 core pages, reusable service template, mobile-first. Max: custom design system, instructor profiles, job post template, accessibility check (WCAG 2.1 AA), staging site, training.</small></td><td>45 000</td><td>95 000</td></tr>
+<tr><td>Content and copywriting (Norwegian)<small>Min: rewrite of existing content for 8 to 10 pages from facts you supply. Max: 15 to 18 pages plus 4 guide articles, based on an interview with the owner.</small></td><td>12 000</td><td>30 000</td></tr>
+<tr><td>SEO optimisation<small>Min: keyword map, titles and descriptions, redirects, structured data, Search Console and GA4. Max: adds competitor analysis, Google Business Profile work and 3 months of post-launch tuning.</small></td><td>10 000</td><td>25 000</td></tr>
+<tr><td>Photography and visual assets<small>Min: half-day shoot in Stavanger, about 30 edited photos, icon set. Max: full day, short video clips for the hero, extra shoot for MC and motorhome. Photographer fee may be billed directly.</small></td><td>8 000</td><td>25 000</td></tr>
+<tr><td>Additional service pages<small>Min: MC, motorhome and "Nye regler" from the template. Max: adds sub-pages per MC class, C1, and English versions of new pages.</small></td><td>8 000</td><td>18 000</td></tr>
+<tr><td>Booking and enquiry functionality<small>Min: service-specific forms, email alerts, Tabs links with tracking. Max: adds the weight checker, waitlist automation, auto-replies and job applications with CV upload.</small></td><td>6 000</td><td>20 000</td></tr>
+</tbody>
+<tfoot><tr><td>One-off total, excl. VAT</td><td>89 000</td><td>213 000</td></tr></tfoot>
+</table></div>
+<div class="tbl" style="margin-top:12px"><table class="pr"><tbody>
+<tr><td><b>Ongoing maintenance, per month</b><small>Min: updates, backups, security monitoring, 1 hour of changes. Max: adds 3 to 4 hours of content changes and a monthly SEO and conversion report.</small></td><td>1 500</td><td>4 500</td></tr>
+</tbody></table></div>
+<div class="rec"><div class="n">≈ NOK 130–150k</div><p><b style="color:#fff">Our recommendation.</b> Launch phase 1 (homepage, car, trailer, courses, prices, about, contact, jobs, weight checker and a half-day shoot) and add MC and motorhome pages as phase 2, timed to when those services are ready. This keeps the trailer fix first, where the gap is clearest.</p></div>
+<div class="two" style="margin-top:32px">
+<div><h3>Assumptions</h3><ul class="tight">
+<li>WordPress stays as the platform; Tabs stays as the booking and payment system</li>
+<li>Focus supplies prices, facts and feedback within agreed deadlines</li>
+<li>Two rounds of design revisions</li>
+<li>Logo stays; we refine colours and typography around it</li>
+</ul></div>
+<div><h3>What can increase the cost</h3><ul class="tight">
+<li>A custom booking system instead of Tabs (a separate project)</li>
+<li>Full English version of every page (about +15 to 25 %)</li>
+<li>More video, drone footage or extra shoot days</li>
+<li>Extra pages, classes or locations beyond the sitemap</li>
+<li>Late content or extra revision rounds</li>
+<li>Paid ads management (quoted separately)</li>
+</ul></div>
+</div>
+<div class="fn">
+<p>This is a remote assignment. All interactions/meetings will be done virtually using tools such as Google Meet/Zoom, Slack, Email, etc.</p>
+<p>All third-party costs are out of scope. Prices are excluding taxes.</p>
+<p>Note: This is a ballpark estimate and may vary with change in requirement or further detailing of requirements. The shared project proposal and the commercials are valid for the period of 1 month. In case of agreement post this time period, the quote may be revised.</p>
+</div>
+</section>
+<div style="height:40px"></div>

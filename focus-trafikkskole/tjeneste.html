@@ -187,7 +187,7 @@ const pr=d.price;
 document.getElementById('app').innerHTML=`
 <section class="hero ${d.hc||''}"><img src="${d.img}" alt="${esc(d.alt)}"><div class="wrap">
 <span class="status ${d.status} rise">${d.status==='now'?'Tilgjengelig nå':'Kommer snart'}</span><h1 class="xl rise">${esc(d.h1)}</h1><p class="lead rise2">${esc(d.sub)}</p>
-<div class="act rise2"><a class="btn" href="${d.status==='soon'?'#book':'https://focustrafikkskole.tabs.no/kalender'}">${esc(d.cta)}</a></div>
+<div class="act rise2"><a class="btn" href="${d.status==='soon'?'#book':'book.html#'+(key==='bil'?'bil':'tilhenger')}">${esc(d.cta)}</a></div>
 <p class="tagline rise2">${esc(d.tag[0])} <b>${esc(d.tag[1])}</b></p></div></section>
 <section class="sec"><div class="wrap"><div class="st"><h2>${esc(d.st)}</h2><p class="lead">${esc(d.stp)}</p></div>
 ${d.nums?`<div class="nums">${d.nums.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`:''}</div></section>
@@ -195,11 +195,11 @@ ${MOD[d.mod]()}
 ${pr.rows.length?`<section class="sec"><div class="wrap pl"><div><p class="small">${esc(pr.lab)}</p><div class="big">${esc(pr.big)}</div><p class="lead" style="margin-top:24px">${esc(pr.note)}</p></div>
 <div class="rows">${pr.rows.map(r=>`<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div></div></section>`:''}
 <section class="sec paper"><div class="wrap faqw"><h2>Spørsmål.</h2><div class="faq">${d.faq.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}<p style="margin-top:28px"><a class="go" href="faq.html">Alle spørsmål og svar</a></p></div></div></section>
-<section class="sec navy" id="book"><div class="wrap cta"><div><h2>${esc(d.cta)}.</h2><p class="lead" style="margin-top:20px">${esc(pr.rows.length?'Fyll inn to felt, så tar vi kontakt.':pr.note)}</p>${d.status==='now'?'<p style="margin-top:28px"><a class="go" href="https://focustrafikkskole.tabs.no/kalender">Eller book direkte i kalenderen</a></p>':''}</div>
-<form class="form" aria-label="${esc(d.cta)}"><div class="fields form">
+<section class="sec navy" id="book"><div class="wrap cta"><div><h2>${esc(d.cta)}.</h2><p class="lead" style="margin-top:20px">${esc(pr.rows.length?'Fyll inn to felt, så tar vi kontakt.':pr.note)}</p>${d.status==='now'?'<p style="margin-top:28px"><a class="go" href="https://focustrafikkskole.tabs.no/kalender">Eller åpne bookingkalenderen hos Tabs</a></p>':''}</div>
+<form class="form" data-kind="${d.status==='soon'?'interest':'enquiry'}" aria-label="${esc(d.cta)}"><div class="fields form">
 <fieldset class="pick"><legend>${esc(d.q[0])}</legend>${d.q[1].map((o,i)=>`<label><input type="radio" name="q" id="q${i}"${i?'':' checked'}><span>${esc(o)}</span></label>`).join('')}</fieldset>
 <div class="two"><label>Navn<input id="s-navn" autocomplete="name" required></label><label>Telefon<input id="s-tlf" type="tel" autocomplete="tel" required></label></div>${d.status==='soon'?'<label>E-post, for beskjed om oppstart<input id="s-epost" type="email" autocomplete="email"></label>':''}
-<div style="margin-top:12px"><button class="btn">${d.status==='soon'?'Meld interesse':'Send'}</button></div></div><p class="done">${d.status==='soon'?'Takk. Du står på interesselisten, og vi gir deg beskjed når vi starter.':'Takk. Vi tar kontakt med deg.'}</p></form></div></section>
+<label class="consent"><input type="checkbox" required><span>Jeg godtar at Focus Trafikkskole kontakter meg om dette. <a href="personvern.html">Personvern</a></span></label><div style="margin-top:12px"><button class="btn">${d.status==='soon'?'Meld interesse':'Send'}</button></div></div><div class="done"></div></form></div></section>
 <a class="next" href="#${d.next}"><img src="${n.img}" alt=""><div class="wrap"><span>Neste</span><div class="xl" style="font:700 clamp(52px,9vw,132px)/.95 'Inter Tight';letter-spacing:-.045em">${esc(n.h1)}</div></div></a>`;
 if(d.mod==='checker')checker();
 }

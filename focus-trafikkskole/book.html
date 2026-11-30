@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Book time | Focus Trafikkskole</title>
+<meta name="description" content="Book kjøretime, kurs eller tilhengeropplæring hos Focus Trafikkskole i Stavanger. Velg tjeneste, se hvordan du booker og åpne kalenderen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="proto.css">
+<style>
+.choose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(36px,4vw,56px)}
+.choose a{display:flex;flex-direction:column;gap:10px;padding:clamp(20px,2.2vw,28px);border-radius:8px;text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .2s,background .2s}
+.choose a:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.choose a[aria-current]{background:var(--navy);color:var(--on);box-shadow:none}
+.choose b{font:700 clamp(22px,2vw,28px)/1.05 "Inter Tight";letter-spacing:-.025em}
+.choose span.d{font-size:15px;color:var(--soft)}
+.choose a[aria-current] span.d{color:var(--mute)}
+@media(max-width:860px){.choose{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.choose{grid-template-columns:1fr}}
+.flow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,7vw,110px);align-items:start}
+@media(max-width:900px){.flow{grid-template-columns:1fr}}
+.steps{counter-reset:st;list-style:none;margin:32px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:st;content:counter(st);width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 16px "Inter Tight"}
+.steps b{display:block;font-size:18px}
+.steps p{color:var(--soft);margin-top:4px}
+.side{background:var(--paper);border-radius:10px;padding:clamp(24px,3vw,40px)}
+.side h3{margin-bottom:6px}
+.side .ext{font-size:13px;color:var(--soft);margin-top:10px}
+.check{list-style:none;margin:16px 0 0;padding:0}
+.check li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.check li::before{content:"";width:16px;height:9px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);margin-top:5px}
+.form .consent{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-weight:400;font-size:14px}
+.form .consent input{width:20px;height:20px;margin:2px 0 0}
+</style>
+</head>
+<body data-page="book">
+<section class="phead"><div class="wrap"><p class="crumb"><a href="index.html">Hjem</a> / Book time</p><h1 class="xl">Book time.</h1><p class="lead">Velg hva du vil booke, så viser vi deg nøyaktig hvordan du går frem.</p></div></section>
+<section class="sec" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap">
+<h2 style="font-size:clamp(26px,2.8vw,36px)">1. Hva vil du booke?</h2>
+<nav class="choose" aria-label="Velg tjeneste">
+<a href="#bil"><span class="status now">Tilgjengelig nå</span><b>Kjøretime, bil</b><span class="d">Klasse B, automat</span></a>
+<a href="#kurs"><span class="status now">Tilgjengelig nå</span><b>Kurs</b><span class="d">Grunnkurs, mørkekjøring, førstehjelp</span></a>
+<a href="#tilhenger"><span class="status now">Tilgjengelig nå</span><b>Tilhenger</b><span class="d">BE og B96</span></a>
+<a href="#mc"><span class="status soon">Kommer snart</span><b>MC</b><span class="d">Meld interesse</span></a>
+<a href="#bobil"><span class="status soon">Kommer snart</span><b>Bobil</b><span class="d">Meld interesse</span></a>
+<a href="#usikker"><span class="status now">Vi hjelper deg</span><b>Usikker?</b><span class="d">Send en forespørsel</span></a>
+</nav>
+</div></section>
+<section class="sec" id="neste" style="padding-top:0"><div class="wrap" id="panel"></div></section>
+<script src="i18n.js"></script>
+<script src="proto.js"></script>
+<script>
+{
+const TABS='https://focustrafikkskole.tabs.no/kalender';
+const S={
+bil:{t:'Kjøretime, bil',steps:[['Har du trafikalt grunnkurs?','Det må være fullført før første kjøretime. Har du det ikke, book kurset først.'],['Åpne bookingkalenderen','Kalenderen ligger hos Tabs, som vi bruker til booking og betaling.'],['Velg kjøretime og en ledig tid','Planlegg gjerne 4 til 6 uker frem, så er det lettere å finne tider som passer.'],['Bekreft og betal i Tabs','Du betaler med Vipps eller nettbank, og har full oversikt over timer og saldo.']],
+bring:['Bevis på fullført trafikalt grunnkurs','Legitimasjon','Oppmøte på kontoret i Madlaveien 12, om ikke annet er avtalt'],first:'Første kjøretime',cta:'book',link:['kurs.html#grunnkurs','Book trafikalt grunnkurs først']},
+kurs:{t:'Kurs',steps:[['Åpne bookingkalenderen','Kursdatoene ligger i kalenderen hos Tabs.'],['Velg kurs og dato','Når du bestiller grunnkurs, setter vi automatisk opp førstehjelp og mørkekjøring.'],['Bekreft og betal i Tabs','Er kurset fullt, ta kontakt med oss.']],
+bring:['Legitimasjon','Grunnkurset passer fra 15 år','Over 25 år? Du trenger førstehjelp og mørkekjøring'],first:'Før kurset',cta:'book',link:['kurs.html','Se alle kurs']},
+tilhenger:{t:'Tilhenger, BE og B96',steps:[['Finn ut om du trenger BE eller B96','Bruk vektsjekken, eller spør oss hvis du er usikker.'],['Åpne bookingkalenderen','Kalenderen ligger hos Tabs.'],['Velg kjøretime BE og en ledig tid','Vi stiller med bil og henger.'],['Bekreft og betal i Tabs','Du betaler med Vipps eller nettbank.']],
+bring:['Gyldig førerkort klasse B','Legitimasjon'],first:'Første time',cta:'book',link:['tjeneste.html#tilhenger','Trenger jeg BE eller B96?']},
+mc:{t:'MC',soon:true,steps:[['MC kan ikke bookes ennå','Opplæringen er under planlegging, og oppstartsdato er ikke fastsatt.'],['Meld interesse','Fyll inn skjemaet, og velg klassen du er interessert i.'],['Vi gir deg beskjed først','Når MC-tilbudet åpner, kontakter vi alle på interesselisten.']],link:['tjeneste.html#mc','Les om MC-klassene']},
+bobil:{t:'Bobil',soon:true,steps:[['Bobilkurs kan ikke bookes ennå','Kurset er under planlegging, og oppstartsdato er ikke fastsatt.'],['Meld interesse','Fyll inn skjemaet, så vet vi at du er interessert.'],['Vi gir deg beskjed først','Når bobiltilbudet åpner, kontakter vi alle på interesselisten.']],link:['tjeneste.html#bobil','Les om bobilkurset']},
+usikker:{t:'Usikker på hva du trenger?',ask:true,steps:[['Send en kort forespørsel','Fortell oss hva du ønsker, så finner vi riktig opplæring.'],['Vi kontakter deg','Vi ringer deg i arbeidstiden, hverdager 08 til 16.'],['Vi booker første time sammen','Du får vite hva som er obligatorisk og hva det koster.']],link:['faq.html','Se spørsmål og svar']}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function form(k,d){const kind=d.soon?'interest':'enquiry';
+return `<form class="form" data-kind="${kind}" data-service="${esc(d.t)}" aria-label="${d.soon?'Meld interesse':'Forespørsel'}" style="margin-top:8px"><div class="fields form">
+<h3>${d.soon?'Meld interesse':(d.ask?'Send en forespørsel':'Spørsmål før du booker?')}</h3>
+<div class="two"><label>Navn<input id="f-navn" autocomplete="name" required></label><label>Telefon<input id="f-tlf" type="tel" autocomplete="tel" required></label></div>
+<label>E-post${d.soon?'':' (valgfritt)'}<input id="f-epost" type="email" autocomplete="email"${d.soon?' required':''}></label>
+${k==='mc'?'<fieldset class="pick"><legend>Klasse</legend><label><input type="radio" name="kl" id="kl1" checked><span>AM146</span></label><label><input type="radio" name="kl" id="kl2"><span>A1</span></label><label><input type="radio" name="kl" id="kl3"><span>A2</span></label><label><input type="radio" name="kl" id="kl4"><span>A</span></label><label><input type="radio" name="kl" id="kl5"><span>Vet ikke</span></label></fieldset>':''}
+<label>Melding (valgfritt)<textarea id="f-msg"></textarea></label>
+<label class="consent"><input type="checkbox" id="f-ok" required><span>Jeg godtar at Focus Trafikkskole kontakter meg om opplæringen. <a href="personvern.html">Personvern</a></span></label>
+<div><button class="btn${d.soon||d.ask?'':' ghost'}">${d.soon?'Meld interesse':'Send forespørsel'}</button></div></div><div class="done"></div></form>`}
+function render(){const k=location.hash.slice(1);const d=S[k];
+document.querySelectorAll('.choose a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+k));
+const P=document.getElementById('panel');
+if(!d){P.innerHTML='<p class="lead">Velg en tjeneste over for å se neste steg.</p>';return}
+P.innerHTML=`<div class="flow"><div><h2 style="font-size:clamp(26px,2.8vw,36px)">2. Slik booker du:<br><span style="color:var(--soft)">${esc(d.t)}</span></h2>
+<ol class="steps">${d.steps.map(s=>`<li><div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div></li>`).join('')}</ol>
+${d.link?`<p style="margin-top:24px"><a class="go" href="${d.link[0]}">${esc(d.link[1])}</a></p>`:''}</div>
+<div>${d.cta==='book'?`<div class="side"><h3>Åpne bookingkalenderen</h3><p class="small">Du sendes videre til kalenderen vår hos Tabs.</p><p style="margin-top:20px"><a class="btn" href="${TABS}">Åpne kalenderen</a></p><p class="ext">focustrafikkskole.tabs.no</p>
+<h3 style="margin-top:32px">${esc(d.first)}</h3><ul class="check">${d.bring.map(b=>`<li><span>${esc(b)}</span></li>`).join('')}</ul></div>
+<div style="margin-top:40px">${form(k,d)}</div>`:form(k,d)}</div></div>`;
+}
+render();addEventListener('hashchange',()=>{render();document.getElementById('neste').scrollIntoView({behavior:'smooth'})});
+}
+</script>
+</body>
+</html>

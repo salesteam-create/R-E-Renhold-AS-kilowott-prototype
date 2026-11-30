@@ -1,7 +1,7 @@
 {
 const page=document.body.dataset.page||'';
 const TEL='+4792324242',TELT='923 24 242',MAIL='post@focustrafikkskole.no';
-const BK='https://focustrafikkskole.tabs.no/kalender';
+const BK='book.html';
 const cur=page==='tjeneste'?(location.hash.slice(1)||'bil'):page;
 const L=(h,t,k)=>`<a href="${h}"${k===cur?' aria-current="page"':''}>${t}</a>`;
 const LIC=L('tjeneste.html#bil','Bil','bil')+L('tjeneste.html#mc','MC <span class="status soon">Kommer snart</span>','mc')+L('tjeneste.html#tilhenger','Tilhenger','tilhenger')+L('tjeneste.html#bobil','Bobil <span class="status soon">Kommer snart</span>','bobil');
@@ -37,6 +37,15 @@ document.querySelector('.ckopen').addEventListener('click',e=>{e.preventDefault(
 const bar=document.querySelector('.bar');
 const onScroll=()=>{const y=scrollY;top.classList.toggle('solid',y>innerHeight*.5);bar.classList.toggle('on',y>innerHeight*.8)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-document.addEventListener('submit',e=>{const fm=e.target.closest('form.form');if(!fm)return;e.preventDefault();fm.classList.add('sent')});
+const MSG={
+enquiry:['Takk! Vi har fått forespørselen din.',[['Vi ringer deg på','{tel}','i arbeidstiden, hverdager 08–16.'],['Sammen finner vi riktig opplæring og første time.'],['Haster det? Ring kontoret på 923 24 242.']]],
+interest:['Takk! Du står på interesselisten.',[['Vi gir deg beskjed når tilbudet åpner, før det blir kjent for andre.'],['Du forplikter deg ikke til noe ved å melde interesse.']]],
+contact:['Takk for meldingen!',[['Vi svarer så snart vi kan i arbeidstiden, hverdager 08–16.'],['Haster det? Ring kontoret på 923 24 242.']]],
+job:['Takk for søknaden!',[['Daglig leder går gjennom søknaden.'],['Vi tar kontakt med deg på telefon eller e-post.'],['Alle henvendelser behandles konfidensielt.']]]};
+const esc2=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.addEventListener('submit',e=>{const fm=e.target.closest('form.form');if(!fm)return;e.preventDefault();
+const m=MSG[fm.dataset.kind||'enquiry']||MSG.enquiry;const tel=(fm.querySelector('input[type=tel]')||{}).value||'';
+const d=fm.querySelector('.done');if(d){d.innerHTML=`<h3>${m[0]}</h3><p class="small" style="margin-top:14px">Dette skjer nå:</p><ul class="next">${m[1].map(parts=>`<li>${parts.map(x=>x==='{tel}'?`<b>${esc2(tel)}</b>`:`<span>${x}</span>`).join(' ')}</li>`).join('')}</ul><p class="proto">Prototype: skjemaet er ikke koblet til et system ennå, så ingenting er sendt.</p>`}
+fm.classList.add('sent');d&&d.scrollIntoView({block:'nearest',behavior:'smooth'})});
 window.FT?.init();
 }

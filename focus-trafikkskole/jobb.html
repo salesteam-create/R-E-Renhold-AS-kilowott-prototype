@@ -62,12 +62,12 @@
 
 <section class="sec paper" id="book"><div class="wrap ap">
 <div><h2>Søk på to minutter.</h2><p class="lead" style="margin-top:20px">Alle henvendelser behandles konfidensielt.</p></div>
-<form class="form" aria-label="Søknad"><div class="fields form">
+<form class="form" data-kind="job" aria-label="Søknad"><div class="fields form">
 <div class="two"><label>Navn<input id="j-navn" autocomplete="name" required></label><label>Telefon<input id="j-tlf" type="tel" autocomplete="tel" required></label></div>
 <label>E-post<input id="j-epost" type="email" autocomplete="email"></label>
 <fieldset class="pick"><legend>Godkjent for klasse</legend><label><input type="checkbox" id="c1" checked><span>B</span></label><label><input type="checkbox" id="c2"><span>BE</span></label><label><input type="checkbox" id="c3"><span>MC</span></label><label><input type="checkbox" id="c4"><span>C1</span></label><label><input type="checkbox" id="c5"><span>Student</span></label></fieldset>
 <label>CV (valgfritt)<input type="file" id="j-cv" accept=".pdf,.doc,.docx"></label>
-<div><button class="btn">Send søknad</button></div></div><p class="done">Takk. Søknaden er sendt.</p></form>
+<label class="consent"><input type="checkbox" required><span>Jeg godtar at Focus Trafikkskole kontakter meg om dette. <a href="personvern.html">Personvern</a></span></label><div><button class="btn">Send søknad</button></div></div><div class="done"></div></form>
 </div></section>
 <script src="i18n.js"></script>
 <script src="proto.js"></script>

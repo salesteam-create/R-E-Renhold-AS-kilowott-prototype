@@ -186,3 +186,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .status.soon::before{background:none;box-shadow:inset 0 0 0 2px var(--or)}
 .hero .status{margin-bottom:18px}
 .dd .menu .status{margin-left:10px;font-size:12px;opacity:.75}
+
+.done{font:inherit;letter-spacing:normal}
+.done h3{font:700 clamp(24px,2.4vw,32px)/1.15 "Inter Tight";letter-spacing:-.02em}
+.done .next{list-style:none;margin:10px 0 0;padding:0}
+.done .next li{padding:12px 0 12px 28px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);position:relative}
+.done .next li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:7px;border-left:2px solid var(--or);border-bottom:2px solid var(--or);transform:rotate(-45deg)}
+.done .proto{margin-top:18px;font-size:13px;padding:10px 12px;border-radius:6px;background:color-mix(in srgb,var(--or) 16%,transparent)}
+.form .consent{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-weight:400;font-size:14px}
+.form .consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--or)}

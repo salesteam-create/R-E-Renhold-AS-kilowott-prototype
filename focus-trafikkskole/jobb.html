@@ -5,127 +5,71 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Jobb som trafikklærer i Stavanger | Focus Trafikkskole</title>
-<meta name="description" content="Bli trafikklærer hos Focus Trafikkskole i Stavanger. Vi vokser og søker lærere for bil og MC. Moderne biler, fleksibel hverdag og nye klasser å utvikle seg i.">
+<meta name="description" content="Focus Trafikkskole vokser. Bli trafikklærer i Stavanger og vær med å bygge opp MC, bobil og tilhenger de neste fem årene.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="proto.css">
 <style>
-.jh{display:grid;grid-template-columns:1.05fr 1fr;min-height:min(78svh,700px);background:var(--deep);color:var(--on-deep)}
-.jh .in{display:flex;flex-direction:column;justify-content:center;gap:20px;padding-block:56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:clamp(24px,4vw,64px)}
-.jh h1{color:#fff;max-width:12ch}
-.jh .lead{color:#b9d3d9}
-.jh img{width:100%;height:100%;object-fit:cover}
-.jh .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-@media(max-width:860px){.jh{grid-template-columns:1fr}.jh img{order:-1;max-height:300px}}
-.why{grid-template-columns:repeat(4,minmax(0,1fr))}
-.why div{padding:24px;border-radius:18px;background:var(--mist)}
-.why b{display:block;font:800 20px/1.15 Archivo;font-stretch:110%;margin-bottom:10px}
-.why p{color:var(--soft);font-size:15px}
-@media(max-width:960px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.why{grid-template-columns:1fr}}
-.seats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:8px}
-.seat{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.seat svg{width:100%;max-width:92px;aspect-ratio:1}
-.seat b{font:800 18px Archivo;font-stretch:110%}
-.seat span{font-size:13px;color:var(--soft)}
-@media(max-width:640px){.seats{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:24px}}
-.roles{display:grid;gap:12px}
-.role{display:grid;grid-template-columns:1fr auto auto;gap:16px 28px;align-items:center;padding:22px 24px;border-radius:18px;border:1px solid var(--line);background:var(--bg)}
-.role h3{font-size:21px}
-.role p{color:var(--soft);font-size:15px;margin-top:4px}
-.role .meta{font-size:14px;color:var(--soft);white-space:nowrap}
-@media(max-width:760px){.role{grid-template-columns:1fr}.role .meta{white-space:normal}}
-.proc{grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:p}
-.proc div{border-top:4px solid var(--signal);padding-top:18px}
-.proc div::before{counter-increment:p;content:"Steg " counter(p);font:700 13px Inter;color:var(--signal)}
-.proc b{display:block;font-size:18px;margin:6px 0}
-.proc p{color:var(--soft);font-size:15px}
-@media(max-width:860px){.proc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.proc{grid-template-columns:1fr}}
-.two-col{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,88px);align-items:start}
-@media(max-width:900px){.two-col{grid-template-columns:1fr}}
-.contact{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,44px)}
-.stud{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:28px;border-radius:20px;background:var(--signal);color:#fff}
-.stud .big{font:800 54px/1 Archivo;font-stretch:115%}
-.stud p{opacity:.95}
-@media(max-width:760px){.stud{grid-template-columns:1fr}}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(40px,7vw,120px);align-items:center}
+.seats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.4vw,20px)}
+.seats i{aspect-ratio:1;border-radius:50%;background:var(--ink)}
+.seats i.o{background:none;box-shadow:inset 0 0 0 2px var(--soft)}
+.leg{display:grid;grid-template-columns:2fr 5fr;gap:clamp(8px,1.4vw,20px);margin-top:18px;font-size:14px;color:var(--soft)}
+.leg span{border-top:2px solid var(--ink);padding-top:10px}
+.leg span+span{border-color:var(--or)}
+@media(max-width:860px){.plan{grid-template-columns:1fr}}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);margin-top:clamp(48px,6vw,80px)}
+.why div{border-top:1px solid #1d4352;padding-top:28px}
+.why h3{color:#fff}
+.why p{color:var(--mute);margin-top:14px}
+@media(max-width:860px){.why{grid-template-columns:1fr}}
+.roles a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:clamp(26px,3vw,40px) 0;border-top:1px solid var(--line);text-decoration:none}
+.roles a:last-child{border-bottom:1px solid var(--line)}
+.roles b{display:block;font:700 clamp(26px,3vw,44px)/1.05 "Inter Tight";letter-spacing:-.035em}
+.roles span{display:block;margin-top:8px;color:var(--soft)}
+.roles a:hover .go::after{width:40px}
+.ap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:start}
+@media(max-width:860px){.ap{grid-template-columns:1fr}}
+.form input[type=file]{height:auto;padding:14px 0;border:0;font-size:15px}
 </style>
 </head>
 <body data-page="jobb">
+<section class="hero"><img src="img/instruktor.webp" alt="Trafikklærer gir veiledning ved øvingsbil" fetchpriority="high"><div class="wrap">
+<h1 class="xl rise">Bli trafikklærer.</h1><p class="lead rise2">Focus vokser. Bli med og form skolen de neste fem årene.</p>
+<div class="act rise2"><a class="btn" href="#book">Søk nå</a><a class="go" href="#stillinger">Se stillingene</a></div></div></section>
 
-<section class="jh">
-<div class="in">
-<span class="tag" style="align-self:flex-start">Vi ansetter</span>
-<h1>Bli trafikklærer hos Focus</h1>
-<p class="lead">Vi vokser. De neste fem årene skal vi bli flere lærere og starte opp med MC og bobil. Bli med fra starten og vær med å forme skolen.</p>
-<div class="cta"><a class="btn btn-go" href="#kontakt">Søk på to minutter</a><a class="btn btn-ghost" href="#stillinger">Se ledige stillinger</a></div>
-</div>
-<img src="img/instruktor.webp" alt="Trafikklærer gir veiledning ved øvingsbil">
-</section>
-
-<section class="band"><div class="wrap">
-<div class="head"><div><h2>Hvorfor Focus?</h2><p class="lead">Et lite team med korte beslutninger, der du får bruke faget ditt fullt ut.</p></div></div>
-<div class="grid why">
-<div><b>Moderne biler</b><p>Nyere biler med automatgir og godt utstyr. Du får bil til disposisjon.</p></div>
-<div><b>Planlegg dagen selv</b><p>Du styrer egen kalender i Tabs og får hjelp av kontoret med booking og betaling.</p></div>
-<div><b>Nye klasser</b><p>Vi utvider med MC, bobil og tyngre klasser. Vil du ta flere klasser, legger vi til rette.</p></div>
-<div><b>Ordnede vilkår</b><p>Konkurransedyktig lønn, pensjon og forsikring. Fast stilling eller deltid.</p></div>
-</div>
+<section class="sec"><div class="wrap plan">
+<div><h2>Plass til fem til.</h2><p class="lead" style="margin-top:24px">Med MC, bobil, tilhenger og nye førerkortregler trenger vi flere lærere. Målet er opptil fem nye trafikklærere innen fem år.</p></div>
+<div><div class="seats" aria-hidden="true"><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
+<div class="leg"><span>I dag</span><span>Neste fem år</span></div></div>
 </div></section>
 
-<section class="band mist"><div class="wrap">
-<div class="head"><div><h2>Det er plass til fem til</h2><p class="lead">Vår plan frem mot 2031. Hvert sete er en ny kollega og nye elever vi kan ta imot.</p></div></div>
-<div class="seats" id="seats"></div>
-</div></section>
+<section class="sec navy"><div class="wrap"><h2>Hvorfor Focus.</h2>
+<div class="why">
+<div><h3>Vær med fra starten</h3><p>Du blir en del av veksten, og får være med å forme hvordan skolen jobber.</p></div>
+<div><h3>Nye klasser</h3><p>Vi bygger opp MC, bobil og tilhenger. Det gir rom for å utvikle deg faglig.</p></div>
+<div><h3>Kort vei</h3><p>Et lite team der beslutninger tas raskt, og der du blir sett.</p></div>
+</div></div></section>
 
-<section class="band" id="stillinger"><div class="wrap">
-<div class="head"><div><h2>Ledige stillinger</h2><p class="lead">Ser du ikke noe som passer? Send en åpen søknad.</p></div></div>
+<section class="sec" id="stillinger"><div class="wrap"><h2 style="margin-bottom:clamp(40px,5vw,64px)">Stillinger.</h2>
 <div class="roles">
-<div class="role"><div><h3>Trafikklærer, klasse B</h3><p>Opplæring på automat i Stavanger og omegn. Gjerne med BE/B96.</p></div><span class="meta">Heltid · Snarest</span><a class="btn btn-go" href="#kontakt">Søk</a></div>
-<div class="role"><div><h3>Trafikklærer, MC</h3><p>Bygg opp MC-tilbudet sammen med oss. Klasse A1, A2 og A.</p></div><span class="meta">Heltid eller deltid · 2027</span><a class="btn btn-go" href="#kontakt">Søk</a></div>
-<div class="role"><div><h3>Åpen søknad</h3><p>Har du godkjenning i andre klasser, eller vil du jobbe deltid? Vi vil gjerne høre fra deg.</p></div><span class="meta">Etter avtale</span><a class="btn btn-ghost" href="#kontakt">Send</a></div>
+<a href="#book"><div><b>Trafikklærer, bil</b><span>Klasse B, gjerne også BE og B96</span></div><span class="go">Søk</span></a>
+<a href="#book"><div><b>Trafikklærer, MC</b><span>Klasse A1, A2 og A</span></div><span class="go">Søk</span></a>
+<a href="#book"><div><b>Åpen søknad</b><span>Andre klasser, deltid eller student</span></div><span class="go">Send</span></a>
 </div>
-<div class="stud" style="margin-top:32px"><div class="big">2 år</div><div><h3>Vil du bli trafikklærer?</h3><p style="margin-top:6px">Trafikklærerutdanningen ved Nord universitet tar to år. Vi tar imot studenter i praksis, og har plass til deg når du er ferdig.</p></div><a class="btn" style="background:#fff;color:var(--signal)" href="#kontakt">Snakk med oss</a></div>
+<p class="lead" style="margin-top:40px">Vil du bli trafikklærer? Utdanningen tilbys blant annet ved Nord universitet. Ta gjerne kontakt mens du studerer.</p>
 </div></section>
 
-<section class="band mist"><div class="wrap">
-<div class="head"><div><h2>Slik søker du</h2></div></div>
-<div class="grid proc">
-<div><b>Kort søknad</b><p>Navn, telefon og hvilke klasser du har. CV er valgfritt.</p></div>
-<div><b>Uformell prat</b><p>Vi tar en kaffe og blir kjent, på kontoret eller på telefon.</p></div>
-<div><b>Prøvedag</b><p>Bli med en dag i bilen og se hvordan vi jobber.</p></div>
-<div><b>Tilbud</b><p>Passer det for begge, får du et tilbud innen en uke.</p></div>
-</div>
-</div></section>
-
-<section class="band" id="kontakt"><div class="wrap two-col">
-<div><h2>Søk på to minutter</h2><p class="lead" style="margin-top:14px">Alle henvendelser behandles konfidensielt. Vi svarer innen tre arbeidsdager.</p>
-<div class="faq" style="margin-top:28px">
-<details><summary>Må jeg ha erfaring?</summary><p>Nei. Nyutdannede trafikklærere er velkomne, og du får en fast kollega å sparre med de første månedene.</p></details>
-<details><summary>Kan jeg jobbe deltid?</summary><p>Ja. Mange kombinerer jobben med andre ting, og vi finner en ordning som passer.</p></details>
-<details><summary>Hvor holder dere til?</summary><p>Kontoret ligger i Madlaveien 12 i Stavanger. Opplæringen foregår i hele Stavanger-regionen.</p></details>
-</div></div>
-<form class="form contact" aria-label="Søknad"><div class="fields form">
+<section class="sec paper" id="book"><div class="wrap ap">
+<div><h2>Søk på to minutter.</h2><p class="lead" style="margin-top:20px">Alle henvendelser behandles konfidensielt.</p></div>
+<form class="form" aria-label="Søknad"><div class="fields form">
 <div class="two"><label>Navn<input id="j-navn" autocomplete="name" required></label><label>Telefon<input id="j-tlf" type="tel" autocomplete="tel" required></label></div>
 <label>E-post<input id="j-epost" type="email" autocomplete="email"></label>
-<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Godkjent for klasse</legend>
-<div class="chips"><label><input type="checkbox" id="j-b" checked><span>B</span></label><label><input type="checkbox" id="j-be"><span>BE</span></label><label><input type="checkbox" id="j-mc"><span>MC</span></label><label><input type="checkbox" id="j-c1"><span>C1 / C</span></label><label><input type="checkbox" id="j-st"><span>Student</span></label></div></fieldset>
-<label>Når kan du starte?<select id="j-start"><option>Snarest</option><option>Innen 3 måneder</option><option>Senere</option><option>Vil bare høre mer</option></select></label>
+<fieldset class="pick"><legend>Godkjent for klasse</legend><label><input type="checkbox" id="c1" checked><span>B</span></label><label><input type="checkbox" id="c2"><span>BE</span></label><label><input type="checkbox" id="c3"><span>MC</span></label><label><input type="checkbox" id="c4"><span>C1</span></label><label><input type="checkbox" id="c5"><span>Student</span></label></fieldset>
 <label>CV (valgfritt)<input type="file" id="j-cv" accept=".pdf,.doc,.docx"></label>
-<button class="btn btn-go" style="justify-content:center">Send søknad</button>
-</div>
-<div class="done">Takk! Søknaden er registrert i prototypen. På den ekte siden går den rett til daglig leder.</div>
-</form>
+<div><button class="btn">Send søknad</button></div></div><p class="done">Takk. Søknaden er sendt.</p></form>
 </div></section>
-
 <script src="i18n.js"></script>
 <script src="proto.js"></script>
-<script>
-{
-const Y=[['I dag','Lærer'],['I dag','Lærer'],['2027','Bil og MC'],['2028','17-årsreformen'],['2029','Bobil og C1'],['2030','Ny lærer'],['2031','Ny lærer']];
-const wheel=(on)=>`<svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="38" fill="${on?'var(--petrol)':'none'}" stroke="${on?'var(--petrol)':'var(--soft)'}" stroke-width="6" ${on?'':'stroke-dasharray="7 6"'}/><circle cx="46" cy="46" r="10" fill="${on?'var(--bg)':'none'}" stroke="${on?'var(--bg)':'var(--soft)'}" stroke-width="4"/><path d="M12 42h24M56 42h24M46 56v28" stroke="${on?'var(--bg)':'var(--soft)'}" stroke-width="6" stroke-linecap="round"/></svg>`;
-document.getElementById('seats').innerHTML=Y.map((y,i)=>`<div class="seat">${wheel(i<2)}<b style="color:${i<2?'var(--petrol)':'var(--ink)'}">${y[0]}</b><span>${y[1]}</span></div>`).join('');
-}
-</script>
 </body>
 </html>

@@ -4,222 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Trafikkskole i Stavanger | Bil, tilhenger, MC og bobil | Focus Trafikkskole</title>
-<meta name="description" content="Ta førerkortet hos Focus Trafikkskole i Stavanger. Klasse B, tilhenger BE og B96, MC og bobilkurs. Faste lærere, automatgir og enkel booking. Book første time i dag.">
+<title>Trafikkskole i Stavanger | Bil, MC, tilhenger og bobil | Focus Trafikkskole</title>
+<meta name="description" content="Focus Trafikkskole i Stavanger. Førerkort for bil, MC, tilhenger og bobil. Book din første time.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="proto.css">
 <style>
-.hero{position:relative;min-height:min(86svh,780px);display:grid;align-items:end;color:#fff;isolation:isolate}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;z-index:-2}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,30,37,.88) 0%,rgba(4,30,37,.6) 45%,rgba(4,30,37,.05) 80%),linear-gradient(0deg,rgba(4,30,37,.7),transparent 45%)}
-.hero .wrap{width:100%;padding-block:80px 140px}
-.hero h1{max-width:13ch}
-.hero p{font-size:clamp(17px,1.7vw,21px);max-width:46ch;margin-top:20px;color:#dcecef}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero .proof{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:14px;color:#cfe3e7}
-.hero .proof b{color:#fff}
-.picker{position:relative;z-index:2;margin-top:-92px}
-.picker .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.cls{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:18px;background:var(--bg);border:1px solid var(--line);text-decoration:none;box-shadow:0 10px 30px -18px rgba(0,30,40,.45);transition:transform .15s,border-color .15s}
-.cls:hover{transform:translateY(-3px);border-color:var(--petrol)}
-.sign{width:56px;height:56px;border-radius:12px;background:var(--petrol);color:var(--bg);display:grid;place-items:center;font:800 20px/1 Archivo;font-stretch:115%;border:3px solid var(--bg);outline:2px solid var(--petrol)}
-.cls b{font-size:17px}
-.cls span{font-size:14px;color:var(--soft)}
-.cls .tag{align-self:flex-start;margin-top:auto}
-.cls span.tag{color:#fff;white-space:nowrap}.cls span.tag.alt{color:var(--bg)}
-@media(max-width:980px){.picker .grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
-@media(max-width:600px){.picker .grid{grid-template-columns:1fr;gap:8px}.cls .sign{flex:none}.picker{margin-top:-60px}.cls{flex-direction:row;align-items:center;padding:14px}.cls .sign{width:46px;height:46px;font-size:16px}.cls .tag{margin:0 0 0 auto}.hero .wrap{padding-block:56px 100px}}
-.svc{grid-template-columns:repeat(4,minmax(0,1fr))}
-.svc .card{display:flex;flex-direction:column;text-decoration:none}
-.svc .card img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .4s}
-.svc .card:hover img{transform:scale(1.04)}
-.svc .ph{overflow:hidden;position:relative}
-.svc .ph .tag{position:absolute;top:14px;left:14px}
-.svc .bd{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.svc .bd p{color:var(--soft);font-size:15px}
-.svc .go{margin-top:auto;padding-top:8px;font-weight:700;color:var(--petrol)}
-@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.svc{grid-template-columns:1fr}}
-.kurs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
-.kurs a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-radius:14px;background:var(--mist);text-decoration:none;font-weight:600}
-.kurs a span{font-weight:500;color:var(--soft);white-space:nowrap;font-size:14px}
-@media(max-width:900px){.kurs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.kurs{grid-template-columns:1fr}}
-.spot{display:grid;grid-template-columns:1.1fr 1fr;border-radius:24px;overflow:hidden;background:var(--deep);color:var(--on-deep)}
-.spot img{width:100%;height:100%;object-fit:cover;min-height:320px}
-.spot .in{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:18px;justify-content:center}
-.spot ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.spot li{display:flex;gap:12px}
-.spot li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/14px no-repeat}
-@media(max-width:860px){.spot{grid-template-columns:1fr}.spot img{min-height:220px;max-height:300px}}
-.steps{grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:s}
-.step{padding-top:28px;border-top:4px solid var(--petrol);position:relative}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:-22px;left:0;width:40px;height:40px;border-radius:50%;background:var(--petrol);color:var(--bg);display:grid;place-items:center;font:800 18px Archivo}
-.step h3{margin:10px 0}
-.step p{color:var(--soft)}
-@media(max-width:760px){.steps{grid-template-columns:1fr;gap:44px}}
-.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative;margin-top:48px}
-.tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:6px;background:repeating-linear-gradient(90deg,#ffffff55 0 40px,transparent 40px 64px)}
-.tl>div{padding-right:28px;position:relative}
-.tl .dot{width:36px;height:36px;border-radius:50%;background:var(--signal);border:6px solid var(--deep);position:relative}
-.tl .yr{font:800 clamp(30px,3.6vw,44px)/1 Archivo;font-stretch:115%;margin:18px 0 8px;color:#fff}
-.tl p{color:#b9d3d9}
-.tl b{color:#fff;display:block;margin-bottom:6px;font-size:17px}
-.tl .st{display:inline-block;margin-top:12px;font-size:13px;padding:5px 9px;border-radius:6px;background:#ffffff18}
-@media(max-width:760px){.tl{grid-template-columns:1fr;gap:32px}.tl::before{left:15px;right:auto;top:0;bottom:0;width:6px;height:auto;background:repeating-linear-gradient(180deg,#ffffff55 0 40px,transparent 40px 64px)}.tl>div{padding-left:56px;padding-right:0}.tl .dot{position:absolute;left:0;top:0}.tl .yr{margin-top:0}}
-.price{grid-template-columns:repeat(3,minmax(0,1fr))}
-.price .card{padding:28px;display:flex;flex-direction:column;gap:14px}
-.price .amt{font:800 40px/1 Archivo;font-stretch:110%;white-space:nowrap}
-.price .amt small{font:500 15px Inter;color:var(--soft)}
-.price ul{margin:0;padding:0;list-style:none;font-size:15px;color:var(--soft);display:grid;gap:8px}
-.price li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
-.price li span:last-child{white-space:nowrap;color:var(--ink)}
-.price .btn{margin-top:auto;justify-content:center}
-.price .hl{border:2px solid var(--petrol)}
-@media(max-width:900px){.price{grid-template-columns:1fr}}
-.team{grid-template-columns:repeat(4,minmax(0,1fr))}
-.tm{border-radius:18px;overflow:hidden;background:var(--mist)}
-.tm .ph{aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(160deg,color-mix(in srgb,var(--petrol) 30%,var(--mist)),var(--mist));font:800 54px Archivo;color:color-mix(in srgb,var(--petrol) 60%,transparent)}
-.tm .bd{padding:18px}
-.tm .bd span{display:block;color:var(--soft);font-size:14px;margin-top:4px}
-.tm.open{background:var(--signal);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:24px;text-decoration:none}
-.tm.open h3{font-size:26px}
-.tm.open p{color:#fff;opacity:.92;margin-top:12px}
-@media(max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.rev{grid-template-columns:repeat(3,minmax(0,1fr))}
-.rev .card{padding:26px}
-.stars{color:var(--signal);letter-spacing:2px;margin-bottom:12px}
-@media(max-width:900px){.rev{grid-template-columns:1fr}}
-.two-col{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,88px);align-items:start}
-@media(max-width:900px){.two-col{grid-template-columns:1fr}}
-.contact{background:var(--mist);border-radius:24px;padding:clamp(24px,4vw,44px)}
+/* 2 · vehicle reel */
+.reel-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;margin-bottom:clamp(36px,5vw,64px)}
+.reel{display:flex;gap:10px;height:min(78svh,760px);padding-inline:max(5vw,20px)}
+.v{position:relative;flex:1;overflow:hidden;border-radius:6px;color:#fff;text-decoration:none;transition:flex-grow .8s var(--ease)}
+.v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.v::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,30,.45) 0%,rgba(6,22,30,0) 22%,rgba(6,22,30,0) 45%,rgba(6,22,30,.85))}
+.v .t{position:absolute;left:clamp(20px,2.4vw,36px);right:clamp(20px,2.4vw,36px);bottom:clamp(22px,2.6vw,40px);z-index:1}
+.v .n{font:700 clamp(40px,4.6vw,72px)/.95 "Inter Tight";letter-spacing:-.04em}
+.v .s{display:block;margin-top:12px;font-size:15px;color:#d5e3e7}
+.v .m{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:22px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .4s}
+.v .new{position:absolute;top:22px;left:clamp(20px,2.4vw,36px);z-index:1;font-size:13px;font-weight:600;color:#fff}
+.v .new::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:8px;vertical-align:1px}
+@media(hover:hover) and (min-width:900px){.reel:hover .v{flex-grow:.7}.reel .v:hover{flex-grow:2.3}.v:hover img{transform:scale(1.05)}.v:hover .m,.v:focus-visible .m{max-height:60px;opacity:1}}
+@media(max-width:899px){.reel{overflow-x:auto;scroll-snap-type:x mandatory;height:auto;scrollbar-width:none}.reel::-webkit-scrollbar{display:none}.v{flex:0 0 78%;height:62svh;min-height:420px;scroll-snap-align:start}.v .m{max-height:60px;opacity:1}}
+/* 3 · why */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
+.why .ph{overflow:hidden;border-radius:6px;aspect-ratio:4/5}
+.why .ph img{width:100%;height:100%;object-fit:cover}
+.facts{margin-top:clamp(40px,5vw,64px);display:grid}
+.facts div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}
+.facts b{font:700 clamp(22px,2vw,28px)/1.1 "Inter Tight";letter-spacing:-.02em}
+.facts span{color:var(--soft)}
+@media(max-width:860px){.why{grid-template-columns:1fr}.why .ph{aspect-ratio:4/3;order:2}.facts div{grid-template-columns:1fr;gap:4px}}
+/* 4 · instructors */
+.ins{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:end}
+.ins .ph{overflow:hidden;border-radius:6px;aspect-ratio:5/4}
+.ins .ph img{width:100%;height:100%;object-fit:cover}
+.roster{margin-top:48px}
+.roster div{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-top:1px solid #1d4352;align-items:baseline}
+.roster b{font:600 clamp(19px,1.6vw,22px) Inter}
+.roster span{color:var(--mute);font-size:15px;text-align:right}
+.roster a{text-decoration:none}
+.roster a b{color:#fff}
+.roster a span{color:var(--or)}
+@media(max-width:860px){.ins{grid-template-columns:1fr}}
+/* 5 · booking */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(92svh,860px)}
+.book .ph{position:relative;overflow:hidden}
+.book .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.book .in{background:var(--navy);color:var(--on);padding:clamp(48px,7vw,110px) max(5vw,20px);display:flex;flex-direction:column;justify-content:center}
+.book .form{margin-top:40px;max-width:520px}
+.book .alt{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 28px}
+@media(max-width:860px){.book{grid-template-columns:1fr}.book .ph{min-height:320px}}
+/* 6 · recruitment */
+.rec{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:end}
+.seats{display:flex;gap:clamp(8px,1.2vw,16px);margin-top:36px}
+.seats i{width:clamp(28px,3.4vw,46px);aspect-ratio:1;border-radius:50%;background:var(--ink)}
+.seats i.o{background:none;box-shadow:inset 0 0 0 1.5px var(--soft)}
+.seats i.o:nth-child(3){box-shadow:inset 0 0 0 2px var(--or)}
+@media(max-width:760px){.rec{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-page="hjem">
 
 <section class="hero">
-<img src="img/elev-bil.webp" alt="Trafikklærer og elev i bil under kjøretime" fetchpriority="high">
+<img src="img/hero-time.webp" alt="Trafikklærer og elev i bil sett fra baksetet" fetchpriority="high">
 <div class="wrap">
-<h1>Førerkortet, trygt og uten omveier.</h1>
-<p>Trafikkskole i Stavanger for bil, tilhenger, MC og bobil. Fast lærer, automatgir og en plan som passer deg.</p>
-<div class="cta"><a class="btn btn-go" href="#kontakt">Book første time</a><a class="btn btn-ghost" href="#forerkort">Finn riktig førerkort</a></div>
-<div class="proof"><span><b>Siden 2017</b> i Stavanger</span><span><b>Fast lærer</b> hele veien</span><span><b>Betal med Vipps</b> via Tabs</span></div>
+<h1 class="xl rise">Sjåfører for livet.</h1>
+<p class="lead rise2">Førerkort for bil, MC, tilhenger og bobil. Trafikkskole i Stavanger siden 2017.</p>
+<div class="act rise2"><a class="btn" href="#book">Book time</a><a class="go" href="#kjoretoy">Velg kjøretøy</a></div>
 </div>
 </section>
 
-<section class="picker" id="forerkort" aria-label="Velg førerkort">
-<div class="wrap"><div class="grid">
-<a class="cls" href="tjeneste.html#klasse-b"><div class="sign">B</div><div><b>Bil</b><br><span>Obligatorisk fra kr 19 355</span></div></a>
-<a class="cls" href="tjeneste.html#tilhenger"><div class="sign">BE</div><div><b>Tilhenger</b><br><span>BE og B96 fra kr 6 200</span></div><span class="tag">B96 uten prøve</span></a>
-<a class="cls" href="tjeneste.html#mc"><div class="sign">A</div><div><b>Motorsykkel</b><br><span>AM146, A1, A2 og A</span></div><span class="tag alt">Nyhet</span></a>
-<a class="cls" href="tjeneste.html#bobil"><div class="sign">C1</div><div><b>Bobil</b><br><span>Kurs og klasse C1</span></div><span class="tag alt">Nyhet</span></a>
-<a class="cls" href="#kurs"><div class="sign">TG</div><div><b>Grunnkurs</b><br><span>Alle kurs fra kr 1 000</span></div></a>
-</div></div>
+<section class="sec" id="kjoretoy" style="padding-bottom:clamp(40px,5vw,72px)">
+<div class="wrap reel-h"><h2>Hva vil du kjøre?</h2><p class="lead">Fire veier til førerkortet. Velg kjøretøy for opplæring, priser og neste steg.</p></div>
+<div class="reel">
+<a class="v" href="tjeneste.html#bil"><img src="img/elev-speil.webp" alt="Elev bak rattet med trafikklærer" loading="lazy"><div class="t"><div class="n">Bil</div><span class="s">Klasse B</span><div class="m"><span>Se opplæringen</span><span class="go"></span></div></div></a>
+<a class="v" href="tjeneste.html#mc"><span class="new">Nytt tilbud</span><img src="img/mc-skole.webp" alt="Øvingsmotorsykler klare for opplæring" loading="lazy"><div class="t"><div class="n">MC</div><span class="s">AM146, A1, A2 og A</span><div class="m"><span>Se klassene</span><span class="go"></span></div></div></a>
+<a class="v" href="tjeneste.html#tilhenger"><img src="img/campingvogn.webp" alt="Bil med campingvogn på fjellvei" loading="lazy"><div class="t"><div class="n">Tilhenger</div><span class="s">BE og B96</span><div class="m"><span>Hvilken trenger du?</span><span class="go"></span></div></div></a>
+<a class="v" href="tjeneste.html#bobil"><span class="new">Nytt tilbud</span><img src="img/bobil.webp" alt="Bobil på grusvei i fjellet" loading="lazy"><div class="t"><div class="n">Bobil</div><span class="s">Bobilkurs og klasse C1</span><div class="m"><span>Se kurset</span><span class="go"></span></div></div></a>
+</div>
 </section>
 
-<section class="band"><div class="wrap">
-<div class="head"><div><h2>Hva vil du kjøre?</h2><p class="lead">Velg kjøretøy, så viser vi deg veien: hva som er obligatorisk, hva det koster og når du kan starte.</p></div><a class="btn btn-ghost" href="#priser">Se alle priser</a></div>
-<div class="grid svc">
-<a class="card" href="tjeneste.html#klasse-b"><div class="ph"><img src="img/elev-bil.webp" alt="Elev og trafikklærer i bil" loading="lazy"></div><div class="bd"><h3>Bil, klasse B</h3><p>Fra første time til førerprøven. Vi kjører automat, i Stavanger, Sola og Sandnes.</p><span class="go">Les mer om klasse B</span></div></a>
-<a class="card" href="tjeneste.html#tilhenger"><div class="ph"><img src="img/campingvogn.webp" alt="Bil med campingvogn på fjellvei" loading="lazy"><span class="tag">Fra kr 6 200</span></div><div class="bd"><h3>Tilhenger, BE og B96</h3><p>Campingvogn, båthenger eller hestehenger. Finn ut på ett minutt hvilken klasse du trenger.</p><span class="go">Sjekk hva du trenger</span></div></a>
-<a class="card" href="tjeneste.html#mc"><div class="ph"><img src="img/mc.webp" alt="Motorsyklist på landevei i kveldslys" loading="lazy"><span class="tag alt">Nyhet</span></div><div class="bd"><h3>MC, alle klasser</h3><p>Lett MC, A2 eller full A. Trygg opplæring med utstyr og radio i hjelmen.</p><span class="go">Se MC-opplæring</span></div></a>
-<a class="card" href="tjeneste.html#bobil"><div class="ph"><img src="img/bobil.webp" alt="Bobil på grusvei i fjellet" loading="lazy"><span class="tag alt">Nyhet</span></div><div class="bd"><h3>Bobil og store kjøretøy</h3><p>Kjør tryggere med stor bobil, og bli klar for de nye vektreglene.</p><span class="go">Se bobilkurs</span></div></a>
+<section class="sec" style="padding-top:clamp(60px,8vw,120px)">
+<div class="wrap why">
+<div class="ph"><img class="par" src="img/landevei.webp" alt="Elev kjører på landevei" loading="lazy"></div>
+<div>
+<h2>Trygg i bilen. Trygg i trafikken.</h2>
+<p class="lead" style="margin-top:24px">Vi tar hensyn til hvor du er og hvor du skal. Målet er ikke bare å bestå, men å bli en sjåfør som kjører trygt resten av livet.</p>
+<div class="facts">
+<div><b>Siden 2017</b><span>Erfarne og godkjente trafikklærere i Stavanger.</span></div>
+<div><b>Faste priser</b><span>Alt obligatorisk har fast pris, oppgitt før du starter.</span></div>
+<div><b>Kun automat</b><span>All opplæring på bil skjer med automatgir.</span></div>
+<div><b>Betal underveis</b><span>Oversikt og betaling med Vipps eller nettbank i Tabs.</span></div>
 </div>
-<div class="kurs" id="kurs">
-<a href="#">Trafikalt grunnkurs <span>kr 1 000</span></a>
-<a href="#">Trafikant i mørket <span>kr 2 500</span></a>
-<a href="#">Førstehjelpskurs <span>kr 1 200</span></a>
-<a href="#">Lastsikringskurs <span>kr 1 000</span></a>
 </div>
-</div></section>
+</div>
+</section>
 
-<section class="band mist"><div class="wrap">
-<div class="spot">
-<img src="img/tilhenger.webp" alt="Bil med tilhenger foran fjell og vann" loading="lazy">
-<div class="in">
-<span class="tag" style="align-self:flex-start">Klar til sesongen</span>
-<h2>Skal du kjøre campingvogn eller båthenger i sommer?</h2>
-<p class="lead">Mange trenger tilhengerlappen uten å vite det. Sjekk vekten på bil og henger, så sier vi deg hva som gjelder.</p>
-<ul><li>B96 krever ingen førerprøve</li><li>Kurs på dagtid, kveld etter avtale</li><li>Vi stiller med bil og henger</li></ul>
-<div><a class="btn btn-go" href="tjeneste.html#tilhenger">Trenger jeg BE eller B96?</a></div>
+<section class="sec navy" id="lærere">
+<div class="wrap ins">
+<div class="ph"><img class="par" src="img/instruktor.webp" alt="Trafikklærer gir veiledning ved øvingsbil" loading="lazy"></div>
+<div>
+<h2>Lærerne bak rattet.</h2>
+<p class="lead" style="margin-top:24px">Rolige, tydelige og tålmodige. Du får tilbakemeldinger du kan bruke, og en plan som passer deg.</p>
+<div class="roster">
+<div><b>Daglig leder</b><span>Trafikklærer · B, BE, B96</span></div>
+<div><b>Trafikklærer</b><span>Klasse B</span></div>
+<div><b>Kontor</b><span>Booking og betaling</span></div>
+<a href="jobb.html"><div><b>Neste lærer?</b><span>Vi ansetter</span></div></a>
 </div>
 </div>
-</div></section>
+</div>
+</section>
 
-<section class="band"><div class="wrap">
-<div class="head"><div><h2>Slik kommer du i gang</h2><p class="lead">Tre steg. Ingen skjemaer du ikke forstår.</p></div></div>
-<div class="grid steps">
-<div class="step"><h3>Velg førerkort</h3><p>Usikker? Send en melding eller ring, så finner vi riktig klasse og et realistisk timeantall.</p></div>
-<div class="step"><h3>Book første time</h3><p>Velg en ledig tid i kalenderen. Du får bekreftelse med en gang og betaler enkelt med Vipps.</p></div>
-<div class="step"><h3>Kjør med fast lærer</h3><p>Samme lærer fra start til førerprøve. Du får en plan og vet alltid hva neste steg er.</p></div>
+<section class="book" id="book">
+<div class="ph"><img class="par" src="img/elev-vindu.webp" alt="Smilende elev i førersetet"></div>
+<div class="in navy">
+<h2>Klar når du er.</h2>
+<p class="lead" style="margin-top:20px">Send en kort forespørsel, så tar vi kontakt og finner første time sammen med deg.</p>
+<form class="form" aria-label="Forespørsel"><div class="fields form">
+<fieldset class="pick"><legend>Gjelder</legend>
+<label><input type="radio" name="k" id="k1" checked><span>Bil</span></label><label><input type="radio" name="k" id="k2"><span>MC</span></label><label><input type="radio" name="k" id="k3"><span>Tilhenger</span></label><label><input type="radio" name="k" id="k4"><span>Bobil</span></label></fieldset>
+<div class="two"><label>Navn<input id="b-navn" autocomplete="name" required></label><label>Telefon<input id="b-tlf" type="tel" autocomplete="tel" required></label></div>
+<div style="margin-top:12px"><button class="btn">Send forespørsel</button></div>
+</div><p class="done">Takk. Vi tar kontakt med deg.</p></form>
+<div class="alt"><a class="go" href="https://focustrafikkskole.tabs.no/kalender">Book direkte i kalenderen</a><a class="go" href="tel:+4792324242">Ring kontoret</a></div>
 </div>
-</div></section>
+</section>
 
-<section class="band deep" id="nye-regler"><div class="wrap">
-<div class="head"><div><span class="tag">Nye førerkortregler</span><h2 style="margin-top:16px">Reglene endres. Vi er klare.</h2><p class="lead" style="margin-top:14px">Nye EU-regler gjør det mulig å starte tidligere og kjøre tyngre kjøretøy med vanlig førerkort. Her er det viktigste for deg.</p></div><a class="btn btn-ghost" href="#">Les hele oversikten</a></div>
-<div class="tl">
-<div><div class="dot"></div><div class="yr">Nov 2027</div><b>Tyngre elbiler og hybrider på B</b><p>Etter to år med førerkort kan du kjøre kjøretøy med alternativt drivstoff opp til 4 250 kg.</p><span class="st">Vedtatt</span></div>
-<div><div class="dot"></div><div class="yr">Nov 2028</div><b>Førerkort som 17-åring</b><p>Du kan ta førerprøven ved 17 år og kjøre med ledsager frem til du fyller 18.</p><span class="st">Vedtatt</span></div>
-<div><div class="dot"></div><div class="yr">2029</div><b>Bobil opp til 4 250 kg på B</b><p>Foreslått: Bobiler opp til 4 250 kg med vanlig førerkort, trolig med krav om opplæring.</p><span class="st">På høring</span></div>
+<section class="sec">
+<div class="wrap rec">
+<div><p class="small" style="margin-bottom:18px">Jobb hos oss</p><h2>Vi skal bli flere. Kanskje deg?</h2>
+<div class="seats" aria-label="To lærere i dag, plass til fem nye"><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div></div>
+<div><p class="lead">Focus vokser med MC, bobil og nye regler. De neste fem årene skal vi bli opptil fem nye trafikklærere.</p><p style="margin-top:28px"><a class="go" href="jobb.html">Bli trafikklærer hos Focus</a></p></div>
 </div>
-</div></section>
-
-<section class="band" id="priser"><div class="wrap">
-<div class="head"><div><h2>Priser uten overraskelser</h2><p class="lead">Fast pris for alt som er obligatorisk. Vanlige kjøretimer kommer i tillegg etter behov.</p></div><a class="btn btn-ghost" href="#">Full prisliste</a></div>
-<div class="grid price">
-<div class="card"><h3>Bil, klasse B</h3><div class="amt">kr 19 355 <small>obligatorisk</small></div><ul><li><span>Kjøretime, 45 min</span><span>kr 875</span></li><li><span>Sikkerhetskurs bane</span><span>kr 6 800</span></li><li><span>Leie av bil til prøve</span><span>kr 2 625</span></li></ul><a class="btn btn-ghost" href="tjeneste.html#klasse-b">Se pakken</a></div>
-<div class="card hl"><h3>Tilhenger, BE</h3><div class="amt">kr 6 200 <small>obligatorisk</small></div><ul><li><span>Kjøretime BE, 45 min</span><span>kr 975</span></li><li><span>Lastsikringskurs</span><span>kr 1 000</span></li><li><span>Leie av bil og henger til prøve</span><span>kr 2 925</span></li></ul><a class="btn btn-go" href="tjeneste.html#tilhenger">Book tilhengerkurs</a></div>
-<div class="card"><h3>Kurs for nye sjåfører</h3><div class="amt">kr 4 000 <small>samlet</small></div><ul><li><span>Trafikalt grunnkurs</span><span>kr 1 000</span></li><li><span>Trafikant i mørket</span><span>kr 2 500</span></li><li><span>Førstehjelp</span><span>kr 1 200</span></li></ul><a class="btn btn-ghost" href="#kurs">Se kursdatoer</a></div>
-</div>
-<p class="note" style="margin-top:16px;font-size:14px;color:var(--soft)">Kjøretimer og førerprøve på lørdager koster 30 % mer. Vi har kun opplæring på automatgir.</p>
-</div></section>
-
-<section class="band mist" id="team"><div class="wrap">
-<div class="head"><div><h2>Lærerne du kjører med</h2><p class="lead">Rolige, tydelige og godkjente trafikklærere. Teamet vokser, og vi tar inn flere klasser fremover.</p></div></div>
-<div class="grid team">
-<div class="tm"><div class="ph">Foto</div><div class="bd"><b>Daglig leder</b><span>Trafikklærer · B, BE, B96</span></div></div>
-<div class="tm"><div class="ph">Foto</div><div class="bd"><b>Trafikklærer</b><span>Klasse B · Sikkerhetskurs</span></div></div>
-<div class="tm"><div class="ph">Foto</div><div class="bd"><b>Kontor</b><span>Booking, faktura og spørsmål</span></div></div>
-<a class="tm open" href="jobb.html"><span class="tag alt" style="align-self:flex-start;background:#fff;color:var(--signal)">Vi ansetter</span><div><h3>Din plass i bilen?</h3><p>Vi ser etter trafikklærere for bil og MC. Se hva vi tilbyr.</p></div><b>Jobb hos Focus</b></a>
-</div>
-</div></section>
-
-<section class="band"><div class="wrap">
-<div class="head"><div><h2>Elevene sier det best</h2></div><a class="btn btn-ghost" href="#">Les alle anmeldelser på Google</a></div>
-<div class="grid rev">
-<blockquote class="card quote"><div class="stars">★★★★★</div>«Fikk lappen raskt og til mindre pris enn forventet. Kan absolutt anbefales.»<footer>Elev, klasse B</footer></blockquote>
-<blockquote class="card quote"><div class="stars">★★★★★</div>«Flinke lærere, fleksible og løsningsorienterte. Bra å få kjørt flere forskjellige biler også, det gjør det lettere ved oppkjøring.»<footer>Elev, klasse B</footer></blockquote>
-<blockquote class="card quote"><div class="stars">★★★★★</div>«Grundig opplæring og god oppfølging. Både for de som blir 18 og for oss voksne.»<footer>Voksen elev, klasse B</footer></blockquote>
-</div>
-</div></section>
-
-<section class="band mist" id="faq"><div class="wrap two-col">
-<div><h2>Spørsmål vi ofte får</h2><p class="lead" style="margin-top:14px">Finner du ikke svaret? Ring oss eller send en melding, så svarer vi innen én arbeidsdag.</p><div class="lane" style="margin-top:28px"></div></div>
-<div class="faq">
-<details open><summary>Hva koster førerkortet totalt?</summary><p>En gjennomsnittlig elev bruker rundt kr 35 000 totalt. Det avhenger mest av hvor mye du øver privat. Vi gir beskjed tidlig hvis det ser ut til å ta lengre tid enn normalt.</p></details>
-<details><summary>Hvor mange kjøretimer trenger jeg?</summary><p>De fleste trenger 20 til 30 vanlige timer i tillegg til det obligatoriske. Læreren din lager en plan etter første time.</p></details>
-<details><summary>Kjører dere kveld og helg?</summary><p>Vanlig arbeidstid er 08 til 16. Planlegger du 4 til 6 uker frem, finner vi som regel tider som passer rundt jobb og skole.</p></details>
-<details><summary>Hvor møter jeg til timen?</summary><p>Vanligvis på kontoret i Madlaveien 12. Henting andre steder kan avtales med læreren på forhånd.</p></details>
-<details><summary>Kan jeg betale etter hvert?</summary><p>Ja. Du betaler med Vipps eller nettbank i Tabs, og har full oversikt over timer og saldo.</p></details>
-</div>
-</div></section>
-
-<section class="band" id="kontakt"><div class="wrap two-col">
-<div><h2>Klar for første time?</h2><p class="lead" style="margin-top:14px">Book direkte i kalenderen, eller send en kort forespørsel. Vi ringer deg tilbake innen én arbeidsdag.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="btn btn-go" href="#">Åpne kalenderen</a><a class="btn btn-ghost" href="tel:+4751000000">Ring 51 00 00 00</a></div></div>
-<form class="form contact" aria-label="Send forespørsel">
-<div class="fields form">
-<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Hva gjelder det?</legend>
-<div class="chips"><label><input type="radio" name="k" id="k-b" checked><span>Bil (B)</span></label><label><input type="radio" name="k" id="k-be"><span>Tilhenger</span></label><label><input type="radio" name="k" id="k-mc"><span>MC</span></label><label><input type="radio" name="k" id="k-bobil"><span>Bobil</span></label><label><input type="radio" name="k" id="k-kurs"><span>Kurs</span></label></div></fieldset>
-<div class="two"><label>Navn<input id="h-navn" autocomplete="name" required></label><label>Telefon<input id="h-tlf" type="tel" autocomplete="tel" required></label></div>
-<label>Melding (valgfritt)<textarea id="h-msg" placeholder="For eksempel: når du vil starte, eller om du har kjørt før"></textarea></label>
-<button class="btn btn-go" style="justify-content:center">Send forespørsel</button>
-<p class="note">Vi bruker bare opplysningene til å kontakte deg om opplæringen.</p>
-</div>
-<div class="done">Takk! Forespørselen er registrert i prototypen. På den ekte siden ringer vi deg innen én arbeidsdag.</div>
-</form>
-</div></section>
+</section>
 
 <script src="i18n.js"></script>
 <script src="proto.js"></script>

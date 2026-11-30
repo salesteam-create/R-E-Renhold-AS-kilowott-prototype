@@ -389,3 +389,32 @@ body[data-page=blogg]{--ph:url(img/bobil-vei.webp)}
 .revs .rtrack:focus-visible{box-shadow:0 0 0 2px var(--or)}
 @media(max-width:640px){.revs::before{font-size:220px;right:-10px}}
 body[data-page=priser]{--ph:url(img/elev-speil.webp)}
+/* Reviews: Scandinavian premium */
+.revs{color:var(--ink);background:linear-gradient(180deg,#fbfaf7 0%,#f3f1ec 100%)}
+.revs::before{content:none}
+.revs h2{color:var(--ink);font-weight:700;letter-spacing:-.035em}
+.revs .rhead .kick{color:#c2410c;letter-spacing:.18em;font-size:12px}
+.revs .rhead .kick::before{background:#e07b1f}
+.revs .rhead .small{color:var(--soft);font-size:15px}
+.revs .sb{background:#fff;border:1px solid #e6e2d9;box-shadow:none;font-weight:500}
+.revs .sb:hover{border-color:#cfc8b9;box-shadow:0 8px 22px -14px rgba(30,30,20,.35)}
+.revs .rtrack{padding-top:10px;padding-bottom:34px}
+.revs .rc figure{border-radius:18px;padding:34px 32px 26px;background:#fff;border:1px solid #ece8df;box-shadow:0 1px 2px rgba(30,30,20,.03),0 18px 40px -28px rgba(30,30,20,.25)}
+.revs .rc figure::before,.revs .rc figure::after{content:none}
+.revs .rc figure:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(30,30,20,.03),0 26px 50px -28px rgba(30,30,20,.32)}
+.revs .rc.off figure{opacity:.4;transform:none}
+.revs .rc p{font:400 18px/1.7 Inter,sans-serif;letter-spacing:-.005em;color:#22323a}
+.revs .rc mark{background:none;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:#e07b1f;text-decoration-thickness:1.5px;text-underline-offset:5px;padding:0}
+.revs .rc .more{color:var(--soft);font-weight:500;text-decoration-color:#d6d0c4}
+.revs .rc .more:hover{color:var(--ink);text-decoration-color:#e07b1f}
+.revs .rc figcaption{border-top:1px solid #efebe3;color:var(--soft);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.revs .rc .av{width:14px;height:1.5px;border-radius:0;background:#e07b1f;box-shadow:none}
+.revs .stars{display:flex;gap:3px;margin-bottom:18px;color:#e07b1f}
+.revs .stars svg{width:15px;height:15px}
+.revs .stars .e{color:#e8e2d6}
+.revs .rprog{background:#e6e1d6;height:2px}
+.revs .rprog i{background:#e07b1f}
+.revs .rcount{color:var(--soft)}.revs .rcount b{color:var(--ink)}
+.revs .rbtn{background:#fff;border-color:#e2ddd2;color:var(--ink)}
+.revs .rbtn:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
+.revs .rtrack:focus-visible{box-shadow:0 0 0 2px #e07b1f}

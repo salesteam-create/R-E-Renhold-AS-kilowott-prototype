@@ -61,3 +61,21 @@ const show=n=>{k=(n+it.length)%it.length;it.forEach((x,j)=>x.classList.toggle('o
 dots&&[...dots.children].forEach((d,j)=>d.addEventListener('click',()=>{show(j);clearInterval(timer)}));
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>show(k+1),6500);box.addEventListener('mouseenter',()=>clearInterval(timer))}show(0)});
 }
+/* Reviews carousel */
+document.querySelectorAll('[data-rcar]').forEach(car=>{
+const t=car.querySelector('.rtrack'),cards=[...t.children],bar=car.querySelector('.rprog i'),cnt=car.querySelector('.rcount b'),[pv,nx]=car.querySelectorAll('.rbtn');
+const step=()=>cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||0);
+const upd=()=>{const max=t.scrollWidth-t.clientWidth,i=Math.round(t.scrollLeft/step());
+const vis=Math.max(1,Math.round(t.clientWidth/step()));
+pv.disabled=t.scrollLeft<4;nx.disabled=t.scrollLeft>max-4;
+cnt.textContent=nx.disabled?cards.length:Math.min(cards.length,i+vis);
+bar.style.width=(max>0?Math.min(1,(t.scrollLeft+t.clientWidth)/t.scrollWidth):1)*100+'%';
+const L=t.getBoundingClientRect();cards.forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle('off',r.left<L.left-8||r.right>L.right+8)})};
+let raf;t.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});
+[pv,nx].forEach(b=>b.addEventListener('click',()=>t.scrollBy({left:+b.dataset.dir*step()})));
+t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();t.scrollBy({left:(e.key==='ArrowRight'?1:-1)*step()})}});
+const clamp=()=>cards.forEach(c=>{const p=c.querySelector('p'),m=c.querySelector('.more');if(c.classList.contains('open'))return;m.hidden=p.scrollHeight<=p.clientHeight+2});
+cards.forEach(c=>{const m=c.querySelector('.more');m.addEventListener('click',()=>{const o=c.classList.toggle('open');m.textContent=o?'Vis mindre':'Les hele';m.setAttribute('aria-expanded',o)})});
+const go=()=>{clamp();upd()};go();addEventListener('resize',go);document.fonts?.ready.then(go);
+new MutationObserver(()=>requestAnimationFrame(go)).observe(t,{characterData:true,subtree:true});
+});

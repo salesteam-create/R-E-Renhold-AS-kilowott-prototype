@@ -225,6 +225,7 @@ Object.assign(D,{"Jobb hos oss": "Careers", "Aktuelt": "News", "Førerkort": "Li
 Object.assign(D,{"/ Jobb hos oss": "/ Careers", "/ Nye regler": "/ New rules"});
 Object.assign(D,{"timer": "lessons", "Én time færre": "One lesson fewer", "Én time mer": "One lesson more", "Typisk": "Typical", "Velg et utgangspunkt": "Pick a starting point", "Få timer": "Few lessons", "Mange": "Many", "De fleste trenger 20 til 30 timer utover det obligatoriske. Dra, sveip eller bruk knappene.": "Most people need 20 to 30 lessons beyond the mandatory parts. Drag, swipe or use the buttons."});
 Object.assign(D,{"Motorsyklist med fullt verneutstyr på landevei":"Motorcyclist in full protective gear on a country road"});
+Object.assign(D,{"Klare, faste priser": "Clear, fixed prices", "Alle obligatoriske deler har fast pris som står åpent på nettsiden. Du vet hva du betaler før du setter deg bak rattet.": "Every mandatory part has a fixed price, published openly on our website. You know what you will pay before you get behind the wheel."});
 const P=[["Tittel: ","Title: "],["Søkeord: ","Keywords: "]];
 let lang='no';try{lang=localStorage.getItem('ft-lang')==='en'?'en':'no'}catch(e){}
 const O=new WeakMap(),S=new WeakMap();

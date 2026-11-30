@@ -134,7 +134,7 @@ const D={
 "Trafikkskole · Stavanger":"Driving school · Stavanger"
 };
 Object.assign(D,{
-"Sjåfører for livet.":"Drivers for life.","Bil med lyktene på i sving på svingete vei":"Car with headlights on, cornering on a winding road","Førerkort for bil, MC, tilhenger og bobil. Trafikkskole i Stavanger siden 2017.":"Licences for car, motorcycle, trailer and motorhome. A Stavanger driving school since 2017.",
+"Sjåfører for livet.":"Drivers for life.","Førerkort for bil, MC, tilhenger og bobil. Trafikkskole i Stavanger siden 2017.":"Licences for car, motorcycle, trailer and motorhome. A Stavanger driving school since 2017.",
 "Velg kjøretøy":"Choose a vehicle","Fire veier til førerkortet. Velg kjøretøy for opplæring, priser og neste steg.":"Four roads to a licence. Choose a vehicle for training, prices and next steps.",
 "Se opplæringen":"See the training","Nytt tilbud":"New","Se klassene":"See the classes","BE og B96":"BE and B96","Hvilken trenger du?":"Which do you need?","Bobilkurs og klasse C1":"Motorhome course and class C1","Se kurset":"See the course",
 "Trygg i bilen. Trygg i trafikken.":"Confident in the car. Safe on the road.","Vi tar hensyn til hvor du er og hvor du skal. Målet er ikke bare å bestå, men å bli en sjåfør som kjører trygt resten av livet.":"We start where you are and plan for where you are going. The goal is not just to pass, but to drive safely for the rest of your life.",

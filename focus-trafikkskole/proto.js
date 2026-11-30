@@ -83,3 +83,5 @@ new MutationObserver(()=>requestAnimationFrame(go)).observe(t,{characterData:tru
 document.querySelectorAll('.rc[data-stars]').forEach(c=>{const n=Math.max(0,Math.min(5,+c.dataset.stars||0));if(!n)return;const s=document.createElement('div');s.className='stars';s.setAttribute('role','img');s.setAttribute('aria-label',n+' av 5 stjerner');
 const st='<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>';
 s.innerHTML=Array.from({length:5},(_,i)=>i<n?st:st.replace('aria-hidden','class="e" aria-hidden')).join('');(c.querySelector('.rmeta')||c.querySelector('figure')).append(s)});
+/* Staggered card entrance for cinematic sections */
+document.querySelectorAll('.diffx').forEach(s=>{if(!('IntersectionObserver' in window)){s.classList.add('seen');return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){s.classList.add('seen');o.disconnect()}}),{threshold:.15});o.observe(s)});

@@ -457,3 +457,18 @@ body[data-page=priser]{--ph:url(img/elev-speil.webp)}
 .book .ph{margin-right:-3px}
 .book .in{position:relative;z-index:2;box-shadow:-6px 0 0 #0a3340}
 @media(max-width:860px){.book .ph{margin-right:0;margin-bottom:-3px}.book .in{box-shadow:0 -6px 0 #0a3340}}
+/* About: cinematic differentiators */
+.diffx .lf-bg{background-image:url(img/vei-luft.webp);background-position:center}
+.diffx::before{background:
+ linear-gradient(105deg,transparent 42%,rgba(255,232,176,.12) 50%,transparent 58%),
+ radial-gradient(40% 55% at 8% 12%,rgba(242,193,46,.22),transparent 65%),
+ linear-gradient(180deg,rgba(7,36,46,.88) 0%,rgba(7,36,46,.7) 45%,rgba(7,36,46,.92) 100%);
+ background-size:260% 100%,100% 100%,100% 100%;background-repeat:no-repeat}
+.diffx .lf-cards li{opacity:0;transform:translateY(24px);animation:dxin .8s var(--ease) forwards;animation-play-state:paused}
+.diffx.seen .lf-cards li{animation-play-state:running}
+.diffx .lf-cards li:nth-child(2){animation-delay:.08s}.diffx .lf-cards li:nth-child(3){animation-delay:.16s}.diffx .lf-cards li:nth-child(4){animation-delay:.24s}.diffx .lf-cards li:nth-child(5){animation-delay:.32s}.diffx .lf-cards li:nth-child(6){animation-delay:.4s}
+@keyframes dxin{to{opacity:1;transform:none}}
+.diffx.seen .lf-cards li:hover{transform:translateY(-8px)}
+@media(max-width:1000px){.diffx .lf-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.diffx .lf-cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.diffx .lf-cards li{opacity:1;transform:none;animation:none}}

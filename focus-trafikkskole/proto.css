@@ -338,12 +338,6 @@ body[data-page=book]{--ph:url(img/hero-sedan.webp)}body[data-page=blogg]{--ph:ur
 .carimg figcaption::before{content:"";width:18px;height:2px;background:var(--or)}
 @media(max-width:760px){.cars3{grid-template-columns:1fr!important}}
 .prof article{border-top:1px solid rgba(255,255,255,.16);padding-top:28px}
-/* Team monograms */
-.mono{position:relative;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;margin:7px 0 28px 7px;background:radial-gradient(120% 120% at 30% 20%,#14627a 0%,var(--navy2) 55%,#08303c 100%);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 36px -18px rgba(0,0,0,.6)}
-.mono::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--or);border-right-color:transparent;border-bottom-color:transparent;transform:rotate(-20deg)}
-.mono span{font:700 32px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:#fff}
-.mono.alt{background:radial-gradient(120% 120% at 30% 20%,#ffd76a 0%,var(--or) 60%,#d9a514 100%)}
-.mono.alt span{color:var(--on-or)}
 /* Cinematic page heads */
 .phead{background:var(--navy) linear-gradient(90deg,var(--or),rgba(242,193,46,0) 45%) left bottom/100% 3px no-repeat;min-height:clamp(460px,52vw,620px);display:flex;align-items:flex-end}
 .phead>.wrap{width:100%}

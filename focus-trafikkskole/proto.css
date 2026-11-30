@@ -172,3 +172,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .nav a,.dd>button{white-space:nowrap}
 @media(max-width:1300px){.util{display:none}}
 @media(max-width:1100px){.nav,.top .btn{display:none}.lang{margin-left:auto}.burger{display:block}}
+
+.hero h1.slogan{text-transform:uppercase;letter-spacing:-.03em;line-height:.9;max-width:none;font-weight:800}
+.sub-slogan{font:600 clamp(22px,2.4vw,34px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;color:#fff;margin-top:18px}
+.sub-slogan+.lead{margin-top:14px;font-size:clamp(16px,1.3vw,18px)}
+@media(max-width:760px){.ck{left:0;right:0;bottom:0;border-radius:12px 12px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));font-size:13px;line-height:1.45}.ck .b2{margin-top:10px;gap:8px}.ck .btn{min-height:38px;padding:0 14px;font-size:14px}}
+@media(max-width:760px){.hero .wrap{padding-bottom:128px}.ck p{display:inline}}
+@media(min-width:761px){.ck{left:auto;right:max(16px,env(safe-area-inset-right,0px))}}

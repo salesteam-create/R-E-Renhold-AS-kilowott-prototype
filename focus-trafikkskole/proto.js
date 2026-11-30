@@ -22,13 +22,13 @@ bg.addEventListener('click',()=>tog(true));sheet.querySelector('.x').addEventLis
 sheet.addEventListener('click',e=>{if(e.target.tagName==='A')tog(false)});
 const f=document.createElement('div');
 f.innerHTML=`<footer class="foot"><div class="wrap"><div class="g">
-<div><img src="img/logo-hvit.png" alt="Focus Trafikkskole" width="150" height="40" style="height:40px;width:auto"><p style="margin-top:20px;max-width:28ch">Sjåfører for livet. Trafikkskole i Stavanger siden 2017.</p><a href="https://www.facebook.com/focustrafikkskole/" style="margin-top:16px">Facebook</a></div>
+<div><img src="img/logo-hvit.png" alt="Focus Trafikkskole" width="150" height="40" style="height:40px;width:auto"><p style="margin-top:20px;max-width:28ch"><b style="color:#fff;letter-spacing:.04em">DRIVE YOUR FREEDOM</b><br>Trafikkskole i Stavanger siden 2017.</p><a href="https://www.facebook.com/focustrafikkskole/" style="margin-top:16px">Facebook</a></div>
 <div><h4>Førerkort</h4><a href="tjeneste.html#bil">Bil</a><a href="tjeneste.html#mc">MC</a><a href="tjeneste.html#tilhenger">Tilhenger</a><a href="tjeneste.html#bobil">Bobil</a><a href="kurs.html">Kurs</a><a href="priser.html">Priser</a></div>
 <div><h4>Focus</h4><a href="om-oss.html">Om oss</a><a href="regler.html">Nye regler</a><a href="jobb.html">Jobb hos oss</a><a href="faq.html">Spørsmål og svar</a><a href="elevside.html">Elevside</a></div>
 <div><h4>Kontakt</h4><p>Madlaveien 12, 4010 Stavanger</p><p>Hverdager 08–16</p><a href="tel:${TEL}">Tlf ${TELT}</a><a href="mailto:${MAIL}">${MAIL}</a></div>
 </div><div class="b"><span>© Focus Trafikkskole AS</span><span><a href="personvern.html" style="display:inline">Personvern</a> · <a href="#" class="ckopen" style="display:inline">Informasjonskapsler</a> · Prototype. Bildene er midlertidige.</span></div></div></footer>
 <div class="bar"><a class="btn ghost" href="tel:${TEL}">Ring</a><a class="btn" href="${BK}">Book time</a></div>
-<div class="ck" role="dialog" aria-label="Informasjonskapsler" hidden><p>Vi bruker informasjonskapsler for å forbedre nettsiden og måle hvordan den brukes. <a href="personvern.html">Les mer</a></p><div class="b2"><button class="btn" data-ck="all">Godta alle</button><button class="btn ghost" data-ck="min">Kun nødvendige</button></div></div>`;
+<div class="ck" role="dialog" aria-label="Informasjonskapsler" hidden><p>Vi bruker informasjonskapsler for å forbedre nettsiden. <a href="personvern.html">Les mer</a></p><div class="b2"><button class="btn" data-ck="all">Godta alle</button><button class="btn ghost" data-ck="min">Kun nødvendige</button></div></div>`;
 document.body.append(...f.children);
 const ck=document.querySelector('.ck');let seen=null;try{seen=localStorage.getItem('ft-ck')}catch(e){}
 if(!seen)ck.hidden=false;

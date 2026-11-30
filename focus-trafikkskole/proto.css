@@ -124,3 +124,51 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:760px){.bar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .35s var(--ease)}
 .bar.on{transform:none}.bar .btn{min-height:48px}.bar .ghost{color:var(--ink)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* menu dropdown + utility link */
+.dd{position:relative}
+.dd>button{background:none;border:0;color:inherit;font:500 15px Inter;opacity:.86;cursor:pointer;padding:6px 0}
+.dd>button::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:8px}
+.dd .menu{position:absolute;top:100%;left:-20px;min-width:220px;padding:12px 0;background:var(--bg);color:var(--ink);border-radius:8px;box-shadow:0 20px 50px -20px rgba(0,20,30,.35),0 0 0 1px var(--line);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
+.dd:hover .menu,.dd:focus-within .menu{opacity:1;visibility:visible;transform:none}
+.dd .menu a{display:block;padding:10px 20px;opacity:1;font-size:15px}
+.dd .menu a:hover{background:var(--paper)}
+.dd .menu a[aria-current]::after{display:none}
+.util{font-size:14px;font-weight:500;text-decoration:none;opacity:.8;white-space:nowrap}
+.util:hover{opacity:1}
+@media(max-width:1020px){.util{display:none}}
+.sheet .sm{font:500 17px Inter;opacity:.75;margin-top:4px}
+.sheet{overflow-y:auto}
+/* page head for utility pages */
+.phead{background:var(--navy);color:var(--on);padding-block:clamp(150px,18vw,220px) clamp(56px,7vw,96px)}
+.phead .lead{color:var(--mute);margin-top:22px}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:22px}
+.crumb a{text-decoration:none}
+.hero.short{height:78svh;min-height:520px}
+/* reusable bits */
+.cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,120px)}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.rows div{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.rows div:last-child{border-bottom:1px solid var(--line)}
+.rows span:last-child,.rows div>a{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;flex:none;text-align:right}
+.rows .sub{color:var(--soft);font-size:14px}
+.bigp{font:700 clamp(48px,6vw,88px)/1 "Inter Tight";letter-spacing:-.05em;white-space:nowrap}
+.list{margin:20px 0 0;padding:0;list-style:none}
+.list li{padding:12px 0;border-top:1px solid var(--line);color:var(--soft)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.quotes{columns:3 300px;column-gap:clamp(24px,3vw,48px)}
+.quotes blockquote{break-inside:avoid;margin:0 0 clamp(24px,3vw,40px);padding-top:20px;border-top:1px solid var(--line);font-size:18px;line-height:1.55}
+.quotes footer{margin-top:12px;font-size:14px;color:var(--soft)}
+.form textarea{font:16px Inter,sans-serif;min-height:120px;padding:12px 2px;border:0;border-bottom:1.5px solid currentColor;background:transparent;color:inherit;width:100%;resize:vertical}
+.form textarea:focus{outline:0;border-bottom-color:var(--or)}
+/* cookie banner */
+.ck{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;max-width:420px;background:var(--navy);color:var(--on);padding:22px 24px;border-radius:10px;box-shadow:0 20px 60px -20px rgba(0,0,0,.5);font-size:15px}
+.ck p{color:var(--mute)}
+.ck a{color:#fff}
+.ck .b2{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ck .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:760px){.ck{right:16px;max-width:none;bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.nav{gap:clamp(14px,1.5vw,26px)}
+.nav a,.dd>button{white-space:nowrap}
+@media(max-width:1300px){.util{display:none}}
+@media(max-width:1100px){.nav,.top .btn{display:none}.lang{margin-left:auto}.burger{display:block}}

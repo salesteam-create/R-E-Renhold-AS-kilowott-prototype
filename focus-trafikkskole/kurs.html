@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Kurs | Trafikalt grunnkurs, mørkekjøring, førstehjelp og lastsikring | Focus Trafikkskole</title>
+<meta name="description" content="Trafikalt grunnkurs, trafikant i mørket, førstehjelp og lastsikringskurs hos Focus Trafikkskole i Stavanger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="proto.css">
+<style>
+.ov a{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:clamp(28px,3.4vw,48px) 0;border-top:1px solid var(--line);text-decoration:none}
+.ov a:last-child{border-bottom:1px solid var(--line)}
+.ov b{font:700 clamp(30px,3.8vw,56px)/1 "Inter Tight";letter-spacing:-.04em}
+.ov span{color:var(--soft)}
+.ov .p{font-weight:600;color:var(--ink);white-space:nowrap}
+@media(max-width:760px){.ov a{grid-template-columns:1fr;gap:8px}}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(48px,6vw,80px)}
+.facts3 div{border-top:2px solid var(--ink);padding-top:20px}
+.facts3 b{display:block;font:700 clamp(30px,3.6vw,52px)/1 "Inter Tight";letter-spacing:-.04em;white-space:nowrap}
+.facts3 span{display:block;margin-top:10px;color:var(--soft);font-size:15px}
+@media(max-width:700px){.facts3{grid-template-columns:1fr}}
+.note2 div{padding:22px 0;border-top:1px solid var(--line)}
+.note2 div:last-child{border-bottom:1px solid var(--line)}
+.note2 b{display:block;font-size:18px;margin-bottom:6px}
+.note2 p{color:var(--soft)}
+.dates{margin-top:24px;padding:24px;border-radius:8px;background:var(--paper)}
+</style>
+</head>
+<body data-page="kurs">
+<main id="app"></main>
+<script src="i18n.js"></script>
+<script src="proto.js"></script>
+<script>
+{
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K={
+grunnkurs:{nav:'Trafikalt grunnkurs',h1:'Trafikalt grunnkurs.',img:'img/hero-time.webp',alt:'Trafikklærer og elev i bil sett fra baksetet',title:'Trafikalt grunnkurs i Stavanger | Focus Trafikkskole',meta:'Trafikalt grunnkurs i Stavanger med mørkekjøring og førstehjelp. Kreves før kjøretimer og øvelseskjøring.',
+lead:'Første steg mot førerkortet. Kreves før kjøretimer og øvelseskjøring.',
+facts:[['17 timer','undervisning'],['5 kvelder','inkludert førstehjelp og mørkekjøring'],['Fra 15 år','alder for å delta']],
+st:'Din første milepæl.',body:['Kurset gir deg trygghet og kunnskap for å ferdes i trafikken. Førstehjelp og mørkekjøring gjennomføres etter de 10 timene med teori i klasserommet.','Etter kurset får du et kursbevis, som du må ha med under øvelseskjøringen.'],
+notes:[['Har du klasse AM, T eller A1?','Da trenger du ikke trafikalt grunnkurs, men førstehjelp og mørkekjøring må fullføres før du kan øvelseskjøre i en ny klasse.'],['Er du over 25 år?','Du kan starte øvelseskjøring uten grunnkurs og er fritatt fra enkelte emner. Førstehjelp og mørkekjøring må likevel fullføres før du kan ta førerkort.']],
+topics:['1.1 Trafikkopplæringen','1.2 Trafikk og førerrollen','1.3 Mennesket i trafikken og samhandling','1.4 Trafikkopplæring, øvingskjøring og kjøreerfaring','1.5 Plikter ved trafikkuhell og førstehjelp','1.6 Tiltak ved trafikkulykke','1.7 Trafikant i mørket'],
+price:'kr 4 000',plab:'Samlet pris for alle obligatoriske deler',rows:[['Trafikalt grunnkurs, 450 min','kr 1 000'],['Trafikant i mørket, 135 min','kr 2 500'],['Førstehjelp, 180 min','kr 1 200']],pnote:'Når du bestiller grunnkurs, setter vi automatisk opp førstehjelp og mørkekjøring.',dates:true},
+morke:{nav:'Trafikant i mørket',h1:'Trafikant i mørket.',img:'img/hero-bil.webp',alt:'Bil med lyktene på i sving på svingete vei',title:'Mørkekjøring, trafikant i mørket | Focus Trafikkskole',meta:'Mørkekjøring i Stavanger. Opplev trafikken i mørket med trafikklærer. En del av trafikalt grunnkurs.',
+lead:'Opplev trafikken i mørket, som passasjer med trafikklæreren.',
+facts:[['135 min','varighet'],['kr 2 500','pris'],['Del av','trafikalt grunnkurs']],
+st:'Mørket endrer alt.',body:['På mørkekjøring er du passasjer i bilen mens trafikklæreren tar deg med ut i virkelige trafikksituasjoner i mørket.','Vi anbefaler å ta mørkekjøring tidlig i opplæringen.'],
+notes:[['Gyldighet i den lyse årstiden','Tar du grunnkurs mellom 16. mars og 31. oktober uten mørkekjøring, er beviset bare gyldig i samme tidsrom.'],['Øvelseskjøring om vinteren','For å øvelseskjøre mellom 1. november og 15. mars må du først ha gjennomført mørkekjøring.']],
+topics:['Mørkeulykker og årsaker','Siktstrekninger','Risikofaktorer ved å ferdes i mørket','Klær og refleksutstyr','Hensiktsmessig lysbruk','Tilpasning av fart og plassering','Atferd ellers ved ferdsel i mørket'],
+price:'kr 2 500',plab:'Trafikant i mørket, 135 min',rows:[],pnote:'',dates:true},
+forstehjelp:{nav:'Førstehjelp',h1:'Førstehjelp.',img:'',title:'Førstehjelpskurs i Stavanger | Focus Trafikkskole',meta:'Førstehjelpskurs for deg over 25 år. Lær plikter ved trafikkuhell og tiltak ved trafikkulykke.',
+lead:'Førstehjelpskurs for deg over 25 år. Er du under 25, er førstehjelp en del av grunnkurset.',
+facts:[['180 min','varighet'],['kr 1 200','pris'],['Over 25 år','egen kursdel']],
+st:'Vit hva du gjør når det gjelder.',body:['Du lærer plikter ved trafikkuhell, hvordan du sikrer et skadested og grunnleggende førstehjelp, med praktiske øvelser.'],
+notes:[],
+topics:['Plikt til å stanse og hjelpe mennesker og dyr som er kommet til skade','Sikring av og opptreden på skadested','Vurdere skadeomfang','Meldeplikt, også ved skade på dyr','Varsling og redningsarbeid','Grunnleggende førstehjelp og praktiske øvinger'],
+price:'kr 1 200',plab:'Førstehjelp, 180 min',rows:[],pnote:'',dates:true},
+lastsikring:{nav:'Lastsikring',h1:'Lastsikring.',img:'img/campingvogn.webp',alt:'Bil med campingvogn på fjellvei',title:'Lastsikringskurs i Stavanger | Focus Trafikkskole',meta:'Lastsikringskurs for tilhenger, BE og B96. Teori og praksis hos Focus Trafikkskole i Stavanger.',
+lead:'Riktig sikret last er avgjørende for trygg kjøring med tilhenger.',
+facts:[['90 min','45 teori og 45 praksis'],['kr 1 000','pris'],['BE og B96','del av opplæringen']],
+st:'Last som blir der den skal.',body:['Mangelfull sikring kan føre til at gjenstander faller av, skaper problemer i trafikken og i verste fall alvorlige ulykker.','Kurset kombinerer teori om lover, regler og sikringsmetoder med praktisk trening i å sikre og merke last på tilhenger.'],
+notes:[],
+topics:['4.1.1 Årsaker til og konsekvenser av mangelfull sikring','4.1.2 Regelverkets krav','4.1.3 Behov for sikring og valg av metode og utstyr','4.1.4 Spesielle faremomenter','4.1.5 Øving i lastsikring','4.1.6 Vedlikehold og vurdering av utstyr'],
+price:'kr 1 000',plab:'Lastsikringskurs BE, 90 min',rows:[],pnote:'',dates:false,link:['tjeneste.html#tilhenger','Se tilhenger BE og B96']}};
+const ORDER=['grunnkurs','morke','forstehjelp','lastsikring'];
+function overview(){
+document.title='Kurs | Trafikalt grunnkurs, mørkekjøring, førstehjelp og lastsikring | Focus Trafikkskole';
+return `<section class="phead"><div class="wrap"><p class="crumb"><a href="index.html">Hjem</a> / Kurs</p><h1 class="xl">Kurs.</h1><p class="lead">Grunnkurset og kursene du trenger før og underveis i opplæringen.</p></div></section>
+<section class="sec"><div class="wrap ov">${ORDER.map(k=>{const c=K[k];return `<a href="#${k}"><b>${esc(c.nav)}</b><span>${esc(c.lead)}</span><span class="p">${esc(c.price)}</span></a>`}).join('')}</div></section>
+<section class="sec navy" style="padding-block:clamp(48px,6vw,80px)"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px"><h2>Se ledige kursdatoer.</h2><a class="btn" href="https://focustrafikkskole.tabs.no/kalender">Påmelding</a></div></section>`}
+function course(k){const c=K[k];document.title=c.title;document.querySelector('meta[name=description]').setAttribute('content',c.meta);
+const head=c.img?`<section class="hero short"><img src="${c.img}" alt="${esc(c.alt)}"><div class="wrap"><p class="crumb rise" style="color:#d7e4e8"><a href="#">Kurs</a> / ${esc(c.nav)}</p><h1 class="xl rise">${esc(c.h1)}</h1><p class="lead rise2">${esc(c.lead)}</p><div class="act rise2"><a class="btn" href="#book">Påmelding</a></div></div></section>`
+:`<section class="phead"><div class="wrap"><p class="crumb"><a href="#">Kurs</a> / ${esc(c.nav)}</p><h1 class="xl">${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p><div class="act" style="margin-top:32px"><a class="btn" href="#book">Påmelding</a></div></div></section>`;
+return head+`<section class="sec"><div class="wrap"><div class="cols"><h2>${esc(c.st)}</h2><div>${c.body.map(p=>`<p class="lead" style="margin-bottom:16px">${esc(p)}</p>`).join('')}</div></div>
+<div class="facts3">${c.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div></div></section>
+${c.notes.length?`<section class="sec paper" style="padding-block:clamp(56px,7vw,96px)"><div class="wrap cols"><h2>Godt å vite.</h2><div class="note2">${c.notes.map(n=>`<div><b>${esc(n[0])}</b><p>${esc(n[1])}</p></div>`).join('')}</div></div></section>`:''}
+<section class="sec"><div class="wrap cols"><div><h2>Innhold.</h2></div><ul class="list">${c.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></section>
+<section class="sec navy" id="book"><div class="wrap cols"><div><p class="small">${esc(c.plab)}</p><div class="bigp" style="margin-top:8px;color:#fff">${esc(c.price)}</div>${c.pnote?`<p class="lead" style="margin-top:20px">${esc(c.pnote)}</p>`:''}</div>
+<div>${c.rows.length?`<div class="rows" style="--line:#1d4352">${c.rows.map(r=>`<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>`:''}
+${c.dates?`<div class="dates" style="background:#0f2e3b"><b style="color:#fff">Kursdatoer og påmelding</b><p class="small" style="margin:8px 0 18px">Ledige datoer hentes direkte fra Tabs. Er kurset fullt, ta kontakt med oss.</p><a class="btn" href="https://focustrafikkskole.tabs.no/kalender">Se datoer og meld deg på</a></div>`:`<a class="btn" href="${c.link[0]}">${esc(c.link[1])}</a>`}</div></div></section>
+<section class="sec" style="padding-block:48px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 32px">${ORDER.filter(x=>x!==k).map(x=>`<a class="go" href="#${x}">${esc(K[x].nav)}</a>`).join('')}<a class="go" href="#">Alle kurs</a></div></section>`}
+function render(){const k=location.hash.slice(1);if(k==='book')return;document.getElementById('app').innerHTML=K[k]?course(k):overview();}
+render();addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k==='book')return;render();scrollTo({top:0,behavior:'instant'})});
+}
+</script>
+</body>
+</html>

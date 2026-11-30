@@ -1,18 +1,20 @@
 {
 const page=document.body.dataset.page||'';
-const TEL='+4792324242',TELT='923 24 242';
-const BK=page==='jobb'?'index.html#book':'#book';
-const NAV=[['tjeneste.html#bil','Bil','bil'],['tjeneste.html#mc','MC','mc'],['tjeneste.html#tilhenger','Tilhenger','tilhenger'],['tjeneste.html#bobil','Bobil','bobil'],['regler.html','Nye regler','regler'],['jobb.html','Jobb hos oss','jobb']];
+const TEL='+4792324242',TELT='923 24 242',MAIL='post@focustrafikkskole.no';
+const BK=page==='jobb'?'index.html#book':(document.getElementById('book')?'#book':'index.html#book');
 const cur=page==='tjeneste'?(location.hash.slice(1)||'bil'):page;
-const links=NAV.map(n=>`<a href="${n[0]}"${n[2]===cur?' aria-current="page"':''}>${n[1]}</a>`).join('');
+const L=(h,t,k)=>`<a href="${h}"${k===cur?' aria-current="page"':''}>${t}</a>`;
+const LIC=L('tjeneste.html#bil','Bil','bil')+L('tjeneste.html#mc','MC','mc')+L('tjeneste.html#tilhenger','Tilhenger','tilhenger')+L('tjeneste.html#bobil','Bobil','bobil');
+const REST=L('kurs.html','Kurs','kurs')+L('priser.html','Priser','priser')+L('regler.html','Nye regler','regler')+L('om-oss.html','Om oss','om')+L('jobb.html','Jobb hos oss','jobb')+L('kontakt.html','Kontakt','kontakt');
 const h=document.createElement('div');
 h.innerHTML=`<header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Focus Trafikkskole"><img class="lt" src="img/logo-hvit.png" alt="Focus Trafikkskole" width="128" height="34"><img class="dk" src="img/logo.png" alt="" width="128" height="34"></a>
-<nav class="nav" aria-label="Hovedmeny">${links}</nav>
+<nav class="nav" aria-label="Hovedmeny"><div class="dd"><button type="button" aria-haspopup="true">Førerkort</button><div class="menu">${LIC}</div></div>${REST}</nav>
+<a class="util" href="elevside.html">Elevside</a>
 <div class="lang" role="group" aria-label="Språk"><button type="button" data-l="no" aria-pressed="true">NO</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
 <a class="btn" href="${BK}">Book time</a>
 <button class="burger" aria-label="Meny" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
-<div class="sheet" aria-hidden="true"><button class="x" aria-label="Lukk">×</button>${links.replace(/ aria-current="page"/g,'')}<a class="btn" href="${BK}">Book time</a></div>`;
+<div class="sheet" aria-hidden="true"><button class="x" aria-label="Lukk">×</button>${(LIC+REST).replace(/ aria-current="page"/g,'')}<a class="sm" href="elevside.html">Elevside</a><a class="sm" href="faq.html">Spørsmål og svar</a><a class="btn" href="${BK}">Book time</a></div>`;
 document.body.prepend(...h.children);
 const top=document.querySelector('.top'),sheet=document.querySelector('.sheet'),bg=document.querySelector('.burger');
 const tog=o=>{sheet.classList.toggle('open',o);sheet.setAttribute('aria-hidden',String(!o));bg.setAttribute('aria-expanded',String(o));document.body.style.overflow=o?'hidden':''};
@@ -20,15 +22,20 @@ bg.addEventListener('click',()=>tog(true));sheet.querySelector('.x').addEventLis
 sheet.addEventListener('click',e=>{if(e.target.tagName==='A')tog(false)});
 const f=document.createElement('div');
 f.innerHTML=`<footer class="foot"><div class="wrap"><div class="g">
-<div><img src="img/logo-hvit.png" alt="Focus Trafikkskole" width="150" height="40" style="height:40px;width:auto"><p style="margin-top:20px;max-width:28ch">Sjåfører for livet. Trafikkskole i Stavanger siden 2017.</p></div>
-<div><h4>Førerkort</h4><a href="tjeneste.html#bil">Bil</a><a href="tjeneste.html#mc">MC</a><a href="tjeneste.html#tilhenger">Tilhenger</a><a href="tjeneste.html#bobil">Bobil</a></div>
-<div><h4>Focus</h4><a href="regler.html">Nye regler</a><a href="jobb.html">Jobb hos oss</a><a href="index.html#lærere">Lærerne</a></div>
-<div><h4>Kontakt</h4><p>Madlaveien 12, Stavanger</p><p>Hverdager 08–16</p><a href="tel:${TEL}">Kontor ${TELT}</a></div>
-</div><div class="b"><span>© Focus Trafikkskole AS</span><span>Prototype. Bildene er midlertidige.</span></div></div></footer>
-<div class="bar"><a class="btn ghost" href="tel:${TEL}">Ring</a><a class="btn" href="${BK}">Book time</a></div>`;
+<div><img src="img/logo-hvit.png" alt="Focus Trafikkskole" width="150" height="40" style="height:40px;width:auto"><p style="margin-top:20px;max-width:28ch">Sjåfører for livet. Trafikkskole i Stavanger siden 2017.</p><a href="https://www.facebook.com/focustrafikkskole/" style="margin-top:16px">Facebook</a></div>
+<div><h4>Førerkort</h4><a href="tjeneste.html#bil">Bil</a><a href="tjeneste.html#mc">MC</a><a href="tjeneste.html#tilhenger">Tilhenger</a><a href="tjeneste.html#bobil">Bobil</a><a href="kurs.html">Kurs</a><a href="priser.html">Priser</a></div>
+<div><h4>Focus</h4><a href="om-oss.html">Om oss</a><a href="regler.html">Nye regler</a><a href="jobb.html">Jobb hos oss</a><a href="faq.html">Spørsmål og svar</a><a href="elevside.html">Elevside</a></div>
+<div><h4>Kontakt</h4><p>Madlaveien 12, 4010 Stavanger</p><p>Hverdager 08–16</p><a href="tel:${TEL}">Tlf ${TELT}</a><a href="mailto:${MAIL}">${MAIL}</a></div>
+</div><div class="b"><span>© Focus Trafikkskole AS</span><span><a href="personvern.html" style="display:inline">Personvern</a> · <a href="#" class="ckopen" style="display:inline">Informasjonskapsler</a> · Prototype. Bildene er midlertidige.</span></div></div></footer>
+<div class="bar"><a class="btn ghost" href="tel:${TEL}">Ring</a><a class="btn" href="${BK}">Book time</a></div>
+<div class="ck" role="dialog" aria-label="Informasjonskapsler" hidden><p>Vi bruker informasjonskapsler for å forbedre nettsiden og måle hvordan den brukes. <a href="personvern.html">Les mer</a></p><div class="b2"><button class="btn" data-ck="all">Godta alle</button><button class="btn ghost" data-ck="min">Kun nødvendige</button></div></div>`;
 document.body.append(...f.children);
+const ck=document.querySelector('.ck');let seen=null;try{seen=localStorage.getItem('ft-ck')}catch(e){}
+if(!seen)ck.hidden=false;
+ck.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;try{localStorage.setItem('ft-ck',b.dataset.ck)}catch(_){}ck.hidden=true});
+document.querySelector('.ckopen').addEventListener('click',e=>{e.preventDefault();ck.hidden=false});
 const bar=document.querySelector('.bar');
-const onScroll=()=>{const y=scrollY;top.classList.toggle('solid',y>innerHeight*.6);bar.classList.toggle('on',y>innerHeight*.8)};
+const onScroll=()=>{const y=scrollY;top.classList.toggle('solid',y>innerHeight*.5);bar.classList.toggle('on',y>innerHeight*.8)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 document.addEventListener('submit',e=>{const fm=e.target.closest('form.form');if(!fm)return;e.preventDefault();fm.classList.add('sent')});
 window.FT?.init();

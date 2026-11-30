@@ -144,7 +144,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const MOD={
 road:()=>`<section class="sec navy"><div class="wrap"><h2>Fire trinn til førerkortet.</h2>
 <div class="road">
-<div><span class="k">1</span><h3>Trafikalt grunnkurs</h3><p>Grunnkurs, trafikant i mørket og førstehjelp. Kreves før øvelseskjøring.</p><div class="p">Kurspakke kr 4 000</div></div>
+<div><span class="k">1</span><h3>Trafikalt grunnkurs</h3><p>Grunnkurs, trafikant i mørket og førstehjelp. Kreves før øvelseskjøring.</p><div class="p"><a href="kurs.html#grunnkurs" style="color:#fff">Kurspakke kr 4 000</a></div></div>
 <div><span class="k">2</span><h3>Grunnleggende kjøring</h3><p>Bilen, kjøreteknikk og de første kilometerne i trafikken.</p><div class="p">Trinnvurdering kr 875</div></div>
 <div><span class="k">3</span><h3>Trafikal del</h3><p>Variert trafikk og sikkerhetskurs på øvingsbane.</p><div class="p">kr 6 800 + kr 1 165</div></div>
 <div><span class="k">4</span><h3>Avsluttende opplæring</h3><p>Landevei, planlegging og refleksjon. Så venter førerprøven.</p><div class="p">kr 10 515</div></div>
@@ -191,7 +191,7 @@ ${d.nums?`<div class="nums">${d.nums.map(x=>`<div><b>${esc(x[0])}</b><span>${esc
 ${MOD[d.mod]()}
 ${pr.rows.length?`<section class="sec"><div class="wrap pl"><div><p class="small">${esc(pr.lab)}</p><div class="big">${esc(pr.big)}</div><p class="lead" style="margin-top:24px">${esc(pr.note)}</p></div>
 <div class="rows">${pr.rows.map(r=>`<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div></div></section>`:''}
-<section class="sec paper"><div class="wrap faqw"><h2>Spørsmål.</h2><div class="faq">${d.faq.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div></div></section>
+<section class="sec paper"><div class="wrap faqw"><h2>Spørsmål.</h2><div class="faq">${d.faq.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}<p style="margin-top:28px"><a class="go" href="faq.html">Alle spørsmål og svar</a></p></div></div></section>
 <section class="sec navy" id="book"><div class="wrap cta"><div><h2>${esc(d.cta)}.</h2><p class="lead" style="margin-top:20px">${esc(pr.rows.length?'Fyll inn to felt, så tar vi kontakt.':pr.note)}</p><p style="margin-top:28px"><a class="go" href="https://focustrafikkskole.tabs.no/kalender">Eller book direkte i kalenderen</a></p></div>
 <form class="form" aria-label="${esc(d.cta)}"><div class="fields form">
 <fieldset class="pick"><legend>${esc(d.q[0])}</legend>${d.q[1].map((o,i)=>`<label><input type="radio" name="q" id="q${i}"${i?'':' checked'}><span>${esc(o)}</span></label>`).join('')}</fieldset>

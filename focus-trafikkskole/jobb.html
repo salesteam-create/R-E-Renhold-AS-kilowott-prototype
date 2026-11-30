@@ -90,12 +90,13 @@
 
 <section class="sec paper" id="book"><div class="wrap ap">
 <div><h2>Søk på to minutter.</h2><p class="lead" style="margin-top:20px">Alle henvendelser behandles konfidensielt.</p></div>
-<form class="form" data-kind="job" aria-label="Søknad"><div class="fields form">
-<div class="two"><label>Navn<input id="j-navn" autocomplete="name" required></label><label>Telefon<input id="j-tlf" type="tel" autocomplete="tel" required></label></div>
-<label>E-post<input id="j-epost" type="email" autocomplete="email"></label>
+<form class="form cform" data-kind="job" aria-label="Søknad"><div class="fields form">
+<p class="fnote" style="margin:0">Felt merket med <span class="req">*</span> må fylles ut.</p>
+<div class="two"><label for="j-navn"><span class="lt">Navn <span class="req" aria-hidden="true">*</span></span><input id="j-navn" autocomplete="name" required placeholder="Fornavn og etternavn"></label><label for="j-tlf"><span class="lt">Telefon <span class="req" aria-hidden="true">*</span></span><input id="j-tlf" type="tel" inputmode="tel" autocomplete="tel" required placeholder="f.eks. 400 00 000"></label></div>
+<label for="j-epost"><span class="lt">E-post <span class="opt">(valgfritt)</span></span><input id="j-epost" type="email" autocomplete="email" placeholder="navn@eksempel.no"></label>
 <fieldset class="pick"><legend>Godkjent for klasse</legend><label><input type="checkbox" id="c1" checked><span>B</span></label><label><input type="checkbox" id="c2"><span>BE</span></label><label><input type="checkbox" id="c3"><span>MC</span></label><label><input type="checkbox" id="c4"><span>C1</span></label><label><input type="checkbox" id="c5"><span>Student</span></label></fieldset>
-<label>CV (valgfritt)<input type="file" id="j-cv" accept=".pdf,.doc,.docx"></label>
-<label class="consent"><input type="checkbox" required><span>Jeg godtar at Focus Trafikkskole kontakter meg om dette. <a href="personvern.html">Personvern</a></span></label><div><button class="btn">Send søknad</button></div></div><div class="done"></div></form>
+<label for="j-cv" class="file"><span class="lt">CV <span class="opt">(valgfritt)</span></span><span class="fbox"><input type="file" id="j-cv" accept=".pdf,.doc,.docx"><span class="fhint">PDF eller Word, maks én fil</span></span></label>
+<label class="consent"><input type="checkbox" required><span>Jeg godtar at Focus Trafikkskole kontakter meg om dette. <a href="personvern.html">Personvern</a> <span class="req" aria-hidden="true">*</span></span></label><div class="fsub"><button class="btn">Send søknad</button></div></div><div class="done"></div></form>
 </div></section>
 <script src="i18n.js"></script>
 <script src="proto.js"></script>

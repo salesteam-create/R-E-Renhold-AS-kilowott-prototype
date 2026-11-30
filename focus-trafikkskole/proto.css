@@ -344,3 +344,20 @@ body[data-page=book]{--ph:url(img/hero-sedan.webp)}body[data-page=blogg]{--ph:ur
 .mono span{font:700 32px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:#fff}
 .mono.alt{background:radial-gradient(120% 120% at 30% 20%,#ffd76a 0%,var(--or) 60%,#d9a514 100%)}
 .mono.alt span{color:var(--on-or)}
+/* Cinematic page heads */
+.phead{background:var(--navy) linear-gradient(90deg,var(--or),rgba(242,193,46,0) 45%) left bottom/100% 3px no-repeat;min-height:clamp(460px,52vw,620px);display:flex;align-items:flex-end}
+.phead>.wrap{width:100%}
+.phead::before{inset:-6%;opacity:1;filter:saturate(1.08) contrast(1.06);animation:phkb 28s ease-in-out infinite alternate}
+.phead::after{background:
+ linear-gradient(105deg,transparent 42%,rgba(255,232,176,.13) 50%,transparent 58%),
+ radial-gradient(55% 75% at 88% 22%,rgba(242,193,46,.2),transparent 62%),
+ linear-gradient(0deg,rgba(7,36,46,.92) 0%,rgba(7,36,46,0) 55%),
+ linear-gradient(95deg,rgba(7,36,46,.94) 0%,rgba(8,42,54,.78) 34%,rgba(10,51,64,.32) 68%,rgba(10,51,64,.12) 100%);
+ background-size:260% 100%,100% 100%,100% 100%,100% 100%;background-repeat:no-repeat;animation:phsweep 9s ease-in-out infinite}
+@keyframes phkb{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-2.5%,-1.5%,0)}}
+@keyframes phsweep{0%{background-position:130% 0,0 0,0 0,0 0}60%,100%{background-position:-40% 0,0 0,0 0,0 0}}
+.phead h1{text-shadow:0 10px 40px rgba(0,0,0,.25)}
+.phead .lead{color:rgba(230,240,242,.86)}
+body[data-page=kurs]{--ph:url(img/hero-bil.webp)}body[data-page=elevside]{--ph:url(img/elev-vindu.webp)}body[data-page=personvern]{--ph:url(img/landevei.webp)}body[data-page=priser]{--ph:url(img/vei.webp)}body[data-page=faq]{--ph:url(img/campingvogn.webp)}
+@media(prefers-reduced-motion:reduce){.phead::before,.phead::after{animation:none}}
+body[data-page=blogg]{--ph:url(img/bobil-vei.webp)}

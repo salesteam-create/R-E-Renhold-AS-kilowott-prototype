@@ -82,6 +82,35 @@
 .qd button[aria-current=true]{background:var(--or);width:54px}
 .qd button:focus-visible{outline:2px solid var(--or);outline-offset:6px}
 @media(prefers-reduced-motion:reduce){.qw{transition:none}}
+.hire{background:var(--or);color:var(--on-or);padding-block:clamp(80px,10vw,150px);overflow:hidden}
+.hire-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,100px);align-items:center}
+.hire .kick{font-weight:700;font-size:14px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:10px}
+.hire .kick::before{content:"";width:28px;height:2px;background:currentColor}
+.hire h2{font-size:clamp(44px,6.4vw,96px);margin-top:18px;max-width:11ch}
+.hire .hl{font-size:clamp(18px,1.5vw,21px);line-height:1.55;margin-top:22px;max-width:46ch;color:#123c48}
+.wheels{list-style:none;margin:36px 0 0;padding:0;display:flex;gap:clamp(8px,1.4vw,18px);flex-wrap:wrap}
+.wheels li{display:grid;justify-items:center;gap:8px;width:clamp(40px,4.6vw,62px);font-size:12px;font-weight:700;text-align:center}
+.wheels svg{width:100%;height:auto;color:var(--on-or)}
+.wheels li.o svg{opacity:.32}
+.wheels li.me svg{color:#fff;filter:drop-shadow(0 6px 14px rgba(10,51,64,.35));animation:pulse 2.4s ease-in-out infinite}
+.wheels li.me span{white-space:nowrap}
+@keyframes pulse{50%{transform:scale(1.1) rotate(-14deg)}}
+.hf{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.hf li{padding:9px 14px;border-radius:99px;background:rgba(10,51,64,.1);font-size:14px;font-weight:600}
+.hire-a{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;margin-top:36px}
+.btn.dark{background:var(--on-or);color:#fff}
+.btn.dark:hover{background:#082a35;box-shadow:0 12px 30px -12px rgba(10,51,64,.6)}
+.hire .go::after{background:var(--on-or)}
+.hire-p{position:relative;padding:0 0 10% 10%}
+.hire-p .ph{border-radius:200px 200px 8px 8px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -40px rgba(10,51,64,.55)}
+.hire-p .ph img{width:100%;height:100%;object-fit:cover;object-position:80% 30%}
+.badge{position:absolute;left:0;bottom:0;width:clamp(120px,13vw,180px);height:auto}
+.badge .ring{transform-origin:100px 100px;transform-box:view-box;animation:spin 22s linear infinite}
+.badge text{font:800 16px Inter,sans-serif;fill:#fff}
+.badge .bw{transform-origin:100px 100px;transform-box:view-box;animation:spin 9s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.hire-g{grid-template-columns:1fr}.hire-p{max-width:420px;padding:0 0 12% 12%}}
+@media(prefers-reduced-motion:reduce){.badge .ring,.badge .bw,.wheels li.me svg{animation:none}}
 /* 4 · instructors */
 .ins{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:end}
 .ins .ph{overflow:hidden;border-radius:6px;aspect-ratio:5/4}
@@ -143,7 +172,7 @@
 
 <section class="sec" style="padding-top:clamp(60px,8vw,120px)">
 <div class="wrap why">
-<div class="comp"><div class="a"><img class="par" src="img/landevei.webp" alt="Elev kjører på landevei" loading="lazy"></div><div class="b"><img src="img/instruktor.webp" alt="Trafikklærer gir veiledning ved øvingsbil" loading="lazy"></div><span class="tagy">Siden 2017</span></div>
+<div class="comp"><div class="a"><img class="par" src="img/landevei.webp" alt="Elev kjører på landevei" loading="lazy"></div><div class="b"><img src="img/tilhenger-suv.webp" alt="Bil med tilhenger" loading="lazy"></div><span class="tagy">Siden 2017</span></div>
 <div>
 <h2>Trygg i bilen. Trygg i trafikken.</h2>
 <p class="lead" style="margin-top:24px">Vi tar hensyn til hvor du er og hvor du skal. Målet er ikke bare å bestå, men å bli en sjåfør som kjører trygt resten av livet.</p>
@@ -200,11 +229,20 @@
 </div>
 </section>
 
-<section class="sec">
-<div class="wrap rec">
-<div><p class="small" style="margin-bottom:18px">Jobb hos oss</p><h2>Vi skal bli flere. Kanskje deg?</h2>
-<div class="seats" aria-label="To lærere i dag, plass til fem nye"><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div></div>
-<div><p class="lead">Focus vokser med MC, bobil og nye regler. De neste fem årene skal vi bli opptil fem nye trafikklærere.</p><p style="margin-top:28px"><a class="go" href="jobb.html">Bli trafikklærer hos Focus</a></p></div>
+<section class="hire" id="jobb">
+<div class="wrap hire-g">
+<div class="hire-t">
+<p class="kick">Jobb hos oss</p>
+<h2>Vi skal bli flere. Kanskje deg?</h2>
+<p class="hl">Focus vokser med MC, bobil og nye regler. De neste fem årene skal vi bli opptil fem nye trafikklærere.</p>
+<ol class="wheels" aria-label="To lærere i dag, plass til fem nye"><li class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="24" cy="24" r="5" fill="currentColor"/><path d="M6 21h13M29 21h13M24 29v15" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span>I dag</span></li><li class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="24" cy="24" r="5" fill="currentColor"/><path d="M6 21h13M29 21h13M24 29v15" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span>I dag</span></li><li class="me"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="24" cy="24" r="5" fill="currentColor"/><path d="M6 21h13M29 21h13M24 29v15" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span>Din plass?</span></li><li class="o"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="24" cy="24" r="5" fill="currentColor"/><path d="M6 21h13M29 21h13M24 29v15" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span></span></li><li class="o"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="24" cy="24" r="5" fill="currentColor"/><path d="M6 21h13M29 21h13M24 29v15" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span></span></li><li class="o"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="24" cy="24" r="5" fill="currentColor"/><path d="M6 21h13M29 21h13M24 29v15" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span></span></li><li class="o"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="24" cy="24" r="5" fill="currentColor"/><path d="M6 21h13M29 21h13M24 29v15" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span></span></li></ol>
+<ul class="hf"><li>Godkjent trafikklærer eller student</li><li>Heltid, deltid eller fleksibelt</li><li>Nye klasser: MC og bobil</li></ul>
+<div class="hire-a"><a class="btn dark" href="jobb.html">Bli trafikklærer hos Focus</a><a class="go" href="jobb.html#stillinger">Se stillingene</a></div>
+</div>
+<div class="hire-p">
+<div class="ph"><img class="par" src="img/instruktor.webp" alt="Trafikklærer gir veiledning ved øvingsbil" loading="lazy"></div>
+<svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#0a3340"/><g class="ring"><path id="cp" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" fill="none"/><text textLength="448" lengthAdjust="spacing"><textPath href="#cp">VI ANSETTER • VI ANSETTER •</textPath></text></g><g class="bw" fill="none" stroke="#f2c12e" stroke-width="6" stroke-linecap="round"><circle cx="100" cy="100" r="26"/><circle cx="100" cy="100" r="6" fill="#f2c12e" stroke="none"/><path d="M76 96h18M106 96h18M100 106v20"/></g></svg>
+</div>
 </div>
 </section>
 

@@ -219,6 +219,8 @@ Object.assign(D,{"Aktuelt": "News", "Tips og råd": "Tips and advice", "Med dage
 Object.assign(D,{"· Prototype. Bildene byttes ut med godkjente bilder fra Focus før lansering.":"· Prototype. Photos will be replaced with approved Focus photos before launch."});
 Object.assign(D,{"Motorsyklist i sving på landevei": "Motorcyclist cornering on a country road", "Luftfoto av vei gjennom skog": "Aerial photo of a road through forest", "Velg anmeldelse": "Choose review", "Anmeldelse 1": "Review 1", "Anmeldelse 2": "Review 2", "Anmeldelse 3": "Review 3", "Bil med tilhenger": "Car with trailer", "Bobil på vei gjennom fjellandskap": "Motorhome on a mountain road", "Fra elevene": "From our students"});
 Object.assign(D,{"Fra elevene":"From our students · translated from Norwegian"});
+Object.assign(D,{"Vi skal bli flere. Kanskje deg?": "We are growing. Maybe with you?", "I dag": "Today", "Din plass?": "Your seat?", "Godkjent trafikklærer eller student": "Certified instructor or student", "Heltid, deltid eller fleksibelt": "Full-time, part-time or flexible", "Nye klasser: MC og bobil": "New classes: motorcycle and motorhome", "Bli trafikklærer hos Focus": "Become an instructor at Focus", "Se stillingene": "See the positions", "VI ANSETTER • VI ANSETTER • VI ANSETTER •": "WE ARE HIRING • WE ARE HIRING • NOW HIRING •"});
+Object.assign(D,{"VI ANSETTER • VI ANSETTER •":"WE ARE HIRING • WE ARE HIRING •"});
 const P=[["Tittel: ","Title: "],["Søkeord: ","Keywords: "]];
 let lang='no';try{lang=localStorage.getItem('ft-lang')==='en'?'en':'no'}catch(e){}
 const O=new WeakMap(),S=new WeakMap();

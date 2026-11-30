@@ -308,3 +308,24 @@ body[data-page=book]{--ph:url(img/hero-sedan.webp)}body[data-page=blogg]{--ph:ur
 @media(max-width:1000px){.rc{flex-basis:calc((100% - clamp(16px,2vw,24px))/2)}}
 @media(max-width:640px){.rtrack{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.rc{flex-basis:86%}.rc figure{padding:26px 22px 20px}.rbtn{display:none}.rsrc{width:100%}.sb{flex:1 1 auto;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.rtrack{scroll-behavior:auto}.rc figure,.rprog i{transition:none}}
+
+/* Contact form */
+.cform{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,3.4vw,44px);color:var(--ink)}
+.cform .fields{gap:20px}
+.cform .fnote{margin:-8px 0 4px;font-size:14px;color:var(--soft)}
+.cform .req{color:#c2410c;font-weight:600;margin-left:2px}
+.cform .opt{font-weight:400;color:var(--soft)}
+.cform label{gap:8px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.cform input:not([type=checkbox]),.cform textarea{height:52px;padding:0 16px;background:#fff;border:1px solid #cddadd;border-radius:12px;font:16px Inter,sans-serif;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.cform textarea{height:auto;min-height:140px;padding:14px 16px;line-height:1.5}
+.cform input::placeholder,.cform textarea::placeholder{color:#6f858c;opacity:.75}
+.cform input:hover:not([type=checkbox]),.cform textarea:hover{border-color:#b3c6ca}
+.cform input:focus:not([type=checkbox]),.cform textarea:focus{outline:0;border-color:var(--petrol);border-bottom-color:var(--petrol);box-shadow:0 0 0 4px rgba(15,95,115,.12)}
+.cform .two{gap:20px}
+.cform .consent{margin-top:4px;font-weight:400;color:var(--soft)}
+.cform .consent a{color:var(--ink)}
+.cform .consent input{accent-color:var(--petrol)}
+.cform .fsub{margin-top:4px}
+@media(max-width:560px){.cform{padding:22px 18px;border-radius:18px}}
+.cform .lt{display:block}
+.cform h2{font-size:clamp(30px,3.6vw,48px)}

@@ -439,3 +439,17 @@ body[data-page=priser]{--ph:url(img/elev-speil.webp)}
 .book .ph::after{z-index:1}
 .book .in{background:radial-gradient(60% 55% at 100% 0%,rgba(242,193,46,.2),transparent 65%),radial-gradient(70% 70% at 0% 100%,rgba(20,98,122,.45),transparent 70%),linear-gradient(160deg,#0d4152 0%,var(--navy) 60%,#072a35 100%)}
 @media(max-width:860px){.book .ph::after{background:radial-gradient(60% 55% at 40% 35%,rgba(255,214,120,.16),transparent 65%),linear-gradient(180deg,rgba(10,51,64,0) 45%,rgba(10,51,64,.7) 80%,#0a3340 100%)}}
+/* Why-Focus photo composition: soft, blended */
+.comp.comp::before{left:0;top:0;width:70%;height:60%;border-radius:50%;background:radial-gradient(closest-side,rgba(242,193,46,.42),rgba(242,193,46,0));filter:blur(30px);z-index:-1}
+.comp.comp::after{content:"";position:absolute;right:0;bottom:0;width:70%;height:65%;border-radius:50%;background:radial-gradient(closest-side,rgba(15,95,115,.28),rgba(15,95,115,0));filter:blur(34px);z-index:-1}
+.comp.comp .a{position:relative;border-radius:28px;box-shadow:0 40px 80px -40px rgba(10,51,64,.55),0 10px 24px -14px rgba(10,51,64,.25)}
+.comp.comp .a::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(0deg,rgba(10,51,64,.55),rgba(10,51,64,0) 40%),radial-gradient(70% 50% at 75% 20%,rgba(255,220,140,.18),transparent 70%);pointer-events:none}
+.comp.comp .b{border-radius:22px;border:0;padding:6px;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 30px 60px -28px rgba(10,51,64,.55),0 0 0 1px rgba(255,255,255,.8);animation:compfloat 7s ease-in-out infinite}
+.comp.comp .b img{border-radius:17px}
+@keyframes compfloat{50%{transform:translateY(-8px)}}
+.comp.comp .tagy{display:inline-flex;align-items:center;gap:9px;background:rgba(10,51,64,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 26px -12px rgba(0,0,0,.5);z-index:2}
+.comp.comp .tagy::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(242,193,46,.3)}
+@media(prefers-reduced-motion:reduce){.comp.comp .b{animation:none}}
+.comp.comp .a{overflow:hidden}
+.comp.comp::before{left:auto;right:-2%;top:6%;width:52%;height:48%;background:radial-gradient(closest-side,rgba(242,193,46,.55),rgba(242,193,46,0));filter:blur(26px)}
+.comp.comp::after{right:auto;left:-2%;bottom:-2%;width:60%;height:42%;background:radial-gradient(closest-side,rgba(15,95,115,.35),rgba(15,95,115,0));filter:blur(28px)}

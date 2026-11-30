@@ -249,6 +249,7 @@ Object.assign(D,{"f.eks. 400 00 000":"e.g. 400 00 000"});
 Object.assign(D,{"Kravene":"Requirements","Tre ting betyr mest for oss. Resten lærer vi deg.":"Three things matter most to us. We will teach you the rest.","Godkjent":"Certified","Førerkort":"Licence","Med elevene":"With students"});
 Object.assign(D,{"Dette er det viktigste vi ser etter hos en ny trafikklærer.":"This is what matters most to us in a new instructor."});
 Object.assign(D,{"Derfor Focus":"Why Focus"});
+Object.assign(D,{"Teamet":"The team","Din plass?":"Your seat?","Vi ansetter":"We are hiring"});
 const P=[["Tittel: ","Title: "],["Søkeord: ","Keywords: "]];
 let lang='no';try{lang=localStorage.getItem('ft-lang')==='en'?'en':'no'}catch(e){}
 const O=new WeakMap(),S=new WeakMap();

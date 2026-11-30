@@ -237,6 +237,7 @@ Object.assign(D,{"Anmeldelser":"Reviews","Se anmeldelser på Google":"See review
 Object.assign(D,{"Felt merket med":"Fields marked with","må fylles ut.":"are required.","(valgfritt)":"(optional)","Fornavn og etternavn":"First and last name","8 siffer, f.eks. 400 00 000":"8 digits, e.g. 400 00 000","navn@eksempel.no":"name@example.com","Skriv kort hva du lurer på, for eksempel førerkortklasse, kurs eller ledige timer.":"Briefly tell us what you need, for example licence class, courses or available lessons."});
 Object.assign(D,{"Øvingsbil på vei":"Training car on the road","Øvingsbil":"Training car","Bil med tilhenger på vei":"Car with trailer on the road","Bil med tilhenger":"Car with trailer","Elev bak rattet i øvingsbil":"Student behind the wheel of a training car","Fra førersetet":"From the driver's seat"});
 Object.assign(D,{"Kart: Focus Trafikkskole, Madlaveien 12, Stavanger":"Map: Focus Trafikkskole, Madlaveien 12, Stavanger"});
+Object.assign(D,{"Åpne Madlaveien 12, Stavanger i Google Maps":"Open Madlaveien 12, Stavanger in Google Maps","Kart som viser Focus Trafikkskole i Madlaveien 12, Stavanger":"Map showing Focus Trafikkskole at Madlaveien 12, Stavanger","Åpne i Google Maps":"Open in Google Maps"});
 const P=[["Tittel: ","Title: "],["Søkeord: ","Keywords: "]];
 let lang='no';try{lang=localStorage.getItem('ft-lang')==='en'?'en':'no'}catch(e){}
 const O=new WeakMap(),S=new WeakMap();

@@ -390,6 +390,6 @@ body[data-page=priser]{--ph:url(img/elev-speil.webp)}
 @media(max-width:860px){.book .ph{min-height:380px}}
 @media(prefers-reduced-motion:reduce){.book .fc{animation:none}}
 .book .form .fields.form{margin-top:0}
-.book .ph img{object-position:12% 28%}
+.book .ph img{object-position:58% 45%}
 .book .form .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
 .book .form .btn.ghost:hover{background:var(--or);color:var(--on-or);box-shadow:none}

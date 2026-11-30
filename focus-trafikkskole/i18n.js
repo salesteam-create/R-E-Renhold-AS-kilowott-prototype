@@ -243,6 +243,7 @@ Object.assign(D,{"og":"and","Ekte omtaler fra elevene våre":"Genuine reviews fr
 Object.assign(D,{"Hentet fra Google og Facebook":"From Google and Facebook"});
 Object.assign(D,{"5 av 5 stjerner":"5 out of 5 stars"});
 Object.assign(D,{"Book kjøretime":"Book a lesson","Se hvordan":"See how","Velg ledig time":"Pick a free slot","Velg tjeneste":"Choose a service","Betal med Vipps eller nettbank":"Pay with Vipps or online banking"});
+Object.assign(D,{"Sjåfør bak rattet i solskinn":"Driver behind the wheel in sunshine"});
 const P=[["Tittel: ","Title: "],["Søkeord: ","Keywords: "]];
 let lang='no';try{lang=localStorage.getItem('ft-lang')==='en'?'en':'no'}catch(e){}
 const O=new WeakMap(),S=new WeakMap();

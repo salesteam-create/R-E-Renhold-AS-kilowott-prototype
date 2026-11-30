@@ -361,3 +361,30 @@ body[data-page=book]{--ph:url(img/hero-sedan.webp)}body[data-page=blogg]{--ph:ur
 body[data-page=kurs]{--ph:url(img/hero-bil.webp)}body[data-page=elevside]{--ph:url(img/elev-vindu.webp)}body[data-page=personvern]{--ph:url(img/landevei.webp)}body[data-page=priser]{--ph:url(img/vei.webp)}body[data-page=faq]{--ph:url(img/campingvogn.webp)}
 @media(prefers-reduced-motion:reduce){.phead::before,.phead::after{animation:none}}
 body[data-page=blogg]{--ph:url(img/bobil-vei.webp)}
+/* Reviews: bolder petrol stage */
+.revs{position:relative;isolation:isolate;color:#fff;background:
+ radial-gradient(40% 60% at 92% 8%,rgba(242,193,46,.22),transparent 70%),
+ radial-gradient(45% 70% at 0% 100%,rgba(20,98,122,.65),transparent 70%),
+ linear-gradient(160deg,#0c3d4c 0%,var(--navy) 55%,#072a35 100%)}
+.revs::before{content:"\201C";position:absolute;z-index:-1;right:4vw;top:-.12em;font:800 clamp(260px,32vw,460px)/1 "Inter Tight",Inter,sans-serif;color:rgba(242,193,46,.07);pointer-events:none}
+.revs h2{color:#fff}
+.revs .rhead .kick{color:var(--or)}
+.revs .rhead .small{color:rgba(225,238,241,.75)}
+.revs .sb{background:rgba(255,255,255,.96);border-color:transparent;box-shadow:0 10px 28px -14px rgba(0,0,0,.55)}
+.revs .sb:hover{background:#fff;box-shadow:0 16px 34px -14px rgba(0,0,0,.6)}
+.revs .rtrack{padding-top:18px;padding-bottom:40px}
+.revs .rc figure{border-radius:22px;padding:38px 30px 26px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.08)}
+.revs .rc figure::before{left:30px;width:44px;height:4px;background:linear-gradient(90deg,var(--or),var(--or2))}
+.revs .rc figure::after{content:"\201D";position:absolute;right:24px;bottom:-14px;font:800 84px/1 "Inter Tight",Inter,sans-serif;color:rgba(242,193,46,.22);pointer-events:none}
+.revs .rc figure:hover{transform:translateY(-8px);box-shadow:0 40px 70px -30px rgba(0,0,0,.7),0 0 0 2px rgba(242,193,46,.55)}
+.revs .rc.off figure{opacity:.35;transform:scale(.96)}
+.revs .rc mark{background:linear-gradient(transparent 58%,rgba(242,193,46,.5) 58%)}
+.revs .rc figcaption{color:var(--navy)}
+.revs .rc .av{background:var(--or);box-shadow:0 0 0 5px rgba(242,193,46,.22)}
+.revs .rprog{background:rgba(255,255,255,.16);height:3px}
+.revs .rprog i{background:linear-gradient(90deg,var(--or),var(--or2))}
+.revs .rcount{color:rgba(225,238,241,.7)}.revs .rcount b{color:#fff}
+.revs .rbtn{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.revs .rbtn:hover:not(:disabled){background:var(--or);border-color:var(--or);color:var(--on-or)}
+.revs .rtrack:focus-visible{box-shadow:0 0 0 2px var(--or)}
+@media(max-width:640px){.revs::before{font-size:220px;right:-10px}}

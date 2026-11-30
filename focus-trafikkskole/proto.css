@@ -550,3 +550,9 @@ body[data-page=priser]{--ph:url(img/elev-speil.webp)}
 .grow .leg span{border-top-width:3px}
 @media(max-width:560px){.gseats li{font-size:10.5px}.gviz{padding:18px 14px}}
 @media(prefers-reduced-motion:reduce){.gseats li .w,.groad i{animation:none!important}}
+/* Growth seats: simple circles */
+.gseats li.o .w{animation:none;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 2px rgba(10,51,64,.18)}
+.gseats li.me .w{animation:none;box-shadow:0 0 0 6px rgba(242,193,46,.25)}
+.gseats li:hover .w{transform:none}
+.grow .leg{margin-top:20px}
+.gseats li.o.me .w{background:var(--or);box-shadow:0 0 0 6px rgba(242,193,46,.25),0 14px 28px -12px rgba(201,148,20,.55)}

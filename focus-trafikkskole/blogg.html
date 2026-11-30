@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Tips og råd | Focus Trafikkskole</title>
+<meta name="description" content="Tips og råd om førerkort, kjøretimer, tilhenger, MC og nye førerkortregler fra Focus Trafikkskole i Stavanger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="proto.css">
+<style>
+.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+.arts a{display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.arts .im{aspect-ratio:4/3;overflow:hidden;border-radius:6px}
+.arts img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.arts a:hover img{transform:scale(1.04)}
+.arts .tg{font-size:13px;font-weight:600;color:var(--soft)}
+.arts h3{font-size:clamp(21px,1.8vw,26px)}
+.arts p{color:var(--soft);font-size:15px}
+@media(max-width:900px){.arts{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.arts{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-radius:8px;overflow:hidden;background:var(--navy);color:var(--on);text-decoration:none;margin-bottom:clamp(48px,6vw,80px)}
+.feat img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.feat div{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.feat p{color:var(--mute)}
+@media(max-width:760px){.feat{grid-template-columns:1fr}}
+.art{max-width:720px}
+.art h2{font-size:clamp(24px,2.6vw,32px);margin:44px 0 12px}
+.art p{font-size:18px;line-height:1.7;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:#c9d4db;margin-top:20px}
+</style>
+</head>
+<body data-page="blogg">
+<section class="phead"><div class="wrap"><p class="crumb"><a href="index.html">Hjem</a> / Tips og råd</p><h1 class="xl">Tips og råd.</h1><p class="lead">Nyttige artikler om førerkort, kjøretimer og nye regler.</p></div></section>
+<section class="sec"><div class="wrap">
+<a class="feat" href="regler.html"><img src="img/vei.webp" alt="Kystvei langs fjorden" loading="lazy"><div><span style="font-size:13px;font-weight:600;color:var(--or)">Nye regler</span><h2 style="font-size:clamp(28px,3vw,40px)">Nye førerkortregler 2027 til 2029</h2><p>Oversikt over førerkortreglene som endres fra 2027 til 2029.</p><span class="go" style="color:#fff">Les mer om nye regler</span></div></a>
+<div class="arts" id="arts"></div>
+</div></section>
+<script src="i18n.js"></script>
+<script src="artikler.js"></script>
+<script src="proto.js"></script>
+<script>
+{const e=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('arts').innerHTML=ART.map(a=>`<a href="artikkel.html#${a.slug}"><div class="im"><img src="${a.img}" alt="" loading="lazy"></div><span class="tg">${e(a.tag)}</span><h3>${e(a.no.t)}</h3><p>${e(a.no.d)}</p><span class="go">Les artikkelen</span></a>`).join('')}
+</script>
+</body>
+</html>

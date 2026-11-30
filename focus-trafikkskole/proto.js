@@ -2,13 +2,13 @@
 const page=document.body.dataset.page||'';
 const TEL='+4792324242',TELT='923 24 242',MAIL='post@focustrafikkskole.no';
 const BK='book.html';
-const cur=page==='tjeneste'?(location.hash.slice(1)||'bil'):page;
+const cur=page==='tjeneste'?(location.hash.slice(1)||'bil'):(page==='regler'?'blogg':page);
 const L=(h,t,k)=>`<a href="${h}"${k===cur?' aria-current="page"':''}>${t}</a>`;
 const LIC=L('tjeneste.html#bil','Bil','bil')+L('tjeneste.html#mc','MC <span class="status soon">Kommer snart</span>','mc')+L('tjeneste.html#tilhenger','Tilhenger','tilhenger')+L('tjeneste.html#bobil','Bobil <span class="status soon">Kommer snart</span>','bobil');
-const REST=L('kurs.html','Kurs','kurs')+L('priser.html','Priser','priser')+L('regler.html','Nye regler','regler')+L('om-oss.html','Om oss','om')+L('jobb.html','Jobb hos oss','jobb')+L('kontakt.html','Kontakt','kontakt');
+const REST=L('kurs.html','Kurs','kurs')+L('priser.html','Priser','priser')+L('blogg.html','Aktuelt','blogg')+L('om-oss.html','Om oss','om')+L('jobb.html','Jobb hos oss','jobb')+L('kontakt.html','Kontakt','kontakt');
 const h=document.createElement('div');
 h.innerHTML=`<header class="top"><div class="wrap">
-<a class="logo" href="index.html" aria-label="Focus Trafikkskole"><img class="lt" src="img/logo-hvit.png" alt="Focus Trafikkskole" width="128" height="34"><img class="dk" src="img/logo.png" alt="" width="128" height="34"></a>
+<a class="logo" href="index.html" aria-label="Focus Trafikkskole"><img class="lt" src="img/logo-hvit.png" alt="Focus Trafikkskole" width="128" height="34"><img class="dk" src="img/logo.png" alt="" aria-hidden="true" width="128" height="34"></a>
 <nav class="nav" aria-label="Hovedmeny"><div class="dd"><button type="button" aria-haspopup="true">Førerkort</button><div class="menu">${LIC}</div></div>${REST}</nav>
 <a class="util" href="elevside.html">Elevside</a>
 <div class="lang" role="group" aria-label="Språk"><button type="button" data-l="no" aria-pressed="true">NO</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
@@ -24,9 +24,9 @@ const f=document.createElement('div');
 f.innerHTML=`<footer class="foot"><div class="wrap"><div class="g">
 <div><img src="img/logo-hvit.png" alt="Focus Trafikkskole" width="150" height="40" style="height:40px;width:auto"><p style="margin-top:20px;max-width:28ch"><b style="color:#fff;letter-spacing:.04em">DRIVE YOUR FREEDOM</b><br>Trafikkskole i Stavanger siden 2017.</p><a href="https://www.facebook.com/focustrafikkskole/" style="margin-top:16px">Facebook</a></div>
 <div><h4>Førerkort</h4><a href="tjeneste.html#bil">Bil</a><a href="tjeneste.html#mc">MC</a><a href="tjeneste.html#tilhenger">Tilhenger</a><a href="tjeneste.html#bobil">Bobil</a><a href="kurs.html">Kurs</a><a href="priser.html">Priser</a></div>
-<div><h4>Focus</h4><a href="om-oss.html">Om oss</a><a href="regler.html">Nye regler</a><a href="jobb.html">Jobb hos oss</a><a href="faq.html">Spørsmål og svar</a><a href="elevside.html">Elevside</a></div>
+<div><h4>Focus</h4><a href="om-oss.html">Om oss</a><a href="regler.html">Nye regler</a><a href="blogg.html">Tips og råd</a><a href="jobb.html">Jobb hos oss</a><a href="faq.html">Spørsmål og svar</a><a href="elevside.html">Elevside</a></div>
 <div><h4>Kontakt</h4><p>Madlaveien 12, 4010 Stavanger</p><p>Hverdager 08–16</p><a href="tel:${TEL}">Tlf ${TELT}</a><a href="mailto:${MAIL}">${MAIL}</a></div>
-</div><div class="b"><span>© Focus Trafikkskole AS</span><span><a href="personvern.html" style="display:inline">Personvern</a> · <a href="#" class="ckopen" style="display:inline">Informasjonskapsler</a> · Prototype. Bildene er midlertidige.</span></div></div></footer>
+</div><div class="b"><span>© Focus Trafikkskole AS</span><span><a href="personvern.html" style="display:inline">Personvern</a> · <button type="button" class="ckopen">Informasjonskapsler</button> · Prototype. Bildene byttes ut med godkjente bilder fra Focus før lansering.</span></div></div></footer>
 <div class="bar"><a class="btn ghost" href="tel:${TEL}">Ring</a><a class="btn" href="${BK}">Book time</a></div>
 <div class="ck" role="dialog" aria-label="Informasjonskapsler" hidden><p>Vi bruker informasjonskapsler for å forbedre nettsiden. <a href="personvern.html">Les mer</a></p><div class="b2"><button class="btn" data-ck="all">Godta alle</button><button class="btn ghost" data-ck="min">Kun nødvendige</button></div></div>`;
 document.body.append(...f.children);

@@ -195,3 +195,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .done .proto{margin-top:18px;font-size:13px;padding:10px 12px;border-radius:6px;background:color-mix(in srgb,var(--or) 16%,transparent)}
 .form .consent{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-weight:400;font-size:14px}
 .form .consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--or)}
+
+/* owner-input placeholders */
+.todo{border:1.5px dashed var(--or);border-radius:6px;padding:12px 14px;font-size:14px;color:var(--soft);background:color-mix(in srgb,var(--or) 7%,transparent)}
+.todo b{display:block;color:var(--ink);font-size:12px;letter-spacing:.02em;margin-bottom:4px}
+.navy .todo{color:var(--mute)}.navy .todo b{color:#fff}
+.photo{aspect-ratio:4/5;border-radius:6px;border:1.5px dashed color-mix(in srgb,currentColor 35%,transparent);display:grid;place-items:center;text-align:center;padding:20px;font-size:14px;color:var(--soft);background:color-mix(in srgb,currentColor 4%,transparent)}
+.navy .photo{color:var(--mute)}
+.photo.wide{aspect-ratio:16/10}
+/* profiles */
+.prof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
+.prof article{display:flex;flex-direction:column;gap:14px}
+.prof h3{color:#fff;margin-top:6px}
+.prof .role{color:var(--or);font-weight:600;font-size:15px}
+.prof dl{margin:0;display:grid;gap:8px;font-size:15px}
+.prof dt{color:var(--mute);font-size:13px}
+.prof dd{margin:0;color:var(--on)}
+@media(max-width:900px){.prof{grid-template-columns:1fr}}
+.diff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(40px,5vw,64px)}
+.diff div{border-top:2px solid var(--ink);padding-top:20px}
+.diff h3{font-size:clamp(20px,1.8vw,24px)}
+.diff p{color:var(--soft);margin-top:10px}
+@media(max-width:900px){.diff{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.diff{grid-template-columns:1fr}}
+.src{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px}
+.ckopen{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}

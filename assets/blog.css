@@ -175,3 +175,20 @@ body{font-size:16px}
 @keyframes aFloor{from{transform:scale(1)}to{transform:scale(1.05) translateY(1%)}}
 @media(max-width:640px){.ahero{border-radius:0}}
 @media(prefers-reduced-motion:reduce){.ahero img{animation:none!important;transform:none}}
+/* ===== Responsive polish (all devices) ===== */
+.logo{flex:none;display:inline-flex;align-items:center;min-height:44px}
+.logo img{max-width:none}
+.lang a,.lang button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:40px}
+.links a,.links .dd-t{display:inline-flex;align-items:center;min-height:44px}
+.more{display:inline-flex;align-items:center;min-height:44px}
+/* Whole card is the link target (bigger tap area on touch screens) */
+.card{position:relative}
+.card h2 a::after,.card h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.card .more{position:relative;z-index:2}
+@media(pointer:coarse){.lang a,.lang button{min-height:40px;min-width:44px}.mnav summary{width:44px;height:44px}}
+@media(max-width:360px){
+.logo img{height:30px}
+.nav{gap:10px}
+.mnav summary{width:42px;height:42px}
+h1{overflow-wrap:break-word;hyphens:auto}
+}

@@ -251,6 +251,7 @@ Object.assign(D,{"Dette er det viktigste vi ser etter hos en ny trafikklærer.":
 Object.assign(D,{"Derfor Focus":"Why Focus"});
 Object.assign(D,{"Teamet":"The team","Din plass?":"Your seat?","Vi ansetter":"We are hiring"});
 Object.assign(D,{"Vi vokser":"We are growing","lærere i dag":"instructors today","nye plasser":"new seats","vekstplan":"growth plan","5 år":"5 years","Ledig":"Open","To lærere i dag, plass til fem nye":"Two instructors today, room for five more"});
+Object.assign(D,{"Bil på landevei":"Car on a country road","På veien":"On the road","Med tilhenger":"With a trailer","Elev bak rattet":"Student behind the wheel","Plass til fem nye trafikklærere":"Room for five new instructors"});
 const P=[["Tittel: ","Title: "],["Søkeord: ","Keywords: "]];
 let lang='no';try{lang=localStorage.getItem('ft-lang')==='en'?'en':'no'}catch(e){}
 const O=new WeakMap(),S=new WeakMap();

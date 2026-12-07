@@ -200,7 +200,7 @@ ${pr.rows.length?`<section class="sec"><div class="wrap pl"><div><p class="small
 <fieldset class="pick"><legend>${esc(d.q[0])}</legend>${d.q[1].map((o,i)=>`<label><input type="radio" name="q" id="q${i}"${i?'':' checked'}><span>${esc(o)}</span></label>`).join('')}</fieldset>
 <div class="two"><label>Navn<input id="s-navn" autocomplete="name" required></label><label>Telefon<input id="s-tlf" type="tel" autocomplete="tel" required></label></div>${d.status==='soon'?'<label>E-post, for beskjed om oppstart<input id="s-epost" type="email" autocomplete="email"></label>':''}
 <label class="consent"><input type="checkbox" required><span>Jeg godtar at Focus Trafikkskole kontakter meg om dette. <a href="personvern.html">Personvern</a></span></label><div style="margin-top:12px"><button class="btn">${d.status==='soon'?'Meld interesse':'Send'}</button></div></div><div class="done"></div></form></div></section>
-<a class="next" href="#${d.next}"><img src="${n.img}" alt=""><div class="wrap"><span>Neste</span><div class="xl" style="font:700 clamp(52px,9vw,132px)/.95 '"Google Sans",sans-serif Tight';letter-spacing:-.045em">${esc(n.h1)}</div></div></a>`;
+<a class="next" href="#${d.next}"><img src="${n.img}" alt=""><div class="wrap"><span>Neste</span><div class="xl" style="font:700 clamp(52px,9vw,132px)/.95 'Google Sans',sans-serif;letter-spacing:-.045em">${esc(n.h1)}</div></div></a>`;
 if(d.mod==='checker')checker();
 }
 function checker(){

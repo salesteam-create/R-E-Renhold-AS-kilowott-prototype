@@ -7,7 +7,7 @@
 <title>Førerkort klasse B i Stavanger | Focus Trafikkskole</title>
 <meta name="description" content="Førerkort for bil i Stavanger. Automatgir, faste priser og erfarne trafikklærere.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="proto.css">
 <style>
 .hero.c{align-items:center;text-align:center}
@@ -20,14 +20,14 @@
 .st{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:end}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(56px,7vw,96px)}
 .nums div{border-top:2px solid var(--ink);padding-top:20px}
-.nums b{display:block;font:700 clamp(30px,3.6vw,52px)/1 "Inter Tight";letter-spacing:-.04em;white-space:nowrap}
+.nums b{display:block;font:700 clamp(30px,3.6vw,52px)/1 "Google Sans";letter-spacing:-.04em;white-space:nowrap}
 .nums span{display:block;margin-top:10px;color:var(--soft);font-size:15px}
 @media(max-width:760px){.st{grid-template-columns:1fr}.nums{grid-template-columns:1fr;gap:12px}}
 /* bil: road */
 .road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(48px,6vw,80px);position:relative}
 .road::before{content:"";position:absolute;left:0;right:0;top:34px;height:2px;background:repeating-linear-gradient(90deg,#ffffff70 0 28px,transparent 28px 46px)}
 .road>div{padding-right:28px;position:relative}
-.road .k{font:700 clamp(54px,6vw,84px)/1 "Inter Tight";letter-spacing:-.05em;color:#fff;background:var(--navy);display:inline-block;padding-right:16px}
+.road .k{font:700 clamp(54px,6vw,84px)/1 "Google Sans";letter-spacing:-.05em;color:#fff;background:var(--navy);display:inline-block;padding-right:16px}
 .road h3{margin:22px 0 10px;color:#fff}
 .road p{color:var(--mute);font-size:15px}
 .road .p{margin-top:16px;color:#fff;font-weight:600;white-space:nowrap}
@@ -35,7 +35,7 @@
 @media(max-width:520px){.road{grid-template-columns:1fr}}
 /* price list */
 .pl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(40px,7vw,120px)}
-.big{font:700 clamp(56px,7vw,104px)/1 "Inter Tight";letter-spacing:-.05em;white-space:nowrap;margin-top:20px}
+.big{font:700 clamp(56px,7vw,104px)/1 "Google Sans";letter-spacing:-.05em;white-space:nowrap;margin-top:20px}
 .rows div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
 .rows div:last-child{border-bottom:1px solid var(--line)}
 .rows span:last-child{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
@@ -45,15 +45,15 @@
 .sl{display:grid;gap:40px;align-content:start}
 .sl label{display:grid;gap:14px;font-weight:500}
 .sl .row{display:flex;justify-content:space-between;align-items:baseline}
-.sl output{font:700 clamp(28px,2.6vw,38px)/1 "Inter Tight";letter-spacing:-.03em;white-space:nowrap}
+.sl output{font:700 clamp(28px,2.6vw,38px)/1 "Google Sans";letter-spacing:-.03em;white-space:nowrap}
 .sl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:#ffffff40;outline-offset:8px}
 .sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 0 0 6px #ffffff22}
 .sl input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;cursor:pointer}
 .pre{display:flex;flex-wrap:wrap;gap:8px}
-.pre button{min-height:40px;padding:0 16px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px #ffffff50;background:none;color:#fff;font:500 14px Inter;cursor:pointer}
+.pre button{min-height:40px;padding:0 16px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px #ffffff50;background:none;color:#fff;font:500 14px "Google Sans",sans-serif;cursor:pointer}
 .pre button:hover{box-shadow:inset 0 0 0 1.5px #fff}
 .ans{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-left:clamp(0px,4vw,64px);border-left:1px solid #1d4352}
-.ans .cls{font:800 clamp(96px,13vw,190px)/.85 "Inter Tight";letter-spacing:-.06em;color:#fff;transition:opacity .3s}
+.ans .cls{font:700 clamp(96px,13vw,190px)/.85 "Google Sans";letter-spacing:-.06em;color:#fff;transition:opacity .3s}
 .ans h3{color:#fff;margin-top:20px}
 .ans p{color:var(--mute);margin-top:10px;max-width:42ch}
 .meter{position:relative;height:4px;background:linear-gradient(90deg,#3d7f8f 0 50%,#9db5bf 50% 60.7%,var(--or) 60.7%);margin-top:8px}
@@ -73,17 +73,17 @@
 .lad{margin-top:clamp(48px,6vw,80px)}
 .lad>div{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,1.4fr) auto;gap:24px;align-items:center;padding:clamp(20px,2.4vw,32px) 0;border-top:1px solid #1d4352}
 .lad>div:last-child{border-bottom:1px solid #1d4352}
-.lad .c{font:800 clamp(56px,8vw,120px)/.9 "Inter Tight";letter-spacing:-.05em;color:#fff}
+.lad .c{font:700 clamp(56px,8vw,120px)/.9 "Google Sans";letter-spacing:-.05em;color:#fff}
 .lad b{display:block;color:#fff;font-size:clamp(18px,1.6vw,22px)}
 .lad span{color:var(--mute);font-size:15px}
-.lad .age{font:700 clamp(26px,2.6vw,40px)/1 "Inter Tight";color:#fff;white-space:nowrap;text-align:right}
-.lad .age small{display:block;font:500 13px Inter;color:var(--mute);margin-top:6px}
+.lad .age{font:700 clamp(26px,2.6vw,40px)/1 "Google Sans";color:#fff;white-space:nowrap;text-align:right}
+.lad .age small{display:block;font:500 13px "Google Sans",sans-serif;color:var(--mute);margin-top:6px}
 @media(max-width:600px){.lad>div{grid-template-columns:auto 1fr}.lad .age{grid-column:1/-1;text-align:left}.lad .age small{display:inline;margin-left:8px}}
 /* bobil: two paths */
 .paths{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(48px,6vw,80px)}
 .paths>div{padding:clamp(28px,4vw,56px) clamp(0px,4vw,56px) clamp(28px,4vw,56px) 0}
 .paths>div+div{padding-left:clamp(24px,4vw,56px);border-left:1px solid #1d4352}
-.paths .w{font:800 clamp(52px,7vw,104px)/.9 "Inter Tight";letter-spacing:-.05em;color:#fff}
+.paths .w{font:700 clamp(52px,7vw,104px)/.9 "Google Sans";letter-spacing:-.05em;color:#fff}
 .paths .w small{font-size:.38em;letter-spacing:-.02em;margin-left:6px}
 .paths h3{color:#fff;margin:24px 0 12px}
 .paths p{color:var(--mute)}
@@ -200,7 +200,7 @@ ${pr.rows.length?`<section class="sec"><div class="wrap pl"><div><p class="small
 <fieldset class="pick"><legend>${esc(d.q[0])}</legend>${d.q[1].map((o,i)=>`<label><input type="radio" name="q" id="q${i}"${i?'':' checked'}><span>${esc(o)}</span></label>`).join('')}</fieldset>
 <div class="two"><label>Navn<input id="s-navn" autocomplete="name" required></label><label>Telefon<input id="s-tlf" type="tel" autocomplete="tel" required></label></div>${d.status==='soon'?'<label>E-post, for beskjed om oppstart<input id="s-epost" type="email" autocomplete="email"></label>':''}
 <label class="consent"><input type="checkbox" required><span>Jeg godtar at Focus Trafikkskole kontakter meg om dette. <a href="personvern.html">Personvern</a></span></label><div style="margin-top:12px"><button class="btn">${d.status==='soon'?'Meld interesse':'Send'}</button></div></div><div class="done"></div></form></div></section>
-<a class="next" href="#${d.next}"><img src="${n.img}" alt=""><div class="wrap"><span>Neste</span><div class="xl" style="font:700 clamp(52px,9vw,132px)/.95 'Inter Tight';letter-spacing:-.045em">${esc(n.h1)}</div></div></a>`;
+<a class="next" href="#${d.next}"><img src="${n.img}" alt=""><div class="wrap"><span>Neste</span><div class="xl" style="font:700 clamp(52px,9vw,132px)/.95 '"Google Sans",sans-serif Tight';letter-spacing:-.045em">${esc(n.h1)}</div></div></a>`;
 if(d.mod==='checker')checker();
 }
 function checker(){
